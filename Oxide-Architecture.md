@@ -1,11 +1,3 @@
----
-type: project
-tags:
-  - oxide
-  - rust
----
-
-# Oxide Architecture
 
 Back to [[Oxide]] · See also [[Oxide Tech Stack]] (the libraries) · [[Oxide Brush Engine]] (how paint behaves) · [[Oxide AI Agent Control]] · [[Oxide Progress]]
 
