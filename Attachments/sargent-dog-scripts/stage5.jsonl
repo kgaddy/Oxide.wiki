@@ -1,0 +1,130 @@
+{"command": "open", "path": "/private/tmp/claude-501/-Users-kevingaddy-Documents-Vault/ad5178b7-48ab-4132-9544-e6950b1463c0/scratchpad/sargent/sargent.oxide"}
+{"command": "select_layer", "name": "Modelling"}
+{"command": "set_tool", "tool": "oils"}
+{"command": "set_paint_mode", "mode": "paint"}
+{"command": "set_brush", "roundness": 1.0, "rotation": "none", "size": 28, "hardness": 0.45, "streaks": 0.15, "roughness": 0.2, "lift_off": 0.0, "loading": 1.0, "length": 1.0, "oiliness": 0.2}
+{"command": "set_color", "hex": "#C2AA8A"}
+{"command": "stroke", "points": [[141.5, 684.6], [261.5, 689.2], [384.6, 687.7]], "smooth": true}
+{"command": "set_color", "hex": "#C9B396"}
+{"command": "stroke", "points": [[141.5, 715.4], [261.5, 720.0], [384.6, 718.5]], "smooth": true}
+{"command": "set_color", "hex": "#CFBB9F"}
+{"command": "stroke", "points": [[141.5, 746.2], [261.5, 750.8], [384.6, 749.2]], "smooth": true}
+{"command": "set_color", "hex": "#D4C2A7"}
+{"command": "stroke", "points": [[141.5, 776.9], [261.5, 781.5], [384.6, 780.0]], "smooth": true}
+{"command": "set_color", "hex": "#D8C7AD"}
+{"command": "stroke", "points": [[141.5, 807.7], [261.5, 812.3], [384.6, 810.8]], "smooth": true}
+{"command": "set_color", "hex": "#DCCCB3"}
+{"command": "stroke", "points": [[141.5, 838.5], [261.5, 843.1], [384.6, 841.5]], "smooth": true}
+{"command": "set_color", "hex": "#DED0B8"}
+{"command": "stroke", "points": [[141.5, 869.2], [261.5, 873.8], [384.6, 872.3]], "smooth": true}
+{"command": "set_color", "hex": "#E1D4BE"}
+{"command": "stroke", "points": [[141.5, 900.0], [261.5, 904.6], [384.6, 903.1]], "smooth": true}
+{"command": "set_color", "hex": "#E4D8C4"}
+{"command": "stroke", "points": [[141.5, 930.8], [261.5, 935.4], [384.6, 933.8]], "smooth": true}
+{"command": "set_color", "hex": "#E7DCC9"}
+{"command": "stroke", "points": [[141.5, 961.5], [261.5, 966.2], [384.6, 964.6]], "smooth": true}
+{"command": "set_color", "hex": "#EAE0CE"}
+{"command": "stroke", "points": [[141.5, 992.3], [261.5, 996.9], [384.6, 995.4]], "smooth": true}
+{"command": "set_color", "hex": "#E9DFCD"}
+{"command": "stroke", "points": [[141.5, 1023.1], [261.5, 1027.7], [384.6, 1026.2]], "smooth": true}
+{"command": "set_color", "hex": "#DED0B8"}
+{"command": "stroke", "points": [[369.2, 872.3], [584.6, 878.5], [830.8, 869.2]], "smooth": true}
+{"command": "set_color", "hex": "#E1D4BE"}
+{"command": "stroke", "points": [[369.2, 903.1], [584.6, 909.2], [830.8, 900.0]], "smooth": true}
+{"command": "set_color", "hex": "#E4D8C4"}
+{"command": "stroke", "points": [[369.2, 933.8], [584.6, 940.0], [830.8, 930.8]], "smooth": true}
+{"command": "set_color", "hex": "#E7DCC9"}
+{"command": "stroke", "points": [[369.2, 964.6], [584.6, 970.8], [830.8, 961.5]], "smooth": true}
+{"command": "set_color", "hex": "#EAE0CE"}
+{"command": "stroke", "points": [[369.2, 995.4], [584.6, 1001.5], [830.8, 992.3]], "smooth": true}
+{"command": "set_color", "hex": "#E9DFCD"}
+{"command": "stroke", "points": [[369.2, 1026.2], [584.6, 1032.3], [830.8, 1023.1]], "smooth": true}
+{"command": "set_paint_mode", "mode": "paint_mix"}
+{"command": "set_brush", "roundness": 0.4, "rotation": "follow_stroke", "size": 20, "streaks": 0.45, "roughness": 0.3, "lift_off": 0.5, "loading": 0.9, "length": 0.85}
+{"command": "set_color", "hex": "#BE936A"}
+{"command": "stroke", "points": [[223.1, 553.8], [187.7, 646.2], [169.2, 723.1]], "smooth": true}
+{"command": "set_color", "hex": "#CDA77F"}
+{"command": "stroke", "points": [[253.8, 553.8], [218.5, 646.2], [200.0, 723.1]], "smooth": true}
+{"command": "set_color", "hex": "#A47A56"}
+{"command": "stroke", "points": [[200.0, 553.8], [164.6, 646.2], [146.2, 723.1]], "smooth": true}
+{"command": "set_color", "hex": "#BFA88A"}
+{"command": "set_brush", "size": 12}
+{"command": "stroke", "points": [[276.9, 861.5], [461.5, 889.2], [676.9, 861.5]], "smooth": true}
+{"command": "set_color", "hex": "#EEE6D8"}
+{"command": "set_brush", "size": 10}
+{"command": "stroke", "points": [[230.8, 923.1], [338.5, 946.2], [446.2, 941.5]], "smooth": true}
+{"command": "set_color", "hex": "#EEE6D8"}
+{"command": "set_brush", "size": 10}
+{"command": "stroke", "points": [[507.7, 969.2], [630.8, 984.6], [738.5, 961.5]], "smooth": true}
+{"command": "set_color", "hex": "#EEE6D8"}
+{"command": "set_brush", "size": 10}
+{"command": "stroke", "points": [[184.6, 992.3], [307.7, 1007.7], [400.0, 1003.1]], "smooth": true}
+{"command": "add_layer", "name": "Accents"}
+{"command": "set_paint_mode", "mode": "paint"}
+{"command": "set_brush", "roundness": 1.0, "rotation": "none", "hardness": 0.9, "streaks": 0.0, "roughness": 0.05, "lift_off": 0.0, "loading": 1.0, "length": 1.0}
+{"command": "set_color", "hex": "#120E0D"}
+{"command": "set_brush", "size": 8}
+{"command": "stroke", "points": [[430.8, 312.3], [440.0, 315.4]]}
+{"command": "set_color", "hex": "#120E0D"}
+{"command": "set_brush", "size": 8}
+{"command": "stroke", "points": [[680.0, 355.4], [689.2, 358.5]]}
+{"command": "set_color", "hex": "#120E0D"}
+{"command": "set_brush", "size": 5}
+{"command": "stroke", "points": [[532.3, 455.4], [541.5, 458.5]]}
+{"command": "set_color", "hex": "#120E0D"}
+{"command": "set_brush", "size": 5}
+{"command": "stroke", "points": [[572.3, 456.9], [581.5, 460.0]]}
+{"command": "set_color", "hex": "#F4F2EE"}
+{"command": "set_brush", "size": 4}
+{"command": "stroke", "points": [[446.2, 303.1], [447.7, 304.6]]}
+{"command": "set_color", "hex": "#F4F2EE"}
+{"command": "set_brush", "size": 4}
+{"command": "stroke", "points": [[695.4, 346.2], [696.9, 347.7]]}
+{"command": "set_color", "hex": "#6B625C"}
+{"command": "set_brush", "size": 4}
+{"command": "stroke", "points": [[541.5, 429.2], [556.9, 427.7]]}
+{"command": "set_brush", "roundness": 0.4, "rotation": "follow_stroke", "hardness": 0.6, "streaks": 0.4, "roughness": 0.25, "lift_off": 0.6}
+{"command": "set_color", "hex": "#F8F4EC"}
+{"command": "set_brush", "size": 14}
+{"command": "stroke", "points": [[412.3, 146.2], [507.7, 95.4], [615.4, 101.5]], "smooth": true}
+{"command": "set_color", "hex": "#F6F0E6"}
+{"command": "set_brush", "size": 10}
+{"command": "stroke", "points": [[461.5, 200.0], [553.8, 172.3], [646.2, 187.7]], "smooth": true}
+{"command": "set_color", "hex": "#F7F2EA"}
+{"command": "set_brush", "size": 11}
+{"command": "stroke", "points": [[323.1, 953.8], [461.5, 972.3], [600.0, 966.2]], "smooth": true}
+{"command": "set_brush", "roundness": 1.0, "rotation": "none", "hardness": 0.85, "streaks": 0.0, "lift_off": 0.0}
+{"command": "set_color", "hex": "#F2EEE8"}
+{"command": "set_brush", "size": 3.5}
+{"command": "stroke", "points": [[384.6, 735.4], [386.2, 735.4]]}
+{"command": "set_color", "hex": "#F2EEE8"}
+{"command": "set_brush", "size": 3.5}
+{"command": "stroke", "points": [[461.5, 766.2], [463.1, 766.2]]}
+{"command": "set_color", "hex": "#F2EEE8"}
+{"command": "set_brush", "size": 3.5}
+{"command": "stroke", "points": [[538.5, 776.9], [540.0, 776.9]]}
+{"command": "set_color", "hex": "#F2EEE8"}
+{"command": "set_brush", "size": 3.5}
+{"command": "stroke", "points": [[615.4, 756.9], [616.9, 756.9]]}
+{"command": "set_color", "hex": "#F2EEE8"}
+{"command": "set_brush", "size": 3.5}
+{"command": "stroke", "points": [[423.1, 787.7], [424.6, 787.7]]}
+{"command": "set_color", "hex": "#F2EEE8"}
+{"command": "set_brush", "size": 3.5}
+{"command": "stroke", "points": [[507.7, 803.1], [509.2, 803.1]]}
+{"command": "set_color", "hex": "#F2EEE8"}
+{"command": "set_brush", "size": 3.5}
+{"command": "stroke", "points": [[584.6, 792.3], [586.2, 792.3]]}
+{"command": "set_color", "hex": "#F2EEE8"}
+{"command": "set_brush", "size": 3.5}
+{"command": "stroke", "points": [[653.8, 735.4], [655.4, 735.4]]}
+{"command": "set_color", "hex": "#EDEBE6"}
+{"command": "set_brush", "size": 3}
+{"command": "stroke", "points": [[326.2, 756.9], [330.8, 752.3]]}
+{"command": "set_brush", "roundness": 0.4, "rotation": "follow_stroke", "hardness": 0.4, "streaks": 0.5, "lift_off": 0.6}
+{"command": "set_color", "hex": "#F2C47A"}
+{"command": "set_brush", "size": 8}
+{"command": "stroke", "points": [[15.4, 253.8], [123.1, 247.7], [230.8, 240.0]], "smooth": true}
+{"command": "save", "path": "/Users/kevingaddy/Desktop/sargent-study.oxide"}
+{"command": "export", "path": "/Users/kevingaddy/Desktop/sargent-study.png"}
+{"command": "export", "path": "/private/tmp/claude-501/-Users-kevingaddy-Documents-Vault/ad5178b7-48ab-4132-9544-e6950b1463c0/scratchpad/sargent/stage5.png"}

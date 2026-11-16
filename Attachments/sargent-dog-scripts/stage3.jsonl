@@ -1,0 +1,221 @@
+{"command": "open", "path": "/private/tmp/claude-501/-Users-kevingaddy-Documents-Vault/ad5178b7-48ab-4132-9544-e6950b1463c0/scratchpad/sargent/sargent.oxide"}
+{"command": "dry"}
+{"command": "add_layer", "name": "Modelling"}
+{"command": "set_tool", "tool": "oils"}
+{"command": "set_brush", "oiliness": 0.22, "loading": 0.9, "length": 0.8, "roundness": 0.35, "rotation": "follow_stroke", "streaks": 0.5, "roughness": 0.3, "lift_off": 0.5, "hardness": 0.6}
+{"command": "set_color", "hex": "#8C5024"}
+{"command": "set_brush", "size": 20}
+{"command": "stroke", "points": [[153.8, 661.5], [92.3, 800.0], [30.8, 953.8], [0.0, 1023.1]], "smooth": true}
+{"command": "set_color", "hex": "#A2602B"}
+{"command": "set_brush", "size": 20}
+{"command": "stroke", "points": [[223.1, 661.5], [161.5, 800.0], [100.0, 953.8], [69.2, 1023.1]], "smooth": true}
+{"command": "set_color", "hex": "#7E4520"}
+{"command": "set_brush", "size": 20}
+{"command": "stroke", "points": [[292.3, 661.5], [230.8, 800.0], [169.2, 953.8], [138.5, 1023.1]], "smooth": true}
+{"command": "set_color", "hex": "#9A5A28"}
+{"command": "set_brush", "size": 20}
+{"command": "stroke", "points": [[361.5, 661.5], [300.0, 800.0], [238.5, 953.8], [207.7, 1023.1]], "smooth": true}
+{"command": "set_color", "hex": "#A86A30"}
+{"command": "set_brush", "size": 20}
+{"command": "stroke", "points": [[115.4, 661.5], [53.8, 800.0], [-7.7, 953.8], [-38.5, 1023.1]], "smooth": true}
+{"command": "set_brush", "hardness": 0.2}
+{"command": "set_color", "hex": "#E8B565"}
+{"command": "set_brush", "size": 18}
+{"command": "stroke", "points": [[0.0, 80.0], [123.1, 73.8], [246.2, 67.7]], "smooth": true}
+{"command": "set_color", "hex": "#E8B565"}
+{"command": "set_brush", "size": 14}
+{"command": "stroke", "points": [[30.8, 156.9], [123.1, 150.8], [215.4, 144.6]], "smooth": true}
+{"command": "set_color", "hex": "#E8B565"}
+{"command": "set_brush", "size": 20}
+{"command": "stroke", "points": [[0.0, 252.3], [134.6, 246.2], [269.2, 240.0]], "smooth": true}
+{"command": "set_color", "hex": "#E8B565"}
+{"command": "set_brush", "size": 12}
+{"command": "stroke", "points": [[61.5, 326.2], [146.2, 320.0], [230.8, 313.8]], "smooth": true}
+{"command": "set_color", "hex": "#E8B565"}
+{"command": "set_brush", "size": 16}
+{"command": "stroke", "points": [[0.0, 413.8], [92.3, 407.7], [184.6, 401.5]], "smooth": true}
+{"command": "set_color", "hex": "#9A5A28"}
+{"command": "set_brush", "size": 10}
+{"command": "stroke", "points": [[0.0, 192.3], [138.5, 187.7], [261.5, 181.5]], "smooth": true}
+{"command": "set_color", "hex": "#8F5426"}
+{"command": "set_brush", "size": 9}
+{"command": "stroke", "points": [[92.3, 284.6], [184.6, 280.0], [269.2, 276.9]], "smooth": true}
+{"command": "set_brush", "hardness": 0.6}
+{"command": "set_color", "hex": "#CFCED3"}
+{"command": "set_brush", "size": 12}
+{"command": "stroke", "points": [[869.2, 0.0], [875.4, 461.5], [864.6, 1023.1]], "smooth": true}
+{"command": "set_color", "hex": "#E6E5E9"}
+{"command": "set_brush", "size": 12}
+{"command": "stroke", "points": [[907.7, 0.0], [913.8, 461.5], [903.1, 1023.1]], "smooth": true}
+{"command": "set_color", "hex": "#B3B2B9"}
+{"command": "set_brush", "size": 12}
+{"command": "stroke", "points": [[956.9, 0.0], [963.1, 461.5], [952.3, 1023.1]], "smooth": true}
+{"command": "set_color", "hex": "#9998A1"}
+{"command": "set_brush", "size": 12}
+{"command": "stroke", "points": [[992.3, 0.0], [998.5, 461.5], [987.7, 1023.1]], "smooth": true}
+{"command": "set_color", "hex": "#D9CFC6"}
+{"command": "set_brush", "size": 12}
+{"command": "stroke", "points": [[815.4, 507.7], [843.1, 692.3], [853.8, 861.5]], "smooth": true}
+{"command": "set_color", "hex": "#F2EADD"}
+{"command": "set_brush", "size": 16}
+{"command": "stroke", "points": [[338.6, 213.5], [411.9, 205.6]]}
+{"command": "set_color", "hex": "#F2EADD"}
+{"command": "set_brush", "size": 16}
+{"command": "stroke", "points": [[423.1, 133.2], [490.7, 161.3]]}
+{"command": "set_color", "hex": "#F2EADD"}
+{"command": "set_brush", "size": 16}
+{"command": "stroke", "points": [[538.5, 103.8], [582.2, 160.2]]}
+{"command": "set_color", "hex": "#F2EADD"}
+{"command": "set_brush", "size": 16}
+{"command": "stroke", "points": [[653.8, 133.2], [662.1, 202.8]]}
+{"command": "set_color", "hex": "#F2EADD"}
+{"command": "set_brush", "size": 16}
+{"command": "stroke", "points": [[738.3, 213.5], [708.8, 277.7]]}
+{"command": "set_color", "hex": "#EDE3D2"}
+{"command": "set_brush", "size": 16}
+{"command": "stroke", "points": [[383.3, 207.9], [451.0, 215.5]]}
+{"command": "set_color", "hex": "#EDE3D2"}
+{"command": "set_brush", "size": 16}
+{"command": "stroke", "points": [[464.7, 149.6], [519.4, 188.4]]}
+{"command": "set_color", "hex": "#EDE3D2"}
+{"command": "set_brush", "size": 16}
+{"command": "stroke", "points": [[565.9, 137.8], [592.8, 197.3]]}
+{"command": "set_color", "hex": "#EDE3D2"}
+{"command": "set_brush", "size": 16}
+{"command": "stroke", "points": [[659.7, 175.7], [651.7, 240.0]]}
+{"command": "set_color", "hex": "#EDE3D2"}
+{"command": "set_brush", "size": 16}
+{"command": "stroke", "points": [[721.0, 253.0], [680.3, 304.9]]}
+{"command": "set_color", "hex": "#E6DAC6"}
+{"command": "set_brush", "size": 16}
+{"command": "stroke", "points": [[423.0, 209.5], [482.9, 230.4]]}
+{"command": "set_color", "hex": "#E6DAC6"}
+{"command": "set_brush", "size": 16}
+{"command": "stroke", "points": [[498.3, 169.9], [539.1, 216.4]]}
+{"command": "set_color", "hex": "#E6DAC6"}
+{"command": "set_brush", "size": 16}
+{"command": "stroke", "points": [[584.3, 171.3], [595.2, 231.0]]}
+{"command": "set_color", "hex": "#E6DAC6"}
+{"command": "set_brush", "size": 16}
+{"command": "stroke", "points": [[658.0, 213.4], [636.0, 270.3]]}
+{"command": "set_color", "hex": "#E6DAC6"}
+{"command": "set_brush", "size": 16}
+{"command": "stroke", "points": [[699.7, 284.9], [650.8, 323.7]]}
+{"command": "set_color", "hex": "#DCCBB0"}
+{"command": "set_brush", "size": 17}
+{"command": "stroke", "points": [[353.8, 353.8], [330.8, 446.2], [346.2, 530.8]], "smooth": true}
+{"command": "set_color", "hex": "#E3D4BC"}
+{"command": "set_brush", "size": 17}
+{"command": "stroke", "points": [[392.3, 376.9], [376.9, 461.5], [392.3, 546.2]], "smooth": true}
+{"command": "set_color", "hex": "#D6C3A6"}
+{"command": "set_brush", "size": 17}
+{"command": "stroke", "points": [[738.5, 392.3], [750.8, 476.9], [723.1, 561.5]], "smooth": true}
+{"command": "set_color", "hex": "#E0D0B6"}
+{"command": "set_brush", "size": 17}
+{"command": "stroke", "points": [[700.0, 407.7], [710.8, 484.6], [689.2, 561.5]], "smooth": true}
+{"command": "set_color", "hex": "#CFAE88"}
+{"command": "set_brush", "size": 14}
+{"command": "stroke", "points": [[510.5, 474.7], [445.4, 493.1]]}
+{"command": "set_color", "hex": "#CFAE88"}
+{"command": "set_brush", "size": 14}
+{"command": "stroke", "points": [[521.2, 488.7], [472.3, 526.8]]}
+{"command": "set_color", "hex": "#CFAE88"}
+{"command": "set_brush", "size": 14}
+{"command": "stroke", "points": [[538.1, 497.7], [514.4, 548.3]]}
+{"command": "set_color", "hex": "#CFAE88"}
+{"command": "set_brush", "size": 14}
+{"command": "stroke", "points": [[569.6, 497.7], [593.3, 548.3]]}
+{"command": "set_color", "hex": "#CFAE88"}
+{"command": "set_brush", "size": 14}
+{"command": "stroke", "points": [[586.5, 488.7], [635.4, 526.8]]}
+{"command": "set_color", "hex": "#CFAE88"}
+{"command": "set_brush", "size": 14}
+{"command": "stroke", "points": [[597.2, 474.7], [662.3, 493.1]]}
+{"command": "set_color", "hex": "#BF9F7E"}
+{"command": "set_brush", "size": 16}
+{"command": "stroke", "points": [[461.5, 576.9], [553.8, 603.1], [653.8, 572.3]], "smooth": true}
+{"command": "set_color", "hex": "#A88B6D"}
+{"command": "set_brush", "size": 15}
+{"command": "stroke", "points": [[461.5, 630.8], [553.8, 653.8], [661.5, 630.8]], "smooth": true}
+{"command": "set_color", "hex": "#D9B58E"}
+{"command": "set_brush", "size": 11}
+{"command": "stroke", "points": [[287.7, 276.9], [230.8, 400.0], [207.7, 507.7], [169.2, 615.4], [138.5, 700.0]], "smooth": true}
+{"command": "set_color", "hex": "#A57B58"}
+{"command": "set_brush", "size": 11}
+{"command": "stroke", "points": [[295.4, 276.9], [269.2, 400.0], [246.2, 507.7], [207.7, 615.4], [176.9, 700.0]], "smooth": true}
+{"command": "set_color", "hex": "#CDA680"}
+{"command": "set_brush", "size": 11}
+{"command": "stroke", "points": [[303.1, 276.9], [307.7, 400.0], [284.6, 507.7], [246.2, 615.4], [215.4, 700.0]], "smooth": true}
+{"command": "set_color", "hex": "#8E6A4C"}
+{"command": "set_brush", "size": 11}
+{"command": "stroke", "points": [[281.5, 276.9], [200.0, 400.0], [176.9, 507.7], [138.5, 615.4], [107.7, 700.0]], "smooth": true}
+{"command": "set_color", "hex": "#D9B58E"}
+{"command": "set_brush", "size": 11}
+{"command": "stroke", "points": [[789.2, 353.8], [846.2, 461.5], [876.9, 569.2], [903.1, 676.9], [918.5, 769.2]], "smooth": true}
+{"command": "set_color", "hex": "#A57B58"}
+{"command": "set_brush", "size": 11}
+{"command": "stroke", "points": [[781.5, 353.8], [807.7, 461.5], [838.5, 569.2], [864.6, 676.9], [880.0, 769.2]], "smooth": true}
+{"command": "set_color", "hex": "#CDA680"}
+{"command": "set_brush", "size": 11}
+{"command": "stroke", "points": [[773.8, 353.8], [769.2, 461.5], [800.0, 569.2], [826.2, 676.9], [841.5, 769.2]], "smooth": true}
+{"command": "set_color", "hex": "#8E6A4C"}
+{"command": "set_brush", "size": 11}
+{"command": "stroke", "points": [[795.4, 353.8], [876.9, 461.5], [907.7, 569.2], [933.8, 676.9], [949.2, 769.2]], "smooth": true}
+{"command": "set_brush", "roundness": 1.0, "rotation": "none", "hardness": 0.85, "streaks": 0.05, "roughness": 0.1, "lift_off": 0.2}
+{"command": "set_color", "hex": "#2B2622"}
+{"command": "set_brush", "size": 24}
+{"command": "stroke", "points": [[416.9, 313.8], [450.8, 323.1]]}
+{"command": "set_brush", "size": 24}
+{"command": "stroke", "points": [[666.2, 356.9], [701.5, 366.2]]}
+{"command": "set_brush", "size": 25}
+{"command": "stroke", "points": [[515.4, 446.2], [553.8, 435.4], [590.8, 449.2]], "smooth": true}
+{"command": "set_color", "hex": "#1E1A18"}
+{"command": "set_brush", "size": 14}
+{"command": "stroke", "points": [[424.6, 307.7], [446.2, 312.3]]}
+{"command": "set_brush", "size": 14}
+{"command": "stroke", "points": [[673.8, 350.8], [695.4, 355.4]]}
+{"command": "set_brush", "roundness": 0.45, "rotation": "follow_stroke", "hardness": 0.7, "streaks": 0.35, "roughness": 0.25, "lift_off": 0.3}
+{"command": "set_color", "hex": "#C8252E"}
+{"command": "set_brush", "size": 26}
+{"command": "stroke", "points": [[323.1, 692.3], [430.8, 750.8], [553.8, 766.2], [689.2, 710.8]], "smooth": true}
+{"command": "set_color", "hex": "#B11E27"}
+{"command": "set_brush", "size": 24}
+{"command": "stroke", "points": [[341.5, 735.4], [446.2, 792.3], [561.5, 807.7], [680.0, 756.9]], "smooth": true}
+{"command": "set_color", "hex": "#86161E"}
+{"command": "set_brush", "size": 12}
+{"command": "stroke", "points": [[369.2, 769.2], [461.5, 818.5], [569.2, 827.7], [661.5, 787.7]], "smooth": true}
+{"command": "set_color", "hex": "#2B2622"}
+{"command": "set_brush", "size": 16}
+{"command": "stroke", "points": [[369.2, 830.8], [461.5, 858.5], [592.3, 849.2]], "smooth": true}
+{"command": "set_color", "hex": "#C9C6C0"}
+{"command": "set_brush", "size": 6}
+{"command": "stroke", "points": [[315.4, 769.2], [338.5, 746.2], [363.1, 766.2], [341.5, 792.3], [315.4, 769.2]], "smooth": true}
+{"command": "set_color", "hex": "#BBA486"}
+{"command": "set_brush", "size": 17}
+{"command": "stroke", "points": [[169.2, 892.3], [461.5, 915.4], [800.0, 884.6]], "smooth": true}
+{"command": "set_color", "hex": "#D3C3A9"}
+{"command": "set_brush", "size": 17}
+{"command": "stroke", "points": [[169.2, 930.8], [461.5, 953.8], [800.0, 923.1]], "smooth": true}
+{"command": "set_color", "hex": "#E2D6C2"}
+{"command": "set_brush", "size": 17}
+{"command": "stroke", "points": [[169.2, 969.2], [461.5, 992.3], [800.0, 961.5]], "smooth": true}
+{"command": "set_color", "hex": "#ECE2D2"}
+{"command": "set_brush", "size": 17}
+{"command": "stroke", "points": [[169.2, 1012.3], [461.5, 1035.4], [800.0, 1004.6]], "smooth": true}
+{"command": "set_color", "hex": "#E9DECD"}
+{"command": "set_brush", "size": 10}
+{"command": "stroke", "points": [[246.2, 907.7], [261.5, 961.5], [238.5, 1015.4]], "smooth": true}
+{"command": "set_color", "hex": "#E9DECD"}
+{"command": "set_brush", "size": 10}
+{"command": "stroke", "points": [[353.8, 907.7], [369.2, 961.5], [346.2, 1015.4]], "smooth": true}
+{"command": "set_color", "hex": "#E9DECD"}
+{"command": "set_brush", "size": 10}
+{"command": "stroke", "points": [[461.5, 907.7], [476.9, 961.5], [453.8, 1015.4]], "smooth": true}
+{"command": "set_color", "hex": "#E9DECD"}
+{"command": "set_brush", "size": 10}
+{"command": "stroke", "points": [[569.2, 907.7], [584.6, 961.5], [561.5, 1015.4]], "smooth": true}
+{"command": "set_color", "hex": "#E9DECD"}
+{"command": "set_brush", "size": 10}
+{"command": "stroke", "points": [[676.9, 907.7], [692.3, 961.5], [669.2, 1015.4]], "smooth": true}
+{"command": "save", "path": "/private/tmp/claude-501/-Users-kevingaddy-Documents-Vault/ad5178b7-48ab-4132-9544-e6950b1463c0/scratchpad/sargent/sargent.oxide"}
+{"command": "export", "path": "/private/tmp/claude-501/-Users-kevingaddy-Documents-Vault/ad5178b7-48ab-4132-9544-e6950b1463c0/scratchpad/sargent/stage3.png"}

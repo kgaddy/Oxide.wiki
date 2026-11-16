@@ -1,0 +1,139 @@
+{"command": "new_painting", "width": 1000, "height": 1024, "paper": "canvas", "paper_depth": 0.3, "paper_color": "#C9B9A0", "dpi": 200}
+{"command": "set_tool", "tool": "oils"}
+{"command": "set_brush", "oiliness": 0.2, "loading": 0.9, "length": 0.8, "roundness": 0.35, "rotation": "follow_stroke", "streaks": 0.5, "roughness": 0.3, "lift_off": 0.4}
+{"command": "palette_add_swatch", "pigment": "Titanium White", "name": "Titanium White"}
+{"command": "palette_add_swatch", "pigment": "Yellow Ochre", "name": "Yellow Ochre"}
+{"command": "palette_add_swatch", "pigment": "Cadmium Red", "name": "Cadmium Red"}
+{"command": "palette_add_swatch", "pigment": "Alizarin Crimson", "name": "Alizarin Crimson"}
+{"command": "palette_add_swatch", "pigment": "Burnt Umber", "name": "Burnt Umber"}
+{"command": "palette_add_swatch", "pigment": "Ultramarine Blue", "name": "Ultramarine Blue"}
+{"command": "palette_notes", "text": "Sargent study (acrylic): limited palette. Warm dark = Ultramarine Blue + Burnt Umber.", "append": true}
+{"command": "set_brush", "size": 18}
+{"command": "set_color", "pigment": "Burnt Umber"}
+{"command": "stroke", "points": [[250, 34], [330, 120], [300, 200]], "target": "palette", "smooth": true}
+{"command": "set_color", "pigment": "Ultramarine Blue"}
+{"command": "stroke", "points": [[304, 34], [320, 150], [310, 210]], "target": "palette", "smooth": true}
+{"command": "set_paint_mode", "mode": "blend"}
+{"command": "stroke", "points": [[280, 120], [330, 170], [290, 220], [330, 150]], "target": "palette", "smooth": true}
+{"command": "stroke", "points": [[280, 120], [330, 170], [290, 220], [330, 150]], "target": "palette", "smooth": true}
+{"command": "stroke", "points": [[280, 120], [330, 170], [290, 220], [330, 150]], "target": "palette", "smooth": true}
+{"command": "stroke", "points": [[280, 120], [330, 170], [290, 220], [330, 150]], "target": "palette", "smooth": true}
+{"command": "set_paint_mode", "mode": "paint_mix"}
+{"command": "palette_pick", "x": 305, "y": 170}
+{"command": "snapshot", "target": "palette", "max_size": 640}
+{"command": "add_layer", "name": "Block-in"}
+{"command": "set_color", "hex": "#9A5A28"}
+{"command": "set_brush", "size": 55}
+{"command": "stroke", "points": [[0.0, 61.5], [184.6, 30.8], [353.8, 0.0]], "smooth": true}
+{"command": "set_color", "hex": "#9A5A28"}
+{"command": "set_brush", "size": 55}
+{"command": "stroke", "points": [[0.0, 146.2], [184.6, 115.4], [353.8, 84.6]], "smooth": true}
+{"command": "set_color", "hex": "#9A5A28"}
+{"command": "set_brush", "size": 55}
+{"command": "stroke", "points": [[0.0, 230.8], [184.6, 200.0], [353.8, 169.2]], "smooth": true}
+{"command": "set_color", "hex": "#9A5A28"}
+{"command": "set_brush", "size": 55}
+{"command": "stroke", "points": [[0.0, 315.4], [184.6, 284.6], [353.8, 253.8]], "smooth": true}
+{"command": "set_color", "hex": "#9A5A28"}
+{"command": "set_brush", "size": 55}
+{"command": "stroke", "points": [[0.0, 400.0], [184.6, 369.2], [353.8, 338.5]], "smooth": true}
+{"command": "set_color", "hex": "#9A5A28"}
+{"command": "set_brush", "size": 55}
+{"command": "stroke", "points": [[0.0, 484.6], [184.6, 453.8], [353.8, 423.1]], "smooth": true}
+{"command": "set_color", "hex": "#9A5A28"}
+{"command": "set_brush", "size": 55}
+{"command": "stroke", "points": [[0.0, 569.2], [184.6, 538.5], [353.8, 507.7]], "smooth": true}
+{"command": "set_color", "hex": "#9A5A28"}
+{"command": "set_brush", "size": 55}
+{"command": "stroke", "points": [[0.0, 653.8], [184.6, 623.1], [353.8, 592.3]], "smooth": true}
+{"command": "set_color", "hex": "#9A5A28"}
+{"command": "set_brush", "size": 55}
+{"command": "stroke", "points": [[0.0, 738.5], [184.6, 707.7], [353.8, 676.9]], "smooth": true}
+{"command": "set_color", "hex": "#9A5A28"}
+{"command": "set_brush", "size": 55}
+{"command": "stroke", "points": [[0.0, 823.1], [184.6, 792.3], [353.8, 761.5]], "smooth": true}
+{"command": "set_color", "hex": "#9A5A28"}
+{"command": "set_brush", "size": 55}
+{"command": "stroke", "points": [[0.0, 907.7], [184.6, 876.9], [353.8, 846.2]], "smooth": true}
+{"command": "set_color", "hex": "#9A5A28"}
+{"command": "set_brush", "size": 55}
+{"command": "stroke", "points": [[0.0, 992.3], [184.6, 961.5], [353.8, 930.8]], "smooth": true}
+{"command": "set_color", "hex": "#9A5A28"}
+{"command": "set_brush", "size": 55}
+{"command": "stroke", "points": [[0.0, 1076.9], [184.6, 1046.2], [353.8, 1015.4]], "smooth": true}
+{"command": "set_color", "hex": "#6E3C1C"}
+{"command": "set_brush", "size": 55}
+{"command": "stroke", "points": [[0.0, 861.5], [138.5, 800.0], [246.2, 738.5]], "smooth": true}
+{"command": "set_color", "hex": "#6E3C1C"}
+{"command": "set_brush", "size": 50}
+{"command": "stroke", "points": [[0.0, 984.6], [92.3, 938.5], [169.2, 892.3]], "smooth": true}
+{"command": "set_color", "hex": "#7A4520"}
+{"command": "set_brush", "size": 40}
+{"command": "stroke", "points": [[353.8, 15.4], [446.2, 38.5], [507.7, 23.1]], "smooth": true}
+{"command": "set_color", "hex": "#B9B8BC"}
+{"command": "set_brush", "size": 50}
+{"command": "stroke", "points": [[861.5, 0.0], [869.2, 507.7], [853.8, 1023.1]], "smooth": true}
+{"command": "set_color", "hex": "#D4D3D6"}
+{"command": "set_brush", "size": 50}
+{"command": "stroke", "points": [[923.1, 0.0], [930.8, 507.7], [915.4, 1023.1]], "smooth": true}
+{"command": "set_color", "hex": "#A7A6AD"}
+{"command": "set_brush", "size": 50}
+{"command": "stroke", "points": [[976.9, 0.0], [984.6, 507.7], [969.2, 1023.1]], "smooth": true}
+{"command": "set_color", "hex": "#C7C3C1"}
+{"command": "set_brush", "size": 50}
+{"command": "stroke", "points": [[800.0, 0.0], [807.7, 507.7], [792.3, 1023.1]], "smooth": true}
+{"command": "set_color", "hex": "#BDB4AC"}
+{"command": "set_brush", "size": 45}
+{"command": "stroke", "points": [[646.2, 15.4], [738.5, 61.5], [830.8, 30.8]], "smooth": true}
+{"command": "set_color", "hex": "#B98E66"}
+{"command": "set_brush", "size": 50}
+{"command": "stroke", "points": [[300.0, 269.2], [230.8, 430.8], [169.2, 584.6], [146.2, 692.3]], "smooth": true}
+{"command": "set_color", "hex": "#A47B57"}
+{"command": "set_brush", "size": 40}
+{"command": "stroke", "points": [[246.2, 307.7], [184.6, 492.3], [130.8, 661.5]], "smooth": true}
+{"command": "set_color", "hex": "#B98E66"}
+{"command": "set_brush", "size": 50}
+{"command": "stroke", "points": [[776.9, 353.8], [838.5, 507.7], [884.6, 661.5], [900.0, 769.2]], "smooth": true}
+{"command": "set_color", "hex": "#A47B57"}
+{"command": "set_brush", "size": 40}
+{"command": "stroke", "points": [[830.8, 400.0], [892.3, 584.6], [923.1, 738.5]], "smooth": true}
+{"command": "set_color", "hex": "#DED2C0"}
+{"command": "set_brush", "size": 55}
+{"command": "stroke", "points": [[353.8, 184.6], [507.7, 92.3], [676.9, 153.8], [769.2, 276.9]], "smooth": true}
+{"command": "set_color", "hex": "#D8C9B3"}
+{"command": "set_brush", "size": 55}
+{"command": "stroke", "points": [[330.8, 292.3], [507.7, 230.8], [738.5, 292.3], [784.6, 415.4]], "smooth": true}
+{"command": "set_color", "hex": "#CDBBA2"}
+{"command": "set_brush", "size": 55}
+{"command": "stroke", "points": [[330.8, 400.0], [507.7, 353.8], [723.1, 400.0], [753.8, 507.7]], "smooth": true}
+{"command": "set_color", "hex": "#C7B396"}
+{"command": "set_brush", "size": 50}
+{"command": "stroke", "points": [[369.2, 507.7], [523.1, 492.3], [707.7, 538.5]], "smooth": true}
+{"command": "set_color", "hex": "#BFA88A"}
+{"command": "set_brush", "size": 45}
+{"command": "stroke", "points": [[400.0, 607.7], [538.5, 600.0], [676.9, 615.4]], "smooth": true}
+{"command": "set_color", "hex": "#D9CBB5"}
+{"command": "set_brush", "size": 60}
+{"command": "stroke", "points": [[138.5, 861.5], [384.6, 907.7], [646.2, 907.7], [861.5, 861.5]], "smooth": true}
+{"command": "set_color", "hex": "#E3D7C4"}
+{"command": "set_brush", "size": 60}
+{"command": "stroke", "points": [[153.8, 984.6], [461.5, 1000.0], [800.0, 984.6]], "smooth": true}
+{"command": "set_color", "hex": "#C8B497"}
+{"command": "set_brush", "size": 50}
+{"command": "stroke", "points": [[184.6, 769.2], [461.5, 800.0], [738.5, 784.6]], "smooth": true}
+{"command": "set_color", "hex": "#2A2420"}
+{"command": "set_color", "hex": "#211B19"}
+{"command": "set_brush", "size": 16}
+{"command": "stroke", "points": [[412.3, 315.4], [458.5, 323.1]]}
+{"command": "set_brush", "size": 16}
+{"command": "stroke", "points": [[664.6, 358.5], [707.7, 366.2]]}
+{"command": "set_brush", "size": 20}
+{"command": "stroke", "points": [[530.8, 446.2], [581.5, 453.8]]}
+{"command": "set_color", "hex": "#241E1E"}
+{"command": "set_brush", "size": 22}
+{"command": "stroke", "points": [[369.2, 830.8], [492.3, 861.5], [600.0, 853.8]], "smooth": true}
+{"command": "set_color", "hex": "#B9232A"}
+{"command": "set_brush", "size": 28}
+{"command": "stroke", "points": [[330.8, 715.4], [446.2, 769.2], [569.2, 776.9], [684.6, 723.1]], "smooth": true}
+{"command": "save", "path": "/private/tmp/claude-501/-Users-kevingaddy-Documents-Vault/ad5178b7-48ab-4132-9544-e6950b1463c0/scratchpad/sargent/sargent.oxide"}
+{"command": "export", "path": "/private/tmp/claude-501/-Users-kevingaddy-Documents-Vault/ad5178b7-48ab-4132-9544-e6950b1463c0/scratchpad/sargent/stage1.png"}

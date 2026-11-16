@@ -1,0 +1,42 @@
+{"command": "open", "path": "/Users/kevingaddy/Desktop/sargent-study.oxide"}
+{"command": "select_layer", "name": "Accents"}
+{"command": "set_tool", "tool": "oils"}
+{"command": "set_paint_mode", "mode": "paint"}
+{"command": "set_brush", "roundness": 0.45, "rotation": "follow_stroke", "hardness": 0.7, "streaks": 0.35, "roughness": 0.25, "lift_off": 0.0, "loading": 1.0, "length": 1.0, "oiliness": 0.2}
+{"command": "set_color", "hex": "#C8252E"}
+{"command": "set_brush", "size": 24}
+{"command": "stroke", "points": [[315.4, 695.4], [369.2, 723.1], [423.1, 747.7], [476.9, 763.1]], "smooth": true}
+{"command": "set_color", "hex": "#B11E27"}
+{"command": "set_brush", "size": 20}
+{"command": "stroke", "points": [[330.8, 732.3], [384.6, 761.5], [438.5, 784.6], [484.6, 796.9]], "smooth": true}
+{"command": "set_color", "hex": "#86161E"}
+{"command": "set_brush", "size": 10}
+{"command": "stroke", "points": [[353.8, 769.2], [407.7, 800.0], [461.5, 818.5]], "smooth": true}
+{"command": "set_color", "hex": "#2B2622"}
+{"command": "set_brush", "size": 14}
+{"command": "stroke", "points": [[363.1, 827.7], [415.4, 846.2], [461.5, 855.4]], "smooth": true}
+{"command": "set_brush", "roundness": 1.0, "rotation": "none", "size": 6, "hardness": 0.85, "streaks": 0.0}
+{"command": "set_color", "hex": "#C9C6C0"}
+{"command": "stroke", "points": [[307.7, 769.2], [326.2, 744.6], [350.8, 760.0], [332.3, 787.7], [307.7, 769.2]], "smooth": true}
+{"command": "set_color", "hex": "#F2EEE8"}
+{"command": "set_brush", "size": 3.5}
+{"command": "stroke", "points": [[361.5, 723.1], [363.1, 723.1]]}
+{"command": "set_color", "hex": "#F2EEE8"}
+{"command": "set_brush", "size": 3.5}
+{"command": "stroke", "points": [[403.1, 753.8], [404.6, 753.8]]}
+{"command": "set_color", "hex": "#F2EEE8"}
+{"command": "set_brush", "size": 3.5}
+{"command": "stroke", "points": [[446.2, 776.9], [447.7, 776.9]]}
+{"command": "set_brush", "roundness": 0.4, "rotation": "follow_stroke", "hardness": 0.5, "streaks": 0.55, "roughness": 0.35, "lift_off": 0.6}
+{"command": "set_color", "hex": "#D2BFA2"}
+{"command": "set_brush", "size": 12}
+{"command": "stroke", "points": [[161.5, 861.5], [230.8, 884.6], [307.7, 880.0]], "smooth": true}
+{"command": "set_color", "hex": "#EDE4D5"}
+{"command": "set_brush", "size": 12}
+{"command": "stroke", "points": [[146.2, 938.5], [215.4, 956.9], [292.3, 953.8]], "smooth": true}
+{"command": "set_color", "hex": "#C5AE8F"}
+{"command": "set_brush", "size": 12}
+{"command": "stroke", "points": [[169.2, 800.0], [215.4, 830.8], [253.8, 838.5]], "smooth": true}
+{"command": "save", "path": "/Users/kevingaddy/Desktop/sargent-study.oxide"}
+{"command": "export", "path": "/Users/kevingaddy/Desktop/sargent-study.png"}
+{"command": "export", "path": "/private/tmp/claude-501/-Users-kevingaddy-Documents-Vault/ad5178b7-48ab-4132-9544-e6950b1463c0/scratchpad/sargent/final.png"}

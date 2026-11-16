@@ -1,0 +1,195 @@
+Back to [[Oxide|Home]] · See also [[Oxide Development Plan]] · [[Oxide Feature List]]
+
+How brush tips are made. another app uses **two different mechanisms** (noted by Kevin, 2026-10-12), and Oxide will follow the same split.
+
+## 1. Stamp brushes (standard and texture brushes)
+**another app:** standard and texture brushes are built by **stamping** a tip image repeatedly along the stroke.
+
+**Oxide today:** this is what we already do, but with a *procedural* tip: a math ellipse with hardness, roundness, and angle (`Brush::coverage`). Each dab is a stamp.
+
+**✅ Texture tips (built 2026-10-13)**: `oxide-engine/src/tips.rs`. Six tips generated in code (no image files, clean-room): **Sponge** (porous fbm blobs), **Chalk** (fine grain), **Splatter** (90 drops, more near the middle), **Dry brush** (streaks along the direction of travel, ragged ends), **Rag** (ridged noise, crumpled cloth), **Speckle** (sparse dots on a jittered grid). 256² masks made once on first use, sampled bilinearly in the tip's own frame (so size, roundness, angle and follow-stroke apply); hardness doesn't apply. **Jitter** per dab (seeded by the dab): angle (up to a full turn), size (down to 30%), scatter (up to one radius). Lessons: texture tips need **wide spacing (0.25–0.7)** or overlapping stamps fill each other's holes; the dry-brush tip needed a middle setting (too few streaks looked thin, too many filled in). **Imported tips** (2026-10-13): `Tip::Image` from Photoshop .abr (sampled tips), GIMP .gbr/.gih (multi-frame: a random frame per dab) and images; library in Application Support/Oxide/tips. Details in [[Oxide Progress]].
+
+**Original plan (kept for reference): texture tips**
+- A tip can be a **grayscale image** (an alpha mask) instead of the ellipse: sponge, dry brush, grunge, chalky, splatter, ...
+- The stamp is **scaled** to the brush size and **rotated** by the angle. Later it can follow stroke direction or pen tilt.
+- Per-dab **jitter** for natural variation (rotation, size, scatter). Optional and off by default.
+- **Grain:** a separate paper/canvas texture that modulates how much paint lands, so paint catches the paper's tooth. Same mechanism, applied in canvas space instead of brush space.
+- Presets stay **shapes only** (see [[Oxide Progress]], "Media vs. brush shapes"). A preset's shape gains a `tip` field: `Round` (procedural) or `Texture("sponge")`.
+- **Clean-room:** we make our own tip images, either generated procedurally in code (noise, scattered dots, streaks) or painted by Kevin. Never copied from another app.
+
+**Engine design sketch**
+```rust
+enum Tip {
+    Round,                  // current procedural ellipse
+    Texture(Arc<TipImage>), // grayscale mask, sampled with rotation + scale
+}
+// Brush::coverage(dx, dy) samples whichever tip is active.
+// Everything downstream (wet paint, smudge, erase, undo) keeps working unchanged.
+```
+
+## 2. Bristle brushes (particle / strand engine)
+**another app:** the newer **Bristle Brushes** use a **particle-based strand engine**. The brush is simulated as many individual hairs.
+
+**Why it matters for Oxide:** this is what makes an oil stroke look like a **real brush stroke**, with streaks, ridges, uneven paint, and split edges. It's probably the single biggest visual upgrade for oils and acrylics.
+
+> **✅ Built 2026-10-13** (`oxide-engine/src/stroke/bristle.rs`). What shipped (the plan below is kept for reference):
+> - **Settings** (`Bristles`, part of the brush *shape*, so presets carry them): **count** 4–300, **thickness** (0 = hairline gaps / scratchy, 0.5 = solid with fine streaks, 1 = fat hairs), **spread** (splay under pressure), **stiffness** (lag on curves). Shape, roundness (flat/filbert), angle and rotation mode come from the normal tip.
+> - **Layout:** a sunflower spiral over the tip with a little jitter; fixed per hair count, so the same brush has the same hairs every stroke. Per stroke, each hair gets its own drying rate.
+> - **Each step:** every hair moves toward its spot in the (turned, sized) tip with lag `0.25 + 0.75 × stiffness`; it touches only if its *reach* (≈ distance from the middle + jitter) is within the contact radius `(0.4 + 0.6 × pressure)`, so light pressure = middle hairs only; spread splays them by `1 + spread × (pressure − 0.5) × 0.6`. A touching hair draws a line of small round dabs from its last position.
+> - **Paint per hair (oils):** its own color; picks up the wet paint right under it (oiliness), gets fed clean paint while the brush has some, runs dry at `amount^drain` (drain 0.5–1.6), so streaks break up unevenly. Pigment mixing on the canvas per hair (cached per color). Builds/plows impasto like stamps, so each hair leaves its own ridge.
+> - **Dry media** with bristles draw the brush color per hair (dry-brush ink, etc.). **Erase** works hair by hair.
+> - **Steps** are as long as a hair is thick (`max(spacing, hair radius × 0.7)`), so big brushes stay fast: ~0.2 ms (r 20, 60 hairs) to ~1.7 ms (r 100, 300 hairs) per 10 px of travel.
+> - A follow-stroke tip waits until the brush moves before laying out its hairs (otherwise they swing round and draw hooks at the start).
+
+**How it would work**
+- A brush = **N bristles** (say 30–200), each a particle with:
+  - an **offset** from the brush center (laid out to the brush shape: round, flat, filbert, ...)
+  - its own **paint load** (runs dry independently, giving broken, dry-brush streaks for free)
+  - its own **color** (so **Multicolor brush** comes naturally: load different bristles with different colors)
+  - its own **stiffness and length**, so it lags and splays a little behind the brush center
+- Each frame, every bristle **follows** the brush with some lag and draws a **thin line** from its previous to its new position, depositing and picking up paint (reusing the wet-paint logic per bristle).
+- **Pen data drives it:**
+  - **pressure** → bristles splay wider and more touch the canvas
+  - **tilt** → which side of the brush touches
+  - **rotation** → flat brushes turn
+  - This ties into milestone 2 (XP-Pen).
+- **Brush rotation follows stroke direction** for flat brushes, so the flat edge stays oriented like a real brush.
+- Works naturally with impasto later: each bristle leaves a ridge in the height map.
+
+**Engine design sketch**
+```rust
+struct Bristle { offset: Vec2, pos: Vec2, load: f32, color: Color, stiffness: f32 }
+struct BristleStroke { bristles: Vec<Bristle>, /* + wet state */ }
+// Alternative to Stroke for bristle presets; same begin/line_to API,
+// so the app, undo, and layers don't care which engine painted.
+```
+
+## Done so far
+- ✅ **Natural stamp tips** (2026-10-12): roughness (ragged edges), bristle streaks (fixed per stroke, along the stroke direction), lift-off taper, and dry-brush dropout. This is a procedural step toward both texture tips and bristles. See [[Oxide Progress]].
+
+- ✅ **Rotation modes** (2026-10-13): None and Follow stroke work; Pen tilt and Pen rotation are waiting for milestone 2. The cursor shows the tip shape plus a direction line. See [[Oxide Progress]].
+
+## Impasto model (built 2026-10-13)
+How thick paint works in Oxide; details and test images in [[Oxide Progress]].
+
+**Data, per layer:** `relief` = total paint thickness (0 flat … 2 max; 1 ≈ a thick loaded stroke) and `wet_relief` = the part of it that's still wet. Both travel with the paint through undo, Transform, Merge and `.oxide` files.
+
+**Each dab of a wet stroke** (`ReliefDab`), in order:
+1. **Plow** (only wet thickness): scrape wet paint from under the brush's middle and push it up into ridges along the edges (`4c(1 − c)`, strongest where the tip's coverage is half). Force by mode × pressure: Paint 0.5, Paint & Mix 0.45, Paint & Blend 0.35, Blend 0.2.
+2. **Smear**: level the wet thickness toward what the brush is carrying (it picks up the wet thickness under it as it goes), by oiliness.
+3. **Build**: fresh paint rises to `brush thickness × paint left × √coverage`, so bristle streaks leave soft grooves and a running-dry brush goes thinner.
+4. Dried thickness is a base: new paint sits on top of it (total capped at 2).
+
+### Does paint build up if I keep painting one spot? (2026-10-14)
+**No: it lays one coat, it isn't a pump.**
+- **Wet paint fills to one coat, then stops.** Each dab only *raises* the paint toward its target (`brush thickness × paint left × √coverage`; `if target > h` in `canvas.rs`). The first pass lays a full coat; going over it again while it's wet doesn't pile it higher.
+- **Scrubbing wet paint moves it around instead of adding.** Over wet thick paint the brush **plows** (scrapes from under its middle, pushes ridges up along its sides) and **smears** (levels toward what it carries). Going back and forth leaves little peaks where the brush turns around (the spiky ends you see at the top and bottom of a scrubbed stroke), like dragging a real loaded brush to and fro.
+- **The brush never runs out (2026-11-14):**, a loaded brush paints the same from the start of a stroke to its end. (It used to empty as it travelled, set by a **Length** setting; that was removed. See below.)
+- **Thickness builds up in layers, as with real paint:** once paint is dry (Dry button), new wet paint sits *on top of* the dried thickness, so every layer adds height, up to the cap (total `MAX_RELIEF = 2.0`, about two full coats).
+
+**Length removed; tapered ends instead (2026-11-14).** Paint running out mid-stroke was true to life but got in the way, so `Brush::length` and the per-dab drain are gone: `WetPaint.amount` is the brush's Loading for the whole stroke (0 only for an empty brush: smudge, Blend mode, a scraping knife), and bristle hairs no longer dry out one by one. Strokes now get their shape from the **taper** instead: Oils & Acrylics starts with Taper 0.2 on both ends and no lift-off (lift-off fades and breaks up the end, which looked like running out). A stroke shorter than the taper gets a taper that fits it (`Brush::taper_fit`): all its dabs are still held back at pen-up, so a tap paints a full dab and a short stroke swells to a body. A start-only taper holds dabs back too, for the same reason.
+
+**Rough ends (2026-11-14).** `Brush::rough_ends` (0..=1) breaks the ends of a stroke up like a drying brush, with or without a taper. The end zone is `Brush::ends_length()` (the taper's length, or `min(6 × radius, 120)` px without a taper; Taper ends picks the ends), and `Brush::end_closeness` goes from 1 at the end point to 0 at the zone's edge (`(1 − t)^0.6`, the same shape as `(1 − taper size)^0.3`). `rough_end_dryness = rough_ends × closeness` feeds the same dryness as lift-off (weak bristle streaks drop out, the paint only catches the paper's peaks), and for bristle brushes fewer hairs touch. The streak pattern is now laid out for the stroke's full-size radius (`DabTexture::pattern_radius`), so streaks stay put while the taper or lift-off shrinks the dabs; before, each dab's pattern scaled with its radius and the overlapping dabs filled the gaps in.
+
+### Smooth pen pressure and ink tapers (2026-10-14)
+**Problem:** with ink, the width followed pen pressure only in steps ("blocky"), and lines stopped at full width instead of thinning out as the pen lifted.
+
+**Why:** the tablet sends ~200+ readings a second, but the app used only the *latest* one, once per frame, and only the frame's final position. Pressure jumped once per frame, and the lift (pressure easing off to 0) arrives in the same frame as the pen-up, so it was never painted.
+
+**Fix:**
+- `pen.rs` keeps **every** pressure reading while touching (up to 64 between frames) and the app takes them each frame (`PenInput::take_samples`).
+- The canvas takes **every** position egui saw this frame (its `PointerMoved` events) and spreads the frame's readings along them in order (`pen::spread`), so each point has its own pressure. The engine already blends pressure between points dab by dab.
+- On pen-up, the last frame's moves and readings are painted **before** the stroke finishes, so the line thins out as you lift.
+- Ink's size response to pressure is now full (`size_pressure` 1.0, was 0.85): a light touch thins the line to 10% of its width (was 24%), so tapers have room.
+
+### Lift-off without lag: the stroke preview (2026-10-14)
+**Lift-off** tapers the end of a stroke when you let go. To do that the engine has to *hold back* the last dabs (up to 1.5 brush widths, at most 60 px) until it knows where the stroke ends. Dabs also only go down every **spacing** step. Both are in canvas pixels, so the paint used to trail behind the cursor: Kevin's "test" brush (lift-off 0.94, spacing 0.56, 90 bristles) trailed by ~70 canvas px, which is ~27 screen px at fit but **~560 screen px at 800%**. It felt like lag, but the app was running at full speed (benchmark: under 2 ms of work per frame).
+
+**Fix:** every frame, `Stroke::preview` paints the held-back dabs plus one at the cursor at full strength, using a *copy* of the stroke (so paint load, picked-up color and bristles aren't changed), after saving the pixels underneath. Next frame (and on pen-up), `Preview::restore` puts those pixels back before the real stroke continues. On pen-up the real tapered ending replaces the preview. The finished stroke and undo are exactly as before. Cost: ~1 ms per frame with the 90-bristle brush; still 120 Hz at every zoom.
+
+**Other tools:** Erase removes thickness (wet and dried). Ink, pencil, marker and airbrush add none; over wet paint they dry the color and the thickness under them. Dry Layer turns wet thickness into dried; Rewet makes it all wet again.
+
+**Lighting** (on screen and in exports): the stacked thickness of all visible layers gives a slope (averaged over 1 and 2 px), lit from the paper's Light angle at 40° height: brightness 0.35–1.8× by how much a slope faces the light, plus a gloss highlight (`cos³²`, minus what flat paint would get, so only slopes shine). Thick paint hides up to 85% of the canvas weave. Settings: Impasto depth and Gloss (Paper panel), Thickness (Properties).
+
+**Cast shadows** (2026-10-13): from each pixel, step up to 24 px toward the light; if the stacked thickness (× steepness) rises above the ray (which climbs `tan(light height)` per pixel), the pixel is shaded by up to 55% × Shadows, softer for paint just above the ray and for distant casters; the ray stops once it's above the thickest paint in the window. Redraws reach 26 px around a change.
+
+**Ideas not built yet:** per-bristle ridges from the bristle engine, heightmap export, a "keeps flowing" brush option (see above). (Per-layer impasto depth and the palette knife were built 2026-10-13.)
+
+## Engraving: taper and hatching (2026-10-14)
+Kevin wants drawings that look like wood or steel engravings: lots of parallel lines that follow the form and come to a point at both ends. Ink could only taper when the pen lifted, and every line had to be drawn by hand.
+
+**Taper** (a brush setting, Properties and Brush Creator → Stroke, 0–1): both ends of every stroke come to a clean point, even with a mouse. Unlike lift-off, the end doesn't fade or break up.
+- Each end's length is `taper × 16 brush radii`, at most 300 px.
+- The start: dabs are sized by how far along the stroke they are (`1 − (1 − t)²`, a quick swell like a burin cut).
+- The end: the engine holds back that many dabs (like lift-off) and sizes them by their distance from the end on pen-up. The live preview already draws the point at the cursor, so what you see while drawing is what you get.
+- **Both ends** checkbox (under the slider, added 2026-10-14): off = the stroke is full size at one end and tapers to a point at the other. **⇄ Reverse** picks which end: off, it starts full and ends at a point; on, it starts at a point and ends full, and a hatch's Break up moves to the start with it. For hatch lines the end is the second rail (Across), or where you finished drawing the rails (Along). Engine: `Brush::taper_ends` (`TaperEnds::Both / Start / End`); only the end needs dabs held back. Agents: `set_brush taper_ends "both" / "start" / "end"`. Since 2026-10-15 these are always shown, greyed out while Taper is 0 (picking a preset often sets Taper to 0, which used to make them vanish). On the Hatch tool they sit at the top of Properties with Lines and Edge rail.
+
+![Oxide Taper Ends Test](Attachments/Oxide-Taper-Ends-Test.png)
+*Hatch lines with taper 0.9: both ends, end only, start only (Reverse).*
+- Presets in a new **Engraving** group: Engraver (3 px, taper 0.6), Engraver Fine (1.5 px, 0.8), Engraver Bold (6 px, 0.5).
+
+**Hatch tool** (H): drag a guide curve ("rail") along one side of a shape, then another along the other side, and evenly spaced lines fill between them. Code: `oxide-commands/src/hatch.rs` (shared by the app and the `hatch` agent command), `oxide-app/src/app/hatch.rs` (the tool).
+- **Lines:** Across (rail to rail, like a leaf from midrib to edge) or Along (beside the rails, morphing from one to the other, like down a stem).
+- **Spacing** (px), **Fade** (each line thins from start to end: Across, toward the second rail; Along, toward where you finished the rails. Fixed 2026-10-14: Along used to thin whole lines toward the second rail instead. Uses pressure, so the brush's size-pressure must be on, which it is for Hatch), **Slant** (lines lean toward where you finished the rails, like veins toward a leaf tip), **Bend**, **Wobble** (lines bow and stop short a little so it looks hand-cut).
+- The hatch tool's own brush starts as a 2 px Engraver line (taper 0.6), so each line tapers.
+- Until you do anything else, changing any setting (or the size, color, taper) redraws the last hatch in place: it undoes it and paints it again with the same rails and wobble. Esc lets go of a half-drawn first rail.
+- Rails drawn in opposite directions are turned around automatically, and drawn rails are smoothed so hand jitter doesn't show.
+- The whole hatch is one undo step.
+- **Break up** (slider 0–1, added 2026-10-14; first a checkbox, which is now 0.5): lines break into dashes, then dots, as they thin, the way engravers show light on a form. Each line is solid at first, breaks over its last `0.9 × amount` (with a taper at **both ends**, over `0.45 × amount` at each end, so at 1 both ends break up and only the middle stays solid) (and, with Fade, wherever it has thinned past `0.6 × (1 − amount)`), with dashes shrinking from ~12 line widths to a dot and gaps widening from ~1 to ~3 widths, a little random. The pieces are painted as short untapered strokes sized by the line's own taper, so the line keeps its pointed shape and short dashes don't vanish.
+
+![Oxide Hatch Leaf Test](Attachments/Oxide-Hatch-Leaf-Test.png)
+*Test render (oxide-run): top half spacing 7, fade 0.6, slant 1, bend 0.3; bottom half spacing 8, fade 0.5, slant 1, bend −0.3; rails stroked with a 2.5 px Engraver.*
+
+![Oxide Hatch Break Up Test](Attachments/Oxide-Hatch-Break-Up-Test.png)
+*The same leaf with Break up 0.5.*
+
+![Oxide Hatch Break Up Range](Attachments/Oxide-Hatch-Break-Up-Range.png)
+*Break up 0.15, 0.5 and 0.9 (fade 0.5, spacing 7).*
+
+- **Edge rail** (Along only, checkbox, added 2026-10-14): after the two rails, drag a third (drawn in orange) across the gap: the curve the lines start on, like the round edge of a form, instead of the straight line between the rails' first points. It can run past the rails (only the part between them is used); drawn near the rails' far end, the lines end on it instead. The lines ease back into the plain two-rail shape by their other end (a Coons patch on three sides). Engine: `hatch_lines_with_edge`; agents: `hatch edge [[x, y], …]`.
+
+![Oxide Hatch Edge Rail](Attachments/Oxide-Hatch-Edge-Rail.png)
+*Along, without and with an edge rail (the circle).*
+
+- **Clear button** (added 2026-10-14, under the hint in Properties): **✖ Clear rails** drops the rails drawn so far (same as Esc); after a hatch, while it can still be redrawn, it becomes **✖ Remove hatch**, which takes the hatch back (Undo).
+
+- **Move** (added 2026-10-15): while the last hatch is live, **✥ Move** makes canvas drags slide its rails (edge too) and the arrow keys nudge it (1 px, Shift 10 px); it's redrawn by the same undo + repaint as a setting change, so paint under it stays put. Rotate/scale aren't built.
+
+- **Vary thickness** (slider 0–1, added 2026-10-15): each line gets a random overall width (±25% at 1) times two slow sine swells along it (±45%, repeating every ~60–500 px, random phases). Done in `vary_width`: the brush is enlarged by the biggest possible swell and size_pressure set to 1, and each point's pressure is recomputed so the size = brush's own pressure response (where Fade lives) × the variation. Its own random seed, so it doesn't reshuffle Break up. Agents: `hatch vary`.
+
+![Oxide Hatch Vary Thickness](Attachments/Oxide-Hatch-Vary-Thickness.png)
+*Vary thickness 0, 0.5 and 1.*
+
+**Ideas not built yet** (from the same discussion): a "Broken line" option for ordinary brush strokes (hatches have Break up), a white-line engraver for scratchboard, Repeat Last Stroke, a Threshold command (pure black and white for print), crosshatch (a second hatch at an angle in one step).
+
+## Palette knife (built 2026-10-13)
+A tool of its own (**Knife, K**), using the wet engine with `Brush.knife`:
+- **Spread** (loaded): fresh paint is **flat-topped** (`ReliefDab.flat`: full thickness wherever the blade covers more than 35%, no √coverage grooves), no bristle streaks (no tip texture), **strong plowing** (0.85 × pressure) with **sharp edge ridges** (push 3.5× the wet thickness under it). Running low, it skips over the canvas tooth (higher grain, via `reach`) instead of breaking into streaks.
+- **Scrape** (empty, Blend-like): wet paint under the blade comes off (`ReliefDab.scrape`, by blade coverage, up to 95% per pass) and it re-deposits only 15% of what it drags: a thin smeared film. Dried paint is untouched.
+- **Blade units:** a pixel is under a thin blade only for the blade's thickness, so knife effects are per `step / (2 × radius × roundness)`, i.e. one pass of the blade = the full effect at any spacing. (First version used the radius: the scrape removed only ~25%.)
+
+## MultiColored brush (built 2026-10-13)
+another app's Alt+M. `Brush.colors` (2–6) are loaded **side by side across the tip** (along the tip's own x axis, which is across the stroke for follow-stroke brushes): even bands with short soft seams (`multicolor::band_at`).
+- **Stamped tips:** each pixel of a dab takes the band color for its position across the tip (`DabStyle.bands`, with a pigment per band for pigment mixing). The brush's wet paint keeps one color per band: each band picks up the wet paint under **its own part of the tip** (a first version picked up the whole tip's average and washed the stripes out), and is fed by its own loaded color.
+- **Bristle brushes:** each hair is loaded with the band color where it sits; everything else is per hair already.
+- **Blending:** the loaded colors drift toward their (pigment) average by `1 − (1 − 0.045 × (0.5 + oiliness))^travel` per step, so oily paint mixes on the brush faster; first version (0.08) went muddy by mid-stroke.
+- A MultiColored brush starts each stroke clean (no dirty-brush carry-over).
+
+## Order to build (proposal)
+1. **Pigment mixing** (milestone 5): improves every brush type, including bristles, since each bristle mixes paint
+2. **Texture-stamp tips** + paper grain: smaller step that extends what we have
+3. **Bristle engine**: bigger and the most rewarding, best once pen pressure and tilt work (milestone 2)
+4. ✅ **Impasto** (milestone 6): height from stamps (bristle streaks make ridges), plus lighting, impasto depth, and gloss (2026-10-13). Real bristles will add their own ridges later.
+
+## Open questions
+- How many bristles before it gets slow on the CPU? This may be the point where painting moves to the **GPU** (wgpu compute).
+- Do stamp brushes and bristle brushes share one preset list (tagged by type), or separate groups "Texture Brushes / Bristle Brushes" tabs in its Brush Creator? another app's Brush Creator has exactly those two tabs, so probably mirror that.
+
+## Loading = how solid the stroke is (2026-11-14)
+Kevin compared another app's Loading (15 / 65 / 84 / 100) with ours: in Oxide every Loading above 0 came out almost opaque, because wet dabs composited *over* each other and ~25 overlap at every pixel (spacing 0.04), so a weak dab still piled up. Now:
+- **Build-up instead of stacking:** wet dabs set `DabStyle::flow = Some(share)`, with `opacity` = how solid the finished stroke is. In `dab_with`, `strength = 1 − (1 − opacity)^(share × min(1, 3 × coverage))`, so anywhere the brush covers fairly well builds up to exactly the stroke's opacity whatever the spacing (`Brush::spacing_share` = step / brush width); only the soft rim stays lighter. Bristle hairs use share 0.3 (about three of a hair's dabs overlap). Other dabs keep `flow: None` (`coverage × opacity`).
+- **The curve:** `loaded_cover(L) = 1 − (1 − L)^1.6` (0.15 → 0.23, 0.65 → 0.81, 0.84 → 0.95, 1 → 1), plus what an oily brush smears.
+- **Low loading drags:** `loading_dryness(L) = 0.7 × (1 − L)²` feeds the dry-brush dryness (weak bristle streaks drop out, the paint catches the paper's peaks); bristle brushes get fewer hairs touching.
+- **Taps:** a single dab has nothing to build up with, so it lays down the full amount (`Stroke::placed`, `flow_share`). Wet brushes therefore always hold back their latest dab until the next one or `finish` (dry brushes still hold nothing back).
+- Over wet paint, low loading glazes and mixes with it; full loading covers.
+- **Firm brushes cover dab by dab:** `Flow` also carries `firm` (set opacity × `loaded_cover`, before pen pressure). From 0.85 to 1 the strength eases from the build-up to plain `coverage × opacity`. Thin layers over different wet paint each pigment-mix, so a fully loaded brush built up in layers turned yellow-over-blue green; firm brushes now simply cover. Paint & Mix lays `0.8 + 0.2 × pressure` of the fresh paint.

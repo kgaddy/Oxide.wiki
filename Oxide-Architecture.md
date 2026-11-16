@@ -1,5 +1,4 @@
-
-Back to [[Oxide]] · See also [[Oxide Tech Stack]] (the libraries) · [[Oxide Brush Engine]] (how paint behaves) · [[Oxide AI Agent Control]] · [[Oxide Progress]]
+Back to [[Oxide|Home]] · See also [[Oxide Tech Stack]] (the libraries) · [[Oxide Brush Engine]] (how paint behaves) · [[Oxide AI Agent Control]] · [[Oxide Progress]]
 
 How Oxide's code is organized and how the pieces talk to each other, written for someone new to Rust. Read it top to bottom once, then use the file tables as a map. (Written 2026-10-14; about 21,500 lines of Rust.)
 
