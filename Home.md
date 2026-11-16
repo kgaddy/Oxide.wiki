@@ -1,1 +1,2 @@
-[[Architecture/Overview]]
+
+[Architecture](Oxide Architecture)
