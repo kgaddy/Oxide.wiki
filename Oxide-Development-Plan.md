@@ -8,7 +8,7 @@ Full details (every library and what it's for): [[Oxide Tech Stack]].
 - **wgpu** for GPU rendering
 - **egui** for the UI
 - Pen/tablet input: **XP-Pen** tablet (owned). octotablet doesn't support macOS, so the likely route is reading `NSEvent` pressure and tilt via objc2, or copying PhotoCraft's approach. See [[Oxide Setup]].
-- Code lives at `/Users/kevingaddy/Documents/Rust/Oxide` (outside the vault)
+- Code: [github.com/kgaddy/Oxide](https://github.com/kgaddy/Oxide)
 
 ## Milestones
 1. **Window + canvas.** Draw with the mouse using a hard round brush. Learn Rust basics and the wgpu/egui setup. ✅ First version done 2026-10-12 (see [[Oxide Progress]])
@@ -24,4 +24,4 @@ Full details (every library and what it's for): [[Oxide Tech Stack]].
 - `oxide-app`: the egui/wgpu desktop app that uses the engine.
 
 ## Before picking a final name
-Check crates.io, GitHub, and the app stores for "Oxide" conflicts. See [[Oxide Name Ideas]].
+Check crates.io, GitHub, and the app stores for "Oxide" conflicts.

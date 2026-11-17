@@ -7,7 +7,7 @@ Back to [[Oxide|Home]] · See also [[Oxide Development Plan]] · [[Oxide PhotoCr
 ## The standard: MCP (Model Context Protocol)
 - An open protocol: an app exposes **tools** (functions with JSON parameters) and **resources**; any MCP client (Claude Code, Claude Desktop, other agents) can discover and call them.
 - Official Rust SDK: the **`rmcp`** crate. It supports stdio (the agent launches the server) and HTTP/socket transports.
-- PhotoCraft does this (one command registry shared by UI, CLI, JSON control channel, and MCP server). another app has a "WebSocket Control" feature.
+- PhotoCraft does this (one command registry shared by UI, CLI, JSON control channel, and MCP server).
 
 ## What Oxide needs
 ### 1. A command layer (the foundation)
@@ -80,7 +80,7 @@ See [[Oxide Agent Prompts]]. Besides the reference photo tools above:
 Prompting guide and examples: [[Oxide Agent Prompts]]
 
 - Build: `cargo build --release -p oxide-agent` → `target/release/oxide-mcp`, `target/release/oxide-run`
-- **Claude Code:** `claude mcp add oxide -- /Users/kevingaddy/Documents/Rust/Oxide/target/release/oxide-mcp`
+- **Claude Code:** `claude mcp add oxide -- /path/to/Oxide/target/release/oxide-mcp`
 - **Claude Desktop:** add `"oxide": {"command": ".../oxide-mcp"}` under `mcpServers` in `claude_desktop_config.json`
 - **Scripts:** `oxide-run examples/agent-study.jsonl` (one JSON command per line; results as JSON lines)
 
@@ -93,7 +93,7 @@ Two headless programs live in `crates/oxide-agent` (the painting stays in memory
 
 Claude Desktop config (`claude_desktop_config.json`):
 ```json
-{ "mcpServers": { "oxide": { "command": "/Users/kevingaddy/Documents/Rust/Oxide/target/release/oxide-mcp" } } }
+{ "mcpServers": { "oxide": { "command": "/path/to/Oxide/target/release/oxide-mcp" } } }
 ```
 
 **oxide-run format:** each line is `{"command": "<name>", ...arguments}`, with the same names and arguments as the MCP tools (`echo '{"command": "describe"}' | oxide-run`). Lines starting with `#` or `//` are comments. Errors come back as `{"ok": false, "line": N, "error": "..."}`, and the exit code is 1.

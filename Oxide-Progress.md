@@ -4,7 +4,7 @@ A running log of what was built, how to run it, and Rust concepts learned along 
 
 ## How to run
 ```sh
-cd /Users/kevingaddy/Documents/Rust/Oxide
+cd path/to/Oxide
 cargo run -p oxide-app      # open the painting window
 cargo test                  # run the engine tests
 ```
@@ -81,7 +81,7 @@ Oxide/
 
 ---
 
-## 2026-10-12: interface, first pass ✅
+## 2026-10-12: Interface, first pass ✅
 Decided to build the **interface before the engine** (see [[Oxide UI Layout]]).
 
 **Built**
@@ -209,7 +209,7 @@ oxide-app/src/app/brush_creator.rs  Brush Creator window
 
 **Files** (File menu)
 - **New** ⌘N, **Open…** ⌘O, **Save** ⌘S, **Save As…** ⇧⌘S
-- **Save Iteration** ⌥⌘S: familiar. `sky.oxide` → `sky_001.oxide` → `sky_002.oxide`, keeping every version.
+- **Save Iteration** ⌥⌘S: `sky.oxide` → `sky_001.oxide` → `sky_002.oxide`, keeping every version.
 - **Import Image as Layer…** ⇧⌘I: PNG/JPEG on a new layer, centered (cropped if bigger). Undoable.
 - **Export PNG…** ⇧⌘E: the flattened painting
 - **Unsaved-changes safety:** a ● in the window title when modified. New, Open, Quit, and the window's close button ask **"Save changes?"** (Save / Don't save / Cancel). Undoing back to the saved state clears the ●.
@@ -294,7 +294,7 @@ layers/0.f32     raw float pixels per layer (premultiplied RGBA, little-endian),
 ---
 
 ## 2026-10-12: Media vs. brush shapes (design change) ✅
-**Kevin's point:** brush presets should be **shapes only**. Oil and acrylic are **media**: they can use the same brush, but the paint moves differently. This matches another app, where regular oils and acrylics are **one combined tool** with impasto depth, gloss, multicolor brush, and dirty brush options (and no glaze property).
+**Kevin's point:** brush presets should be **shapes only**. Oil and acrylic are **media**: they can use the same brush, but the paint moves differently. So oils and acrylics are **one combined tool** with impasto depth, gloss, multicolor brush, and dirty brush options (and no glaze property).
 
 **Now**
 - **Tools = media:** **Oils & Acrylics** (B), **Ink** (N), **Pencil** (P), **Marker** (M), **Airbrush** (A), plus Eraser (E), Smudge (S), Picker (I). Pastel is greyed out for later.
@@ -371,14 +371,14 @@ layers/0.f32     raw float pixels per layer (premultiplied RGBA, little-endian),
 **What you get** (new **Wet Media** panel on the right, above Layers)
 - **Dry layer** ⌘D: locks in the active layer's paint. Wet brushes now **glide over it** and paint on top without picking it up or smearing it.
 - **Dry all** ⇧⌘D: every layer
-- **Rewet**: makes the layer's paint workable again
+- **Rewet**: makes the layer's paint workable again ("wet the layer")
 - **Show wet paint**: tints wet areas blue
 - The panel says whether the current layer has wet paint. The same commands are in the **Layer** menu.
 - Undoable ("Undo Dry layer"). Undoing a stroke also restores wet and dry exactly.
 - **Saved in `.oxide` files**: wet paint is still wet when you reopen.
-- **Which media are wet:** Oils & Acrylics paint **wet**. Ink, Pencil, Marker, and Airbrush paint **dry**, and painting dry media over wet paint dries the paint underneath first. **Smudge** works on wet *and* dry paint smudge, and leaves wetness as it was.
+- **Which media are wet:** Oils & Acrylics paint **wet**. Ink, Pencil, Marker, and Airbrush paint **dry**, and painting dry media over wet paint dries the paint underneath first. **Smudge** works on wet *and* dry paint, and leaves wetness as it was.
 
-**Design: two buffers per layer**
+**Design: two buffers per layer (a wet buffer and a dry one)**
 - My first attempt kept a per-pixel "wetness" number on one combined pixel buffer. **Two tests failed and showed the flaw:** wet paint was already mixed into the dry paint under it, so a wet brush still picked up the *dry* color beneath.
 - **Fix:** each layer now has a **dry buffer** (locked-in paint) and a **wet buffer** on top. What you see is wet over dry.
   - Wet brushes deposit into, and pick up from, **only the wet buffer**
@@ -405,7 +405,7 @@ layers/0.f32     raw float pixels per layer (premultiplied RGBA, little-endian),
 
 **Ideas for later**
 - Paint that **dries over time** (an auto-dry timer, or acrylic drying faster than oil)
-- another app's **Fast dry** and **Wet the layer** variants, and per-medium drying speeds
+- **Fast dry** and **Wet the layer** variants, and per-medium drying speeds
 
 ---
 
@@ -438,7 +438,7 @@ layers/0.f32     raw float pixels per layer (premultiplied RGBA, little-endian),
 ---
 
 ## (Done) Planned for 2026-10-14: paper & canvas surfaces
-Plan is in [[Oxide Paper & Canvas Surfaces]]. another app treats paper as a **3D surface with depth and friction** (physics-based, from real materials), not a flat overlay, so paint catches on peaks, fills valleys, and settles.
+Plan is in [[Oxide Paper & Canvas Surfaces]]. Paper should be a **3D surface with depth and friction** (physics-based, from real materials), not a flat overlay, so paint catches on peaks, fills valleys, and settles.
 Start with: procedural height maps for a few paper types + lit display → then paint/surface interaction → then the paper selector UI.
 Also requested: **more export formats** (PNG with transparency, JPEG quality and background, BMP, TIFF, WebP, layered PSD). Plan in [[Oxide Export Formats]].
 Still queued after that: pigment mixing (milestone 5), bristle engine, impasto (milestone 6), XP-Pen pressure (when the tablet is back).
@@ -446,9 +446,9 @@ Still queued after that: pigment mixing (milestone 5), bristle engine, impasto (
 ---
 
 ## 2026-10-13: Paper & canvas surfaces (first version) ✅
-Plan: [[Oxide Paper & Canvas Surfaces]]. another app treats paper as a **3D surface with depth and friction**, not a flat overlay. Oxide now does the same (minus friction, for now).
+Plan: [[Oxide Paper & Canvas Surfaces]]. Paper is now a **3D surface with depth**, not a flat overlay (friction comes later).
 
-**Choices made** (Kevin's open questions, defaulting to another app's way)
+**Choices made** (Kevin's open questions, with the usual defaults)
 - The texture **shows on blank paper**, not only through paint
 - Light from the **top-left** by default, **adjustable**
 - **Six surfaces:** Smooth (hot press), Cold press, Rough, Canvas, Linen, Gesso panel
@@ -506,7 +506,7 @@ Kevin's verdict on the paper first (does the canvas weave look right? which surf
 ---
 
 ## 2026-10-13: New Artwork dialog (pick paper and size at the start) ✅
-**Kevin's request:** pick a paper type when starting **New Artwork** dialog (screenshot provided).
+**Kevin's request:** pick a paper type when starting, in a **New Artwork** dialog.
 
 **What you get:** a dialog **at startup** (unless turned off) and on **File → New** (⌘N)
 - **Left:** **Open…**, a **Recent** list (click to open; hover shows the full path; missing files greyed out), **Clear List**
@@ -517,7 +517,7 @@ Kevin's verdict on the paper first (does the canvas weave look right? which surf
   - Changing DPI in cm/inch keeps the *physical* size (more pixels); in pixel mode it keeps the pixels
 - **Canvas Size Info:** pixels, cm, inches, plus **≈ MB per layer** (orange warning over 1 GB). Each layer needs 32 bytes per pixel (dry + wet paint in floats).
 - **Size presets** in **Print / Screen / ★ Favorites** tabs:
-  - Print: A4 Default (200 DPI = 1654×2339, same), A4 300, A3, A5, Letter, **canvas-board sizes 8×10, 9×12, 11×14, 12×16, 16×20, 18×24**, Quarter and Half Sheet
+  - Print: A4 Default (200 DPI = 1654×2339), A4 300, A3, A5, Letter, **canvas-board sizes 8×10, 9×12, 11×14, 12×16, 16×20, 18×24**, Quarter and Half Sheet
   - Screen: HD, QHD, 4K, Square, Instagram, iPad Pro, Sketch
   - ☆/★ to favorite; **⊕** saves the current size under a name; **⊖** removes a custom size
   - Presets keep the current orientation
@@ -568,13 +568,13 @@ Kevin's verdict on the paper first (does the canvas weave look right? which surf
 ---
 
 ## 2026-10-13: Select Canvas dialog ✅
-**Kevin's request:** clicking the canvas should open options **Select Canvas** dialog (screenshot provided).
+**Kevin's request:** clicking the canvas should open options in a **Select Canvas** dialog.
 
 **What you get**
 - Opens by **clicking the canvas preview** (or **Select…**) in New Artwork, or **Select Canvas…** in the Paper panel (which changes the open painting; undoable)
 - **Canvas Texture** grid with lit grayscale thumbnails:
   - Hot Pressed, Cold Pressed, Rough, **Handmade**, **Washi**, Canvas, Fine Canvas, Linen, Gesso Panel, White Simple
-  - Each is our own procedural surface. The names are generic, not another app's codes.
+  - Each is our own procedural surface. The names are generic.
   - Plus **Texture Scale** (50–300%) and **Depth** sliders
 - **Canvas Color:**
   - The current color (click it to pick any color)
@@ -594,7 +594,7 @@ Kevin's verdict on the paper first (does the canvas weave look right? which surf
 ---
 
 ## 2026-10-13: Brush rotation modes ✅ (mouse modes) / ⏸ (pen modes)
-**another app's model (Kevin's notes):**
+**The model (Kevin's notes):**
 - **None:** the tip stays fixed
 - **Follow Trajectory:** the tip turns with the stroke direction and path
 - **Pen Tilt:** the tip turns with the stylus tilt
@@ -747,8 +747,8 @@ Plan: [[Oxide Export Formats]]. (Tablet unplugged for now, so pen tuning waits.)
 
 ---
 
-## 2026-10-13: Read the reference manual (interface)
-Kevin asked to document features worth implementing from the manual's interface section. I read the overview plus 11 sub-pages (Oils & Acrylics properties, Brush Creator, Visual Settings, Layers, Mixing Palette, Color, Tablet preferences, Menu Bar, Navigator, how tools are organized, Smudge/Liquify). The result is a backlog with status ✅/🟡/⬜/❌ and priorities P1–P3: [[Oxide Feature List]].
+## 2026-10-13: Feature backlog
+Kevin asked for a backlog of interface features worth implementing: oils & acrylics properties, brush creator, visual settings, layers, mixing palette, color, tablet preferences, menus, navigator, tool organization, smudge. The result is a backlog with status ✅/🟡/⬜/❌ and priorities P1–P3.
 
 **Biggest discoveries**
 - Oils have **paint modes** (Paint, Paint & Mix, Paint & Blend, Blend, Erase; keys 1–5) driven by pen pressure
@@ -785,14 +785,14 @@ Kevin asked to document features worth implementing from the manual's interface 
 - **An oily blue brush dragged through wet yellow carries green**
 - Two older tests that checked pickup mechanics now run in RGB mode, because with pigment, red + blue is dark violet, not "reddish". That's correct paint behavior.
 
-**Next for color** (from [[Oxide Feature List]]): **RYB color wheel**, **Mix Color (X)**, primary/secondary colors, then the **Mixing Palette** panel (now worthwhile, since mixing is real).
+**Next for color** (from the backlog): **RYB color wheel**, **Mix Color (X)**, primary/secondary colors, then the **Mixing Palette** panel (now worthwhile, since mixing is real).
 
 **Rust concepts used:** `f64` for the math (K/S of near-black is ~10¹⁵, beyond `f32` precision); `[f32; 3].map(...)` to convert all channels at once; a generated `const` table; `#[allow(clippy::excessive_precision)]` for long published constants; `#[cfg(test)] use` for imports only tests need.
 
 ---
 
 ## 2026-10-13: Mixing Palette panel ✅
-another app's Mixing Palette (see [[Oxide Feature List]] §9), built on the real paint engine.
+A Mixing Palette, built on the real paint engine.
 
 **What you get:** Window → **Mixing palette** or **⌘⇧M** opens a floating panel with a 640×400 palette surface.
 - **Tools:**
@@ -888,7 +888,7 @@ Kevin: "looks great" ✔
 ---
 
 ## 2026-10-13: Paint modes, Length, mouse Pressure, ⌘-drag ✅
-From the reference manual backlog ([[Oxide Feature List]] §3), batch #2.
+From the feature backlog, batch #2.
 
 **Paint modes** for Oils & Acrylics (buttons in Properties; keys **1–5**):
 1. **Paint**: pure color; no pickup, no mixing with the canvas (covers)
@@ -942,7 +942,7 @@ From the reference manual backlog ([[Oxide Feature List]] §3), batch #2.
   - **snapshot returned a PNG** (a burnt sienna stroke on cold press, with natural taper)
 - **Tests: 98** (73 engine + 11 commands + 14 app). New: commands parse from plain JSON; a full painting session (new, colors, brush, smooth stroke, layers, ink, pick, undo, snapshot); palette commands; helpful errors.
 
-**Observation from finally seeing a painting:** the **canvas weave texture is very strong**. It shows through the paint like basketwork (at depth 0.4–0.5). Tune it: a lower default depth, and/or another app's separate **Paper texture vs. Paint texture** visibility (backlog §6).
+**Observation from finally seeing a painting:** the **canvas weave texture is very strong**. It shows through the paint like basketwork (at depth 0.4–0.5). Tune it: a lower default depth, and/or separate **Paper texture vs. Paint texture** visibility (backlog §6).
 
 **Next phases:** (2) **live link**: the open app listens on a local socket so Claude paints *in your window*, with an "allow agents" switch and an indicator; (3) route the app's own UI actions through `Command` (macros, replay, time-lapse).
 
@@ -972,7 +972,7 @@ Kevin pasted the Sargent prompt with his photo (`~/Downloads/IMG_0482.jpg`). Thi
 ---
 
 ## 2026-10-13: View tools: rotate, flip, greyscale ✅
-Backlog batch #3 ([[Oxide Feature List]] §10). All are **view-only**: the painting itself never changes.
+Backlog batch #3. All are **view-only**: the painting itself never changes.
 - **Rotate the view:**
   - **hold R + drag** on the canvas (free rotation)
   - **⌘⌥← / ⌘⌥→** (15° steps); **⌘⌥0** resets
@@ -980,7 +980,7 @@ Backlog batch #3 ([[Oxide Feature List]] §10). All are **view-only**: the paint
   - Rotation pivots around the middle of the workspace. A fitted view stays fitted, and **Fit** accounts for the rotated canvas.
 - **Flip horizontal** (**Shift+F**, Navigator "Flip"): mirror the view to check the drawing with fresh eyes
 - **Greyscale** (**G**, Navigator checkbox): luminance computed in **linear light** (like a B&W photo), so values read correctly. Pure red shows as a mid-dark grey, pure blue as nearly black.
-- **another app zoom keys:** **0** = 100%, **.** = fit (⌘0 / ⌘1 still work)
+- **Zoom keys:** **0** = 100%, **.** = fit (⌘0 / ⌘1 still work)
 - **View menu:** rotate left/right, reset, flip, greyscale (checkmarks); **status bar** shows "View: rotated 30°, flipped, greyscale" while any are on
 - **Navigator:** the blue view box is now a **rotated quadrilateral** matching what's on screen; clicking it centers the view there in any rotation
 - **Painting, picking, zoom-at-cursor, ⌘-drag and the brush cursor all work rotated or flipped**: a fixed-angle tip's outline turns with the view; follow-stroke tips follow your hand
@@ -1011,7 +1011,7 @@ Backlog batch #3 ([[Oxide Feature List]] §10). All are **view-only**: the paint
 ## 2026-10-13: Canvas texture fix: separate Paper and Paint texture ✅
 **Problem** (seen in the agent test and every snapshot): the canvas weave's lighting multiplied over *everything*, so it showed through the paint like basketwork.
 
-**Fix**, another app's **Canvas Visibility** split (Paper panel, 0–10 sliders):
+**Fix**, a **Canvas Visibility** split (Paper panel, 0–10 sliders):
 - **Paper texture** (default **8**): how visible the texture is on **bare paper**
 - **Paint texture** (default **3**): how much shows **through paint**
 - Per pixel, the visibility blends between the two by **how much paint covers it**, so thick opaque paint mostly hides the weave while thin paint and bare canvas show it
@@ -1032,11 +1032,11 @@ Before (old look, 10/10) → after (defaults 8/3), same test strokes:
 **Tests: 106** (75 engine + 11 commands + 20 app). New: paint shows exactly paint-visibility × the paper's shading; zero visibility = no shading; older paper settings load with the defaults.
 
 ## 2026-10-13: Layer basics + tracing ✅
-Backlog batch #4 ([[Oxide Feature List]] §7, §13). All undoable, saved in `.oxide`, and available to AI agents.
+Backlog batch #4. All undoable, saved in `.oxide`, and available to AI agents.
 
 | Action | Where | Key |
 |---|---|---|
-| **Duplicate layer** ("… copy", above) | Layers panel, Layer menu | ⌘J |
+| **Duplicate layer** ("… copy", above) | Layers panel, Layer menu | ⌘J (⇧⌘D is Dry All) |
 | **Merge down** | Layers panel "Merge ⏷", Layer menu | ⌘E |
 | **Merge visible** / **to new layer** (keeps originals) | Layer menu | ⌥⌘E |
 | **Clear layer** | Layers panel, Layer menu | ⌘⌫ |
@@ -1061,7 +1061,7 @@ Backlog batch #4 ([[Oxide Feature List]] §7, §13). All undoable, saved in `.ox
 **Tests: 110** (78 engine + 12 commands + 20 app). New: lock transparency recolors without spilling or erasing; duplicate/merge/clear keep the picture and undo/redo; locks + tracing (one at a time, tracing color, undo); flags saved in files; an agent session importing a reference photo, tracing a stroke's color, and merging.
 
 ## 2026-10-13: Transform tool (⌘T) ✅
-Kevin asked how to resize an image imported as a layer: there was no way. Now **Layer → Transform…** (⌘T) moves, scales, rotates and flips the current layer's paint.
+Kevin asked how to resize an image imported as a layer: there was no way. Now **Layer → Transform…** (⌘T) moves, scales, rotates and flips the current layer's paint (no deform/perspective/warp yet).
 
 **On the canvas** (a blue box around the layer's paint):
 - Drag **inside** = move · a **corner** = scale, keeping proportions (**Shift** = free) · an **edge** handle = stretch one way · **outside** the box = rotate (**Shift** snaps to 15°)
@@ -1085,7 +1085,7 @@ Kevin asked how to resize an image imported as a layer: there was no way. Now **
 **Later:** deform (move single corners), perspective, warp; drag & drop import.
 
 ## 2026-10-13: Reference Image window; Import Reference Photo removed ✅
-Kevin: *Import Reference Photo* and *Import Image as Layer* did the same thing. Keep Import Image as Layer, and show the reference image in its **own window, just to look at** Reference Image panel:
+Kevin: *Import Reference Photo* and *Import Image as Layer* did the same thing. Keep Import Image as Layer, and show the reference image in its **own window, just to look at**, in a Reference Image panel:
 
 **Changes:**
 - **Removed** File/Layer → *Import Reference Photo…*. Tracing still works: Import Image as Layer → Transform → **Fit canvas** → tick **Tracing layer** in the Layers panel.
@@ -1100,7 +1100,7 @@ Kevin: *Import Reference Photo* and *Import Image as Layer* did the same thing. 
 Not verified on screen by Claude (no screen-capture permission); Kevin to check.
 
 ## 2026-10-13: Pen polish: stroke + pressure smoothing, tilt options ✅
-Backlog batch #5 ([[Oxide Feature List]] Preferences → Pen). All in **Window → Pen settings**, saved in settings.toml.
+Backlog batch #5 (pen preferences). All in **Window → Pen settings**, saved in settings.toml.
 
 **Smoothing**
 - **Stroke** 0–100: a **pulled-string stabilizer**. The brush hangs behind the pen on a string; it only moves when the pen pulls the string tight, and then along the string. Small wobbles never reach the canvas, so lines are steady and curves smooth. Higher = steadier, with more lag. The string is up to 60 screen points long, so it **feels the same at any zoom**. While painting with smoothing on, the string (a thin white line from the brush dot to the pen) is drawn on the canvas.
@@ -1137,7 +1137,7 @@ Kevin: the Dock still said "oxide-app". The Dock name comes from an **app bundle
 - Later: open `.oxide` files by double-click (file associations need open-file events)
 
 ## 2026-10-13: Impasto (milestone 6) ✅
-Thick paint with real relief, lit from the paper's light direction. another app's Impasto Depth + Gloss.
+Thick paint with real relief, lit from the paper's light direction. Impasto Depth + Gloss.
 
 ![impasto-test](Attachments/impasto-test.png)
 *Test strokes (not art): thickness 0.2 / 0.5 / 1.0, a flat brush following the stroke at thickness 1, a Blend pass across the third stroke, and a flat ink line.*
@@ -1182,7 +1182,7 @@ Kevin: painting a stroke over another should move the first one a bit, unless it
 **Engine:** `Canvas.wet_relief` (≤ `relief`; `Buffers` carries it too, so undo / transform / merge / files keep it); `ReliefDab.plow` (per dab, `1 − (1 − force)^travel` so spacing doesn't matter) and `push` (2.5 × the wet thickness under the brush, added as `4c(1 − c)` = strongest where the tip's coverage is half, its edge); `sample_relief` now reads wet thickness only. Files: `layers/N.wet-relief.f32` (older files load as dried). **Tests: 122** (85 engine + 12 commands + 24 app). New: a crossing stroke scrapes a furrow and raises a side ridge on wet impasto; on dried impasto nothing is scraped and the new paint piles up; wet thickness survives save/load.
 
 ## 2026-10-13: Bristle brushes (hair engine) ✅
-another app's Bristle Brushes: the tip is made of **separate hairs** instead of one stamped shape. The biggest step toward real oil strokes.
+Bristle brushes: the tip is made of **separate hairs** instead of one stamped shape. The biggest step toward real oil strokes.
 
 ![bristle-test](Attachments/bristle-test.png)
 *Test strokes (not art): Bristle Round; a flat bristle brush following a curve; a sparse, thin-haired flat (scratchy); an oily bristle stroke across wet blue (hairs pick up blue → green streaks); a soft, splayed round on a wave; and a pressure ramp 0.2 → 1 (bottom: middle hairs only at first, then the full width).*
@@ -1203,10 +1203,10 @@ another app's Bristle Brushes: the tip is made of **separate hairs** instead of 
 
 **Tests: 126** (89 engine + 13 commands + 24 app). New: firm stroke ≈ brush width and light pressure narrower; few thin hairs leave gaps; hairs pick up wet paint individually (streaky); a follow-stroke bristle brush paints nothing before it knows its direction; agent `set_brush bristles` on/off and the error for bristle settings without bristles.
 
-**Not yet:** MultiColored brush (load hairs with different colors, another app Alt+M), hair-by-hair cursor preview, per-hair length (splitting at the edges), bristle presets for the knife/fan shapes.
+**Not yet:** MultiColored brush (load hairs with different colors, ⌥M), hair-by-hair cursor preview, per-hair length (splitting at the edges), bristle presets for the knife/fan shapes.
 
 ## 2026-10-13: MultiColored brush ✅
-another app's MultiColored brush (Alt+M): several colors loaded side by side. A stroke starts **striped** with all of them, and they **blend toward their average** as the paint mixes on the brush.
+The MultiColored brush (⌥M): several colors loaded side by side. A stroke starts **striped** with all of them, and they **blend toward their average** as the paint mixes on the brush.
 
 ![multicolor-test](Attachments/multicolor-test.png)
 *Test strokes (not art): yellow, red and blue loaded on a flat stamped brush (top) and a flat bristle brush (bottom), both following the stroke.*
@@ -1225,7 +1225,7 @@ another app's MultiColored brush (Alt+M): several colors loaded side by side. A 
 **Not yet:** Mix Color (X), primary/secondary color + swap, saving MultiColor sets.
 
 ## 2026-10-13: Color batch: primary/secondary, Mix Color (X), RYB wheel ✅
-Three another app color features (backlog P1).
+Three color features (backlog P1).
 
 - **Primary + secondary color:** two overlapping swatches at the top of the Color panel (big = the color you paint with, small = secondary, starts white), the hex code, and **⇄ Swap**. Swap by clicking the small swatch, **⌘\\**, or **Edit → Swap Primary/Secondary Color**.
 - **Mix Color (X):** hold **X** and pick a color from a swatch, a recent color, the canvas (Picker tool, once per click), the mixing palette, or the reference image: it **mixes 50/50 into the current color** like paint (pigment mixing when Natural Colors is on) instead of replacing it. Tap several times to creep toward a color. The Color panel shows a reminder while X is held; listed in Help → Keyboard Shortcuts.
@@ -1236,7 +1236,7 @@ Three another app color features (backlog P1).
 Not checked on screen by Claude (no screen access); Kevin to check the new swatches and the RYB ring.
 
 ## 2026-10-13: Texture tips + jitter ✅
-another app's texture brushes: the tip **stamps an image** instead of a smooth ellipse.
+Texture brushes: the tip **stamps an image** instead of a smooth ellipse.
 
 ![texture-tips-test](Attachments/texture-tips-test.png)
 *Test strokes (not art), top to bottom: Sponge, Chalk, Splatter, Dry brush (oils), Rag, Speckle.*
@@ -1255,10 +1255,10 @@ another app's texture brushes: the tip **stamps an image** instead of a smooth e
 
 **Not yet:** importing your own tip images (PNG), per-dab opacity jitter, a "dual tip" (texture × shape).
 
-## 2026-10-13: Importing brush tips (Photoshop, another app, GIMP) ✅
-Kevin wanted to use the tips people use in Photoshop and another app.
+## 2026-10-13: Importing brush tips (Photoshop, PNG, GIMP) ✅
+Kevin wanted to use the tips people use in Photoshop and other painting apps.
 
-**What other apps use:** another app's tips are plain grayscale **PNG images** (white paint on black; its brush folder, `2. Grains`), and its Brush Creator builds tips from images. Photoshop brush packs are **.abr** files of *sampled* tips (one file can hold dozens). GIMP uses **.gbr** (one tip) and **.gih** (a set of variations).
+**What other apps use:** Many painting apps use plain grayscale **PNG images** for tips (often white paint on black). Photoshop brush packs are **.abr** files of *sampled* tips (one file can hold dozens). GIMP uses **.gbr** (one tip) and **.gih** (a set of variations).
 
 **Using it**
 - **Brush Creator → Shape & Grain → Import tips…** (pick one or several files): `.abr`, `.gbr`, `.gih`, PNG, JPEG, TIFF, WebP, BMP. The first imported tip becomes the current one; all appear in the **Tip** menu after the built-ins. **Remove tip** deletes an imported one. A tip with several variations (from .gih) shows "N variations" and each dab picks one at random.
@@ -1268,13 +1268,13 @@ Kevin wanted to use the tips people use in Photoshop and another app.
 - **AI agents:** `import_tip { path }`, then `set_brush tip: "image:<name>"`; the CLI and MCP server load the library at startup.
 
 ![tip-import-test](Attachments/tip-import-test.png)
-*Test (not art): top, another app's own "shape flat noisy" tip imported and used with oils following the stroke; bottom, GIMP's "Acrylic 01" (.gih, 4 variations) stamped with ink at full opacity (builds up solid; the frames' texture is intact).*
+*Test (not art): top, a white-on-black PNG tip imported and used with oils following the stroke; bottom, GIMP's "Acrylic 01" (.gih, 4 variations) stamped with ink at full opacity (builds up solid; the frames' texture is intact).*
 
-**What carries over / what doesn't:** Photoshop *sampled* tips (the image) ✅; Photoshop's *computed* round brushes (no image) and its brush dynamics/settings ✗ (Oxide's own settings apply). another app's saved brush presets (its own format) ✗, but their tip images ✅. GIMP .gbr/.gih ✅.
+**What carries over / what doesn't:** Photoshop *sampled* tips (the image) ✅; Photoshop's *computed* round brushes (no image) and its brush dynamics/settings ✗ (Oxide's own settings apply). Other apps' saved brush presets (their own formats) ✗, but their PNG tip images ✅. GIMP .gbr/.gih ✅.
 
 **Code:** engine `Tip::Image` + registry (`register_tip`, `image_tips`, `unregister_tip`; tips are leaked `&'static` so `Tip` stays `Copy`), masks of any aspect, `Brush.tip_frame` (picked per dab); `oxide_commands::tip_import` (readers for images, ABR v1/v2 and v6+ with PackBits and 16-bit, GBR v1–3, GIH; crop to the paint + cap at 512 px; library save/load/remove); `DialogFolder::Tips` (starts in Downloads, remembered).
 
-**Testing:** GIMP's real bundled brushes and a real another app tip import and paint correctly. **ABR is only tested with files built by the tests** (no .abr on this Mac) — the first real Photoshop pack is the real test. **Tests: 137** (93 engine + 19 commands + 25 app).
+**Testing:** GIMP's real bundled brushes and a real PNG tip import and paint correctly. **ABR is only tested with files built by the tests** (no .abr on this Mac) — the first real Photoshop pack is the real test. **Tests: 137** (93 engine + 19 commands + 25 app).
 
 ## 2026-10-13: Open Recent, drag & drop, double-click .oxide in Finder ✅
 Everyday conveniences.
@@ -1305,7 +1305,7 @@ A new tool, **Knife (K)** (it replaces the greyed-out "Knife" placeholder in the
 **Tests: 138** (94 engine + 19 commands + 25 app). New: a knife band has a flat top with edge ridges; scraping removes wet paint but not dried paint.
 
 ## 2026-10-13: Soft cast shadows + light height ✅
-another app's SoftShadows and Shadow Altitude: thick paint casts a soft shadow on the paint and paper beside it, away from the light.
+Soft shadows and shadow altitude: thick paint casts a soft shadow on the paint and paper beside it, away from the light.
 
 <img src="Attachments/shadows-light-20.png" width="400"> <img src="Attachments/shadows-light-60.png" width="400">
 *Test strokes (not art): an oil stroke and a knife stroke at Light height 20° (left: long shadows down-right, ridges stand out) and 60° (right: short shadows).*
@@ -1328,7 +1328,7 @@ The Brushes panel had grown to 35+ presets in one grid. Now:
 Live painting by agents (phase 2) is **on hold** at Kevin's request (2026-10-13).
 
 ## 2026-10-13: Per-layer impasto depth ✅
-another app's per-layer Impasto Depth (Layer Settings): e.g. a thick, deeply lit underpainting with a flat glaze or detail layer on top.
+Per-layer Impasto Depth (Layer Settings): e.g. a thick, deeply lit underpainting with a flat glaze or detail layer on top.
 
 <img src="Attachments/layer-impasto-test.png" width="400">
 *Test (not art): equally thick strokes; bottom layer's own depth 10 (strong relief), top "Glaze" layer's own depth 0 (flat).*
@@ -1340,7 +1340,7 @@ another app's per-layer Impasto Depth (Layer Settings): e.g. a thick, deeply lit
 - **Tests: 142.** New: a layer at depth 0 looks flat, deeper = stronger relief, slider moves are one undo step back to the painting's depth; saved and loaded per layer.
 
 ## 2026-10-13: Layer groups ✅
-another app's layer groups (Ctrl/Cmd+Alt+G), one level deep.
+Layer groups (⌥⌘G), one level deep.
 
 **Using it**
 - **Layer → Group Layer (⌥⌘G)** or the Layers panel's **Group** button puts the current layer in a new group ("Group 1"…). **Layer → Ungroup (⇧⌥⌘G)** or the group's **Ungroup** button dissolves it; the layers stay.
@@ -1394,7 +1394,7 @@ The biggest missing feature. Fixes "a cover-up pass wiped out finished detail" f
 
 **Tests: 155** (108 engine + 20 commands + 27 app). New: shapes' areas and soft edges, modes, feather, outline; painting stays inside a selection, fill/clear only the selection, selection undo; masks hide without erasing, on/off, paint-to-reveal as one undo step, save/load, export, apply + undo, merge bakes; agent selection + lasso mask + mask stroke.
 
-**Known:** ⌘A goes to Select All even while typing in a text field (the Mac menu takes it first). **Transform** still moves the whole layer, not just the selection. **Not yet:** paint a selection with a brush, magic wand / select by color, cut/copy/paste of a selection, expand/contract, save/load selections, viewing the mask as gray, clipping masks.
+**Known:** ⌘A goes to Select All even while typing in a text field (the Mac menu takes it first). **Transform** still moves the whole layer, not just the selection. **Not yet:** paint a selection with a brush (Paint Selection), magic wand / select by color, cut/copy/paste of a selection, expand/contract, save/load selections, viewing the mask as gray, clipping masks.
 
 ## 2026-10-13: Copy / Cut / Paste, transform the selection ✅
 Selection follow-ups.
@@ -1455,7 +1455,7 @@ oxide-engine/src/document/tests.rs      the document tests
 - **Pen:** every pressure reading between frames is painted, so a line's width follows the pen smoothly, and the last moves as the pen lifts are painted too, so lines thin out at the end. Ink's light touch now thins down to 10%, for tapers.
 
 ## 2026-10-14 – 15: Engraving: Taper and the Hatch tool ✅
-For drawings that look like wood or steel engravings. Full details: [[Oxide Brush Engine|Oxide Brush Engine#engraving-taper-and-hatching-2026-10-14]]. User guide: [[Oxide Hatch Tool]], [[Oxide Shared Brush Settings]].
+For drawings that look like wood or steel engravings. Full details: [Oxide Brush Engine → Engraving: taper and hatching](Oxide-Brush-Engine#engraving-taper-and-hatching-2026-10-14). User guide: [[Oxide Hatch Tool]], [[Oxide Shared Brush Settings]].
 - **Taper** (every brush, 0–1): stroke ends come to a clean point, even with a mouse. **Both ends** / **⇄ Reverse** choose which ends. Always shown, greyed out while Taper is 0.
 - **Engraver presets:** Engraver, Engraver Fine, Engraver Bold (Engraving group).
 - **Hatch tool (H):** draw two rails, and evenly spaced lines fill between them, **Across** or **Along**. Settings: Spacing, Fade, Slant, Bend, Wobble, **Vary thickness**, **Break up** (dashes and dots toward the thin end, at both ends with a two-ended taper).
@@ -1543,7 +1543,7 @@ Earlier: Kevin's verdict on the palette knife (K; Spread over wet and dried pain
 
 Earlier: Kevin: try double-clicking a .oxide in Finder, File → Open Recent, and dropping an image / .abr onto the window. Next candidates: **soft cast shadows** (impasto), **palette knife**, agent live link (phase 2), region fill helpers for agents.
 
-Earlier: Kevin: try **Import tips…** with a real Photoshop **.abr** pack (the first real-world ABR test) and some of another app's PNG tips. Next candidates: soft cast shadows (impasto), palette knife, agent live link (phase 2), region fill helpers for agents, Open Recent, drag & drop import, .oxide double-click.
+Earlier: Kevin: try **Import tips…** with a real Photoshop **.abr** pack (the first real-world ABR test) and some PNG tips. Next candidates: soft cast shadows (impasto), palette knife, agent live link (phase 2), region fill helpers for agents, Open Recent, drag & drop import, .oxide double-click.
 
 Earlier: Kevin's verdict on texture tips (presets Sponge, Chalk, Splatter, Dry Brush, Rag, Speckle; Brush Creator Tip + Jitter) and the color batch. The P1 backlog is essentially done. Next candidates: **import your own tip images**, soft cast shadows (impasto), palette knife, agent live link (phase 2), region fill helpers for agents, Open Recent menu, drag & drop import, .oxide file double-click.
 
@@ -1577,7 +1577,7 @@ Earlier: Kevin: try it from Claude Code (`claude mcp add oxide -- …/oxide-mcp`
 
 Earlier: Kevin's verdict on paint modes (try 1–5, V/A tap vs hold, ⌘-drag; with the pen, Paint & Mix / Paint & Blend at light vs firm pressure). Next batches: view rotate/flip/greyscale (#3), layer basics + tracing (#4), pen smoothing (#5), impasto (#6).
 
-Earlier: Kevin's verdict on palette notes. Then from the backlog ([[Oxide Feature List]]): paint modes, view rotate/flip/greyscale, layer basics (+ tracing), pen smoothing, impasto, bristles (try blue + yellow with an oily brush; toggle Edit → Natural Colors). Then: Mixing Palette panel, or paint modes, or view rotate/flip/greyscale.
+Earlier: Kevin's verdict on palette notes. Then from the backlog: paint modes, view rotate/flip/greyscale, layer basics (+ tracing), pen smoothing, impasto, bristles (try blue + yellow with an oily brush; toggle Edit → Natural Colors). Then: Mixing Palette panel, or paint modes, or view rotate/flip/greyscale.
 
 Earlier pending: Kevin's verdict on exports (try a PSD in Photoshop/Photopea) and on pen pressure (light touches, Pen settings meters, tilt direction), then on the New Artwork + Select Canvas dialogs and the paper surfaces. Then: **export formats** ([[Oxide Export Formats]]) or **pigment mixing** (milestone 5). Later: bristle engine, impasto, XP-Pen pressure.
 
@@ -1680,7 +1680,7 @@ Earlier pending: Kevin's verdict on exports (try a PSD in Photoshop/Photopea) an
 - Written from [[Oxide Setup]], [[Oxide Tech Stack]], [[Oxide Architecture]], [[Oxide AI Agent Control]], [[Oxide Agent Prompts]], [[Oxide Abstract Commands]], [[Oxide Recording Workflow]] and the code (Cargo.toml files, `scripts/bundle-macos.sh`, menus).
 - Covers requirements, installing Rust, running the app, building Oxide.app, a first painting, pen tablet setup, connecting Claude (MCP), `oxide-run` scripts, the Python generators, the settings folder, project layout, tests, the benchmark and editor setup. No personal paths: `<path-to-repo>` placeholders.
 - Checked: `oxide-run examples/agent-study.jsonl` and `describe` work; the menu names match the app.
-- Left as TODOs: **License** (no LICENSE file yet, see [[Oxide Release & Pricing]]) and **Contributing**.
+- Left as TODOs: **License** (no LICENSE file yet) and **Contributing**.
 - `CLAUDE.md` doesn't list README.md as an exception to the docs-in-the-vault rule yet.
 
 ## 2026-10-23: Windows and Linux builds ✅ (compile only)
@@ -1748,7 +1748,7 @@ The Mixing Palette borrowed the Oils & Acrylics brush, Thickness included, so pu
 
 
 ## Length removed: the brush never runs out, strokes taper instead (2026-11-14)
-Kevin compared an Oils stroke with another app: in Oxide the paint ran out partway (the stroke broke up into thin hair lines and faded), while another app keeps an even stroke to the end. "Although this is probably true to life it's inconvenient." First the default Length went to 1 for every tool; then Kevin asked to get rid of Length altogether and have strokes taper at the start and end instead.
+Kevin found an Oils stroke ran out partway (it broke up into thin hair lines and faded), when it should stay even to the end. "Although this is probably true to life it's inconvenient." First the default Length went to 1 for every tool; then Kevin asked to get rid of Length altogether and have strokes taper at the start and end instead.
 - **Engine:** `Brush::length` and the per-dab drain are gone. `WetPaint.amount` stays at the brush's Loading for the whole stroke (`initial` was dropped); a brush with no paint (smudge, Blend mode, a scraping knife) still only moves paint. Bristle hairs no longer dry out one by one (`Bristle::drain` removed).
 - **Taper fits the stroke:** `Brush::taper_fit` + `end_taper` in `stroke.rs`. A stroke shorter than the taper still has all its dabs held back at pen-up, so they get a taper fitted to its real length: a tap paints a full dab (it used to be a 0.5 px speck with any taper) and a short stroke swells to a body. A start-only taper now holds dabs back too. Long strokes are unchanged.
 - **Oils default:** Taper 0.2 on both ends, Lift-off 0 (lift-off fades and breaks up the end, which looked like running out). `recordings.START_BRUSHES["oils"]` matches.
@@ -1758,7 +1758,7 @@ Kevin compared an Oils stroke with another app: in Oxide the paint ran out partw
 - Tests: 120 engine (new `taper_fits_short_strokes_and_taps`, `paint_never_runs_out` replaces `low_loading_runs_dry`; `oily_brush_picks_up_color_and_stays_dirty` now uses Loading 0.6, since a full brush cleans itself faster), 43 commands, 39 app (new `old_settings_with_removed_items_still_load`). Clippy clean. Python: 3 `TestAbstract4` failures, the same as on the last commit (not from this change).
 
 ## Rough ends (2026-11-14)
-Kevin liked the tapered, even strokes but wanted "some breaking up of the stroke at the beginning and end" splayed bristle ends. New setting **Rough ends** (`Brush::rough_ends`, `BrushShape`/`BrushPreset.rough_ends`, `set_brush rough_ends`, in `info`, recorded): in the taper zones the brush paints drier toward each point (`rough_end_dryness` in `stroke.rs`, the same dryness lift-off uses); bristle brushes get fewer hairs touching. Oils & Acrylics starts at 0.6; every other tool 0.
+Kevin liked the tapered, even strokes but wanted "some breaking up of the stroke at the beginning and end", like splayed bristle ends. New setting **Rough ends** (`Brush::rough_ends`, `BrushShape`/`BrushPreset.rough_ends`, `set_brush rough_ends`, in `info`, recorded): in the taper zones the brush paints drier toward each point (`rough_end_dryness` in `stroke.rs`, the same dryness lift-off uses); bristle brushes get fewer hairs touching. Oils & Acrylics starts at 0.6; every other tool 0.
 - UI: a **Rough ends** slider in the Taper box, under Both ends, once Taper is above 0 (Properties, Settings → Tools, Quick, Brush Creator). Not on Hatch (its lines have Break up).
 - Fix that made it show: `DabTexture::pattern_radius`. The streak pattern was scaled to each dab's radius, so as the taper shrank the dabs the gaps moved and the overlapping dabs filled them in. It's now laid out for the stroke's full-size radius (this also makes lift-off streakier).
 - Tuned from test renders at 0, 0.5, 0.75 and 1 (sqrt curve was too short; `^0.3` carries it further in).
@@ -1766,14 +1766,14 @@ Kevin liked the tapered, even strokes but wanted "some breaking up of the stroke
 - Tests: new `rough_ends_break_up_the_tapered_ends_only` (gaps at the ends, none in the middle); `multicolor_brush` now samples the stroke's middle (x 40 was in the rough start). 121 engine, 43 commands, 39 app. Clippy clean. Built and installed to `~/Applications`.
 - Kevin's saved Oils start (`settings.toml`) set to `rough_ends = 0.6` by hand after he quit Oxide.
 
-## Loading works (2026-11-14)
-Kevin sent another app screenshots at Loading 15 / 65 / 84: Loading sets how much paint is on the brush (faint, streaky glaze at 15; solid at 84). A test render of ours at 0.15 / 0.65 / 0.84 / 1 showed all four nearly opaque: wet dabs stacked *over* each other, so overlap piled any loading up to solid. Changed wet paint to build up to the loading instead (details in [[Oxide Brush Engine]] → "Loading = how solid the stroke is"): `DabStyle::flow`, `Brush::spacing_share`, `loaded_cover`, `loading_dryness`, full-strength taps (`Stroke::placed`). Tuned from renders: a first try with a per-dab share left strokes narrow (the soft rim never filled in), fixed by letting any well-covered pixel build up fully.
+## Loading sets how solid a stroke is (2026-11-14)
+Kevin sent reference screenshots at Loading 15 / 65 / 84: Loading sets how much paint is on the brush (faint, streaky glaze at 15; solid at 84). A test render of ours at 0.15 / 0.65 / 0.84 / 1 showed all four nearly opaque: wet dabs stacked *over* each other, so overlap piled any loading up to solid. Changed wet paint to build up to the loading instead (details in [[Oxide Brush Engine]] → "Loading = how solid the stroke is"): `DabStyle::flow`, `Brush::spacing_share`, `loaded_cover`, `loading_dryness`, full-strength taps (`Stroke::placed`). Tuned from renders: a first try with a per-dab share left strokes narrow (the soft rim never filled in), fixed by letting any well-covered pixel build up fully.
 - Tests: new `loading_sets_how_solid_the_stroke_is_whatever_the_spacing` (0.15 glaze < 0.4, 1 solid, 0.5 in between, spacing 0.02 vs 0.1 within 0.08, a tap matches the stroke). The first version broke `thick_paint_casts_a_shadow_away_from_the_light` (a tap painted almost nothing) and `every_raster_format_round_trips` (holding a dab back for dry brushes broke callers that skip `finish`; now only wet brushes hold one back). 122 engine, 43 commands, 39 app. Clippy clean. Python: the same 3 old `TestAbstract4` failures.
 - Kevin's saved Oils start had Loading 0.11 (nearly solid before, a faint glaze now); set to 0.85 in `settings.toml` at his request.
 - Built and installed to `~/Applications/Oxide.app`.
 
 ## Full loading covers wet paint solidly (2026-11-14)
-Kevin: with Loading and Opacity at 1 (Paint & Mix, Flat paint, oiliness 0.03), yellow over wet blue came out green across the overlap, and light strokes were see-through. Cause: the build-up from "Loading works like another app's" lays every dab down as a thin layer, and pigment (Kubelka-Munk) mixing ran on each layer, so the strong blue tinted the yellow; under a light touch his Opacity pressure (0.43) and Paint & Mix's lighter fresh paint left ~10% blue in, which reads as green.
+Kevin: with Loading and Opacity at 1 (Paint & Mix, Flat paint, oiliness 0.03), yellow over wet blue came out green across the overlap, and light strokes were see-through. Cause: the build-up from "Loading sets how solid a stroke is" lays every dab down as a thin layer, and pigment (Kubelka-Munk) mixing ran on each layer, so the strong blue tinted the yellow; under a light touch his Opacity pressure (0.43) and Paint & Mix's lighter fresh paint left ~10% blue in, which reads as green.
 - `DabStyle::flow` is now `Option<Flow { share, firm }>`. `firm` = the brush's set opacity × `loaded_cover` (before pen pressure). From firm 0.85 to 1 the dab strength blends (eased, k²) from the build-up to the old `coverage × opacity`, so a fully loaded brush covers dab by dab and wet paint underneath doesn't mix into it. Lower loading still glazes as before.
 - Paint & Mix fresh paint is `0.8 + 0.2 × pressure` (was `0.4 + 0.6 ×`), so a light touch still lays most of the paint; it still mixes more (oiliness rises as pressure drops).
 - Renders: yellow over blue at pressure 1 / 0.75 / 0.6 all stay yellow with only a thin mixed seam at the soft edge; the loading 0.15 → 1 glaze test is unchanged.
@@ -1822,7 +1822,7 @@ Kevin's four screenshots (paprika painting with layers, the canvas rotated −40
 
 ## Repo scrubbed of laptop-specific paths (2026-11-15)
 Before open-sourcing, Kevin asked to make sure nothing is tied to his laptop. The Rust code had no hardcoded paths (settings, palettes, etc. use the OS's standard folders). Fixed:
-- `scripts/abstract/recorded/*.py` (7 files) had `/Users/kevingaddy/Documents/Rust/Oxide/scripts/abstract` in `sys.path`; removed (the relative parent folder already finds `recordings.py`). The generator (`recordings.to_python`) now only adds the absolute path when a recording is converted *outside* `scripts/abstract/recorded`.
+- `scripts/abstract/recorded/*.py` (7 files) had an absolute `…/Oxide/scripts/abstract` path in `sys.path`; removed (the relative parent folder already finds `recordings.py`). The generator (`recordings.to_python`) now only adds the absolute path when a recording is converted *outside* `scripts/abstract/recorded`.
 - `abstract4.py` docstring: dropped the absolute repo path.
 - Root `abstract4-basket-794611.jsonl` / `abstract4-slates-923775.jsonl`: export/save paths made relative (stray generator output; candidates to delete).
 - `CLAUDE.md` (had the vault path) renamed to `CLAUDE.local.md` and gitignored; Claude Code still loads it.
@@ -1830,3 +1830,14 @@ Before open-sourcing, Kevin asked to make sure nothing is tied to his laptop. Th
 - Left as is (intentional, not laptop-tied): Ko-fi `kevingaddy` links, `FUNDING.yml`, the bundle id `com.kevingaddy.oxide`.
 - Note: GitHub username is **kgaddy** (remote `github.com/kgaddy/Oxide`), not kevingaddy.
 - Older commits still contain the paths (git history); only matters if he wants a clean history.
+
+## Quick editor Remove button; missing-glyph icons fixed (2026-11-16)
+In the Quick section's editor (✎ Edit), each item's take-out button was `✕`, which the UI font doesn't have, so it drew as an empty box. It's now a **Remove** text button (`app/quick.rs`). Same problem on the Color section's `⇄ Swap` and the palette's `⇄ Reverse`: both now use the Phosphor `ARROWS_LEFT_RIGHT` icon (`app/panels.rs`). Built; needs `scripts/bundle-macos.sh --install` after quitting Oxide.
+
+## Docs moved to the GitHub wiki; wiki organized (2026-11-16)
+All Oxide documentation now lives in this GitHub wiki (`github.com/kgaddy/Oxide.wiki`) instead of an Obsidian vault, written in GitHub wiki style: hyphenated page files, no frontmatter or H1, `[[text|Page]]` links, images in `Attachments/`. The rule is in the repo's (gitignored) `CLAUDE.local.md`.
+- **Organized:** `Home.md` is now a real landing page grouped into *Using Oxide* (tools, workspace), *AI agents and scripting*, *Developing Oxide* and *Project notes*; every page is linked from it. Added `_Sidebar.md` (the same groups, short names) and `_Footer.md` (repo, MIT, Ko-fi).
+- **Personal paths removed:** machine-specific paths replaced with generic ones (`path/to/Oxide`, `/path/to/Oxide/target/release/oxide-mcp`, `~/Desktop/...`) in Setup, AI Agent Control, Agent Prompts, Recording Workflow, Abstract Commands, Development Plan and Progress.
+- **Fixed:** two links to a section of Brush Engine (wiki links can't hold `#anchors`; now plain Markdown links), and links to a non-existent "Paint Project Studio" page (now plain text). One page lost its leftover `# Title` line.
+- **Removed (2026-11-16, Kevin's call, since the wiki is public):** the internal planning pages *Oxide Release & Pricing*, *Oxide Name Ideas* and a feature-comparison page. Links to them were taken out of Home, the sidebar, Feature List, Development Plan, Agent Prompts and Progress.
+- **Competitor name removed everywhere (2026-11-16, Kevin: "i dont want their name in at all"):** every mention of the painting app Oxide was first modeled on, its maker and its product-specific feature names, about 110 in the wiki, was reworded neutrally (e.g. "as in X" dropped, "X's Mixing Palette" → "A Mixing Palette", the UI Layout's workspace tables now say "Panel", Vision describes "natural-media painting apps"). The clean-room rule stays, now worded as "never copies another app's…". Also removed from 5 code comments in the repo (`oxide-commands/src/tools.rs`, `oxide-engine/src/stroke.rs`). Keep it out of new docs and code too.

@@ -2,8 +2,8 @@ Back to [[Oxide|Home]] · See also [[Oxide Brush Engine]] · [[Oxide Feature Lis
 
 **Status:** ✅ first version built 2026-10-13: six surfaces, depth, scale, light, grain/reach interaction, undo, save. Not yet: friction, wet settling, preview thumbnails, imported papers. See [[Oxide Progress]].
 
-## How another app does it (Kevin's notes, 2026-10-13)
-another app handles paper textures through **high-fidelity, physics-based simulation derived from real-world materials**. Instead of applying a **flat overlay**, it treats the canvas as a **3D surface with depth and friction**, which directly affects how digital paint **flows and settles**.
+## The idea (Kevin's notes, 2026-10-13)
+Paper should come from **high-fidelity, physics-based simulation derived from real-world materials**. Instead of a **flat overlay**, the canvas is a **3D surface with depth and friction**, which directly affects how digital paint **flows and settles**.
 
 What that means:
 - The paper isn't a picture laid over the painting. It's a **height field** (hills and valleys of the tooth or weave) with **friction**.
@@ -42,7 +42,7 @@ What that means:
 - Performance: lighting the whole canvas every frame on the CPU may be slow. A good candidate to move to the **GPU (wgpu shader)**: height → normal → lit color. Possibly the first GPU piece of Oxide.
 
 ### 4. UI
-- **Paper selector** at the bottom of the Layers panel
+- **Paper selector** at the bottom of the Layers panel (showing the paper's name)
 - **Paper settings:** type, scale/grain size, roughness (height strength), friction, paper color (already exists)
 - **Instant paper preview**: live thumbnail of each paper while choosing
 - Changing paper should be **undoable** and **saved in `.oxide` files** (paper type + parameters, or the height map itself if imported)

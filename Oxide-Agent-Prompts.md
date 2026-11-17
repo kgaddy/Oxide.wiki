@@ -5,7 +5,7 @@ How to have Claude (or another MCP agent) paint with Oxide, plus example prompts
 ## Setup (once)
 In Terminal:
 ```sh
-claude mcp add --scope user oxide -- /Users/kevingaddy/Documents/Rust/Oxide/target/release/oxide-mcp
+claude mcp add --scope user oxide -- /path/to/Oxide/target/release/oxide-mcp
 claude mcp list        # should show "oxide … connected"
 ```
 - `--scope user` makes Oxide available in every Claude Code session, in any folder
@@ -87,7 +87,7 @@ export ~/Desktop/sargent-study.png.
 Add to a prompt: *"import my photo with import_image reference: true, then paint on the layer above; start each stroke on the color you want, use pick_color from: reference for exact colors, and lock transparency on finished layers before recoloring."*
 
 Originally a gap: Claude judged colors by eye and estimated coordinates. Status of the planned additions (see [[Oxide AI Agent Control]]):
-1. ✅ **`import_image`** (`reference: true` → **tracing layer**, [[Oxide Feature List]] §13)
+1. ✅ **`import_image`** (`reference: true` → **tracing layer**)
 2. ✅ **`pick_color` `from: "reference"`**: exact colors sampled from the photo
 3. ⬜ Optionally **`reference_snapshot`**: the photo at the same scale as the canvas, for side-by-side comparison
 

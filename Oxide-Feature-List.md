@@ -1,12 +1,12 @@
 Back to [[Oxide|Home]] · See also [[Oxide Vision & Features]] · [[Oxide Development Plan]]
 
-Based on another app's published feature list (2026-10-12), sorted by priority for Oxide's focus: **oils, acrylics, and pen & ink**.
+The features a natural-media painting app needs (2026-10-12), sorted by priority for Oxide's focus: **oils, acrylics, and pen & ink**.
 
 **Tiers**
 - **Core**: what makes Oxide Oxide; development plan milestones 1–6
 - **v1**: needed to feel like a real app
 - **Later**: nice to have
-- **Out**: not planned (mostly watercolor or app-specific)
+- **Out**: not planned (mostly watercolor, or outside Oxide's scope)
 
 ## Brushes & paint
 | Feature | Tier | Notes |
@@ -16,7 +16,7 @@ Based on another app's published feature list (2026-10-12), sorted by priority f
 | Impasto engine (thick paint) | Core ✅ | Relief map per layer, 2026-10-13 |
 | Lighting for impasto with soft shadows | Core 🟡 | Directional light + gloss + soft cast shadows + light height ✅ 2026-10-13; environment lighting later |
 | Inks (pen & ink) | Core ✅ | Smooth pressure width (2026-10-14); **Taper** setting points both stroke ends (2026-10-14); nib angle via roundness + rotation |
-| Engraving: Engraver brushes + Hatch tool | Core ✅ 2026-10-14 | Engraver / Engraver Fine / Engraver Bold presets; Hatch tool (H) fills between two drawn rails, Across or Along, with Edge rail, Fade, Slant, Bend, Wobble, Vary thickness, Break up, Move / nudge and Clear (2026-10-15). User guide: [[Oxide Hatch Tool]]; see [[Oxide Brush Engine\|Oxide Brush Engine#engraving-taper-and-hatching-2026-10-14]] |
+| Engraving: Engraver brushes + Hatch tool | Core ✅ 2026-10-14 | Engraver / Engraver Fine / Engraver Bold presets; Hatch tool (H) fills between two drawn rails, Across or Along, with Edge rail, Fade, Slant, Bend, Wobble, Vary thickness, Break up, Move / nudge and Clear (2026-10-15). User guide: [[Oxide Hatch Tool]]; see [Oxide Brush Engine](Oxide-Brush-Engine#engraving-taper-and-hatching-2026-10-14) |
 | Brush line stabilization | Core | Pulled-string style smoothing |
 | Bristle brushes | Core ✅ | Hair engine built 2026-10-13 (5 presets, Brush Creator controls, agents); see [[Oxide Brush Engine]] |
 | Dirty brush (carries leftover color) | Core ✅ | Falls out of the pickup model |
@@ -47,7 +47,7 @@ Based on another app's published feature list (2026-10-12), sorted by priority f
 | Filter layers | Later | |
 | Color picker / wheel | v1 | Pick from the painting: Picker tool (I), **Pick** button next to ⇄ Swap (one pick, then back to your tool), or hold **⌥** and click the canvas with any tool except Select (2026-10-14) |
 | RYB color wheel | v1 | Painter-friendly; pairs with pigment mixing |
-| Color mixing palette (mix on a virtual palette) | v1 ✅ | Paint/Blend/Erase/Pick on a small second document; saved with the painting; library later. See [[Oxide Feature List]] §9 |
+| Color mixing palette (mix on a virtual palette) | v1 ✅ | Paint/Blend/Erase/Pick on a small second document; saved with the painting; library later |
 | Color harmonies, gradient slider | Later | |
 | Selection tools, magic wand, paint selection | Later | |
 | Clone & fill tools | Later | |
@@ -64,12 +64,12 @@ Based on another app's published feature list (2026-10-12), sorted by priority f
 |---|---|---|
 | Light & dark UI | v1 | egui handles this |
 | Customizable interface (panels) | Later 🟡 | Panel sections can be dragged to reorder them or move them between the left and right panels ✅ 2026-10-29; per-tool **Quick** section with the controls you choose (tool properties, colors, Dry) ✅ 2026-10-29 (see [[Oxide UI Layout]]) |
-| Undo / redo | v1 ✅ | Not listed by another app, but essential |
+| Undo / redo | v1 ✅ | Essential |
 | Zoom, pan, rotate the canvas | v1 | Not listed, but essential |
 | Preview panel (navigator) | v1 | |
 | Straight line, ruler & perspective tools | v1 | Important for ink work |
-| Multiple reference images & reference guides | v1 🟡 | One Reference Image window ✅ 2026-10-13 (Window → Reference image); the photo is saved in each `.oxide` ✅ 2026-10-20; multiple images later. Ties in with [[Paint Project Studio]] ideas |
-| **Tracing layer** (each stroke picks its color from a reference image at the stroke start; layer marked "T", locked) | v1 ✅ | See [[Oxide Feature List]] §13 |
+| Multiple reference images & reference guides | v1 🟡 | One Reference Image window ✅ 2026-10-13 (Window → Reference image); the photo is saved in each `.oxide` ✅ 2026-10-20; multiple images later. Ties in with Paint Project Studio ideas |
+| **Tracing layer** (each stroke picks its color from a reference image at the stroke start; layer marked "T", locked) | v1 ✅ | |
 | Custom keyboard shortcuts | v1 | |
 | Full-screen mode | v1 | |
 | Instant paper preview | Later | |
@@ -94,9 +94,9 @@ Based on another app's published feature list (2026-10-12), sorted by priority f
 | Image thumbnails | Later | |
 | WebSocket / scripting control | Later | PhotoCraft has a JSON control channel to study |
 | Windows / Linux / macOS, Apple Silicon | v1 | Rust + wgpu give this for free |
-| Photoshop plug-in, gallery/social publishing | Out | app-specific |
+| Photoshop plug-in, gallery/social publishing | Out | Outside Oxide's scope |
 
-## Oxide-specific ideas (not in another app)
+## Oxide-specific ideas
 - **AI agent control via MCP**: Claude and other agents can create, paint, mix, and export, and see snapshots. See [[Oxide AI Agent Control]]
 - Deterministic stroke replay, which enables time-lapse and debugging (PhotoCraft does this)
-- Painting-aware link to [[Paint Project Studio]] references and swatches
+- Painting-aware link to Paint Project Studio references and swatches

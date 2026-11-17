@@ -1,13 +1,13 @@
 Back to [[Oxide|Home]] · See also [[Oxide Development Plan]] · [[Oxide Feature List]]
 
-How brush tips are made. another app uses **two different mechanisms** (noted by Kevin, 2026-10-12), and Oxide will follow the same split.
+How brush tips are made. Painting apps use **two different mechanisms** (noted by Kevin, 2026-10-12), and Oxide follows the same split.
 
 ## 1. Stamp brushes (standard and texture brushes)
-**another app:** standard and texture brushes are built by **stamping** a tip image repeatedly along the stroke.
+**Stamp brushes:** standard and texture brushes are built by **stamping** a tip image repeatedly along the stroke.
 
 **Oxide today:** this is what we already do, but with a *procedural* tip: a math ellipse with hardness, roundness, and angle (`Brush::coverage`). Each dab is a stamp.
 
-**✅ Texture tips (built 2026-10-13)**: `oxide-engine/src/tips.rs`. Six tips generated in code (no image files, clean-room): **Sponge** (porous fbm blobs), **Chalk** (fine grain), **Splatter** (90 drops, more near the middle), **Dry brush** (streaks along the direction of travel, ragged ends), **Rag** (ridged noise, crumpled cloth), **Speckle** (sparse dots on a jittered grid). 256² masks made once on first use, sampled bilinearly in the tip's own frame (so size, roundness, angle and follow-stroke apply); hardness doesn't apply. **Jitter** per dab (seeded by the dab): angle (up to a full turn), size (down to 30%), scatter (up to one radius). Lessons: texture tips need **wide spacing (0.25–0.7)** or overlapping stamps fill each other's holes; the dry-brush tip needed a middle setting (too few streaks looked thin, too many filled in). **Imported tips** (2026-10-13): `Tip::Image` from Photoshop .abr (sampled tips), GIMP .gbr/.gih (multi-frame: a random frame per dab) and images; library in Application Support/Oxide/tips. Details in [[Oxide Progress]].
+**✅ Texture tips (built 2026-10-13)**: `oxide-engine/src/tips.rs`. Six tips generated in code (no image files, clean-room): **Sponge** (porous fbm blobs), **Chalk** (fine grain), **Splatter** (90 drops, more near the middle), **Dry brush** (streaks along the direction of travel, ragged ends), **Rag** (ridged noise, crumpled cloth), **Speckle** (sparse dots on a jittered grid). 256² masks made once on first use, sampled bilinearly in the tip's own frame (so size, roundness, angle and follow-stroke apply); hardness doesn't apply. **Jitter** per dab (seeded by the dab): angle (up to a full turn), size (down to 30%), scatter (up to one radius). Lessons: texture tips need **wide spacing (0.25–0.7)** or overlapping stamps fill each other's holes; the dry-brush tip needed a middle setting (too few streaks looked thin, too many filled in). **Imported tips** (2026-10-13): `Tip::Image` from Photoshop .abr (sampled tips), GIMP .gbr/.gih (multi-frame: a random frame per dab) and images (PNG tips); library in Application Support/Oxide/tips. Details in [[Oxide Progress]].
 
 **Original plan (kept for reference): texture tips**
 - A tip can be a **grayscale image** (an alpha mask) instead of the ellipse: sponge, dry brush, grunge, chalky, splatter, ...
@@ -28,7 +28,7 @@ enum Tip {
 ```
 
 ## 2. Bristle brushes (particle / strand engine)
-**another app:** the newer **Bristle Brushes** use a **particle-based strand engine**. The brush is simulated as many individual hairs.
+**Bristle brushes** use a **particle-based strand engine**. The brush is simulated as many individual hairs.
 
 **Why it matters for Oxide:** this is what makes an oil stroke look like a **real brush stroke**, with streaks, ridges, uneven paint, and split edges. It's probably the single biggest visual upgrade for oils and acrylics.
 
@@ -84,7 +84,7 @@ How thick paint works in Oxide; details and test images in [[Oxide Progress]].
 **No: it lays one coat, it isn't a pump.**
 - **Wet paint fills to one coat, then stops.** Each dab only *raises* the paint toward its target (`brush thickness × paint left × √coverage`; `if target > h` in `canvas.rs`). The first pass lays a full coat; going over it again while it's wet doesn't pile it higher.
 - **Scrubbing wet paint moves it around instead of adding.** Over wet thick paint the brush **plows** (scrapes from under its middle, pushes ridges up along its sides) and **smears** (levels toward what it carries). Going back and forth leaves little peaks where the brush turns around (the spiky ends you see at the top and bottom of a scrubbed stroke), like dragging a real loaded brush to and fro.
-- **The brush never runs out (2026-11-14):**, a loaded brush paints the same from the start of a stroke to its end. (It used to empty as it travelled, set by a **Length** setting; that was removed. See below.)
+- **The brush never runs out (2026-11-14):** a loaded brush paints the same from the start of a stroke to its end. (It used to empty as it travelled, set by a **Length** setting; that was removed. See below.)
 - **Thickness builds up in layers, as with real paint:** once paint is dry (Dry button), new wet paint sits *on top of* the dried thickness, so every layer adds height, up to the cap (total `MAX_RELIEF = 2.0`, about two full coats).
 
 **Length removed; tapered ends instead (2026-11-14).** Paint running out mid-stroke was true to life but got in the way, so `Brush::length` and the per-dab drain are gone: `WetPaint.amount` is the brush's Loading for the whole stroke (0 only for an empty brush: smudge, Blend mode, a scraping knife), and bristle hairs no longer dry out one by one. Strokes now get their shape from the **taper** instead: Oils & Acrylics starts with Taper 0.2 on both ends and no lift-off (lift-off fades and breaks up the end, which looked like running out). A stroke shorter than the taper gets a taper that fits it (`Brush::taper_fit`): all its dabs are still held back at pen-up, so a tap paints a full dab and a short stroke swells to a body. A start-only taper holds dabs back too, for the same reason.
@@ -169,7 +169,7 @@ A tool of its own (**Knife, K**), using the wet engine with `Brush.knife`:
 - **Blade units:** a pixel is under a thin blade only for the blade's thickness, so knife effects are per `step / (2 × radius × roundness)`, i.e. one pass of the blade = the full effect at any spacing. (First version used the radius: the scrape removed only ~25%.)
 
 ## MultiColored brush (built 2026-10-13)
-another app's Alt+M. `Brush.colors` (2–6) are loaded **side by side across the tip** (along the tip's own x axis, which is across the stroke for follow-stroke brushes): even bands with short soft seams (`multicolor::band_at`).
+Shortcut ⌥M. `Brush.colors` (2–6) are loaded **side by side across the tip** (along the tip's own x axis, which is across the stroke for follow-stroke brushes): even bands with short soft seams (`multicolor::band_at`).
 - **Stamped tips:** each pixel of a dab takes the band color for its position across the tip (`DabStyle.bands`, with a pigment per band for pigment mixing). The brush's wet paint keeps one color per band: each band picks up the wet paint under **its own part of the tip** (a first version picked up the whole tip's average and washed the stripes out), and is fed by its own loaded color.
 - **Bristle brushes:** each hair is loaded with the band color where it sits; everything else is per hair already.
 - **Blending:** the loaded colors drift toward their (pigment) average by `1 − (1 − 0.045 × (0.5 + oiliness))^travel` per step, so oily paint mixes on the brush faster; first version (0.08) went muddy by mid-stroke.
@@ -183,10 +183,10 @@ another app's Alt+M. `Brush.colors` (2–6) are loaded **side by side across the
 
 ## Open questions
 - How many bristles before it gets slow on the CPU? This may be the point where painting moves to the **GPU** (wgpu compute).
-- Do stamp brushes and bristle brushes share one preset list (tagged by type), or separate groups "Texture Brushes / Bristle Brushes" tabs in its Brush Creator? another app's Brush Creator has exactly those two tabs, so probably mirror that.
+- Do stamp brushes and bristle brushes share one preset list (tagged by type), or separate "Texture Brushes / Bristle Brushes" groups, such as two tabs in the Brush Creator?
 
 ## Loading = how solid the stroke is (2026-11-14)
-Kevin compared another app's Loading (15 / 65 / 84 / 100) with ours: in Oxide every Loading above 0 came out almost opaque, because wet dabs composited *over* each other and ~25 overlap at every pixel (spacing 0.04), so a weak dab still piled up. Now:
+Kevin checked Loading at 15 / 65 / 84 / 100: in Oxide every Loading above 0 came out almost opaque, because wet dabs composited *over* each other and ~25 overlap at every pixel (spacing 0.04), so a weak dab still piled up. Now:
 - **Build-up instead of stacking:** wet dabs set `DabStyle::flow = Some(share)`, with `opacity` = how solid the finished stroke is. In `dab_with`, `strength = 1 − (1 − opacity)^(share × min(1, 3 × coverage))`, so anywhere the brush covers fairly well builds up to exactly the stroke's opacity whatever the spacing (`Brush::spacing_share` = step / brush width); only the soft rim stays lighter. Bristle hairs use share 0.3 (about three of a hair's dabs overlap). Other dabs keep `flow: None` (`coverage × opacity`).
 - **The curve:** `loaded_cover(L) = 1 − (1 − L)^1.6` (0.15 → 0.23, 0.65 → 0.81, 0.84 → 0.95, 1 → 1), plus what an oily brush smears.
 - **Low loading drags:** `loading_dryness(L) = 0.7 × (1 − L)²` feeds the dry-brush dryness (weak bristle streaks drop out, the paint catches the paper's peaks); bristle brushes get fewer hairs touching.

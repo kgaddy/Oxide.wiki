@@ -70,17 +70,17 @@ Pen support is a must-have. Needed from milestone 2; a mouse is fine for milesto
 - Learn wgpu tutorial: https://sotrh.github.io/learn-wgpu/
 
 ## Code location
-`/Users/kevingaddy/Documents/Rust/Oxide`. Kept outside the vault; the vault holds documentation only.
+Clone it anywhere: `git clone https://github.com/kgaddy/Oxide.git`. The commands below assume you're in that folder (`path/to/Oxide`). Documentation lives in this wiki, not in the repo.
 
 
-cd /Users/kevingaddy/Documents/Rust/Oxide
-cd ~/Documents/Rust/Oxide && scripts/bundle-macos.sh --install
+cd path/to/Oxide
+cd path/to/Oxide && scripts/bundle-macos.sh --install
 cargo run --release -p oxide-app   # fast build for painting (first build ~40 s)
 cargo run -p oxide-app             # debug build: quicker to compile, slower to run
 ## The Oxide app (Oxide.app) ✅ 2026-10-13
 To get a real Mac app (Dock, menu bar, Finder and Spotlight say **Oxide**, with its icon; a bare `cargo run` shows "oxide-app" in the Dock):
 ```sh
-cd /Users/kevingaddy/Documents/Rust/Oxide
+cd path/to/Oxide
 scripts/bundle-macos.sh --install   # builds release, makes Oxide.app, copies it to ~/Applications
 ```
 - Then open **Oxide** from Spotlight, Launchpad or `~/Applications` (drag it to the Dock to keep it there)

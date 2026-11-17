@@ -29,8 +29,8 @@ Two ways to see what you recorded:
 - **In the app:** **File → Import Script as Layer…** (or drop the `.jsonl` on the window) paints it onto a new layer of the open painting. One ⌘Z removes it.
 - **From the terminal:** add an export line to the end of the `.jsonl`, then run it:
   ```sh
-  echo '{"command": "export", "path": "/Users/kevingaddy/Desktop/kg.png"}' >> ~/Desktop/kg.jsonl
-  cd /Users/kevingaddy/Documents/Rust/Oxide
+  echo '{"command": "export", "path": "~/Desktop/kg.png"}' >> ~/Desktop/kg.jsonl
+  cd path/to/Oxide
   cargo run -q --release -p oxide-agent --bin oxide-run -- ~/Desktop/kg.jsonl
   ```
   (The conversion in step 3 leaves `export` and `save` lines out, so it's fine to leave this in.)

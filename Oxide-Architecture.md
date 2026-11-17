@@ -38,7 +38,7 @@ The top-level `Cargo.toml` just lists the four crates and sets build optimizatio
 | `examples/` | A sample agent script (`agent-study.jsonl`, JSON commands for `oxide-run`) |
 | `target/` | Build output (made by Cargo; never edit, safe to delete) |
 | `Cargo.lock` | The exact versions of every dependency (Cargo writes it; commit it) |
-| `CLAUDE.md` | Instructions for Claude (docs go in this vault) |
+| `CLAUDE.local.md` | Private instructions for Claude (docs go in this wiki); gitignored, not in the public repo |
 | `THIRD-PARTY-NOTICES.md` | License credit for code ported from others (spectral.js) |
 
 ## Rust ideas you'll see everywhere

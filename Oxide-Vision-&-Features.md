@@ -1,7 +1,7 @@
 Back to [[Oxide|Home]]
 
 ## Inspiration
-another painting app. Its paint behaves like real paint. Oxide aims for that feel in **oils, acrylics, and ink** rather than another app's watercolor focus.
+Natural-media painting apps whose paint behaves like real paint. Oxide aims for that feel in **oils, acrylics, and ink**, rather than the watercolor focus many of them have.
 
 Watercolor is the hardest medium because it needs a real fluid simulation (water flowing through paper, bleeding, granulation). Oils, acrylics, and ink depend mostly on how the brush interacts with the canvas, which is much more achievable.
 

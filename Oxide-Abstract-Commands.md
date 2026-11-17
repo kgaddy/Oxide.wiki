@@ -2,7 +2,7 @@ Back to [[Oxide|Home]] · See also [[Oxide Abstract Generator]] (what the script
 
 Every command for the scripts in `scripts/abstract/` (making paintings, the demo of each item, the tests), and the list of what the tests check. Written 2026-10-17.
 
-Run everything from the repo root (`/Users/kevingaddy/Documents/Rust/Oxide`).
+Run everything from the repo root (the `Oxide` folder you cloned).
 
 ## The commands
 | What                                 | Command                                                                                                                  |
