@@ -2,24 +2,11 @@ Back to [[Oxide|Home]] · All tools: [[Oxide Tools & Brush Properties]]
 
 ***
 
-<table align="center">
-  <tr>
-    <td align="center">
+<p align="center">
+<img src="Attachments/hatch-feature.png" alt="Hatch feature" width="346">&nbsp;&nbsp;&nbsp;<img src="Attachments/hatch-feature-2.png" alt="Hatch feature, user documentation" width="432">
+</p>
 
-<img src="Attachments/hatch-feature.png" alt="Hatch feature" width="346">
-
-<em>Hatch Feature</em>
-
-    </td>
-    <td align="center">
-
-<img src="Attachments/hatch-feature-2.png" alt="Hatch feature, user documentation" width="432">
-
-<em>User documentation.</em>
-
-    </td>
-  </tr>
-</table>
+<p align="center"><em>Left: Hatch Feature · Right: User documentation.</em></p>
 
 **Shortcut: H**
 
