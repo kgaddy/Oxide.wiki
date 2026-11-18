@@ -10,7 +10,7 @@ Back to [[Oxide|Home]] · All tools: [[Oxide Tools & Brush Properties]]
     </td>
     <td align="center">
       <img width="432" height="503" alt="Screenshot 2026-11-18 at 10 33 04 AM" src="https://github.com/user-attachments/assets/5b349000-0bca-4537-806c-01fe03535fe8"><br>
-      <em>User documentation.</em>
+      <em>Adding with Edge Rail</em>
     </td>
   </tr>
 </table>
