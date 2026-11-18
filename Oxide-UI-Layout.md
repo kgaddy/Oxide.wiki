@@ -84,6 +84,7 @@ Kevin: "I really dislike scrolling up and down for items in the panel." When pai
 - **"?" buttons:** each panel section's title has a small **?** next to its grip. Tools and Properties open the current tool's page, Brush presets opens Tools & Brush Properties, Paper opens Paper & Canvas Surfaces, and the rest open this page.
 - **Help menu:** Oxide Help (opens where you left off), *Tool* Help (e.g. "Ink Help"), Keyboard Shortcuts…, and Oxide Wiki Online.
 - **Tables:** the Markdown viewer's tables don't wrap their cells, so wide ones ran off the side of the window. Tables are shown as lists instead (`- **Setting**: what it does`; with more than two columns, the other cells get their headings). The wiki files themselves still hold real tables.
+- **HTML pictures:** a page can lay out pictures with an HTML `<table>` of `<img>` tags (the Hatch page does). The viewer can't draw HTML, and those pictures live on GitHub, so each one shows as its caption with an "open the picture online" link. Pictures stored in `Attachments/` are bundled and shown in the page.
 - **Where the pages come from:** a read-only copy of the wiki inside Oxide.app (see [[Oxide Setup]]). The wiki itself is never changed. Wiki links are turned into in-app links in memory as each page loads. Without a copy, the window offers the online wiki.
 - Code: `crates/oxide-app/src/app/help.rs` (loading, link rewriting, contents, search, the window, tests). Markdown is drawn with `egui_commonmark` 0.25 (the version for egui 0.36).
 

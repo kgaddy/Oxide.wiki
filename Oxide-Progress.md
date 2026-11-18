@@ -1859,3 +1859,4 @@ Kevin asked for a better Help, built from the wiki's *Using Oxide* pages, withou
 - **Not checked by eye yet:** the window's look in the running app.
 - **Next:** the short tool pages (Ink, Pencil, Marker, Airbrush, Eraser, Picker, Select) need more detail to make good help.
 - **Wide tables fixed (2026-11-18):** Kevin saw table rows run off the right edge of the help window (the Hatch page's settings table). The viewer's table cells never wrap, so `tables_to_lists` in `help.rs` turns each table into a wrapping list as the page loads. One new test.
+- **HTML picture tables (2026-11-18):** the Hatch page's two screenshots (an HTML table with GitHub-hosted images) showed as raw tags. `html_pictures` in `help.rs` now turns each into a caption with an online link. Showing them in the page would need the viewer's `fetch` feature (internet access), or the images saved in `Attachments/`. One new test.
