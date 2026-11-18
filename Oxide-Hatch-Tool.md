@@ -6,7 +6,7 @@ Back to [[Oxide|Home]] · All tools: [[Oxide Tools & Brush Properties]]
 <img src="Attachments/hatch-feature.png" alt="Hatch feature" width="346">&nbsp;&nbsp;&nbsp;<img src="Attachments/hatch-feature-2.png" alt="Hatch feature, user documentation" width="432">
 </p>
 
-<p align="center"><em>Left: Hatch Feature · Right: User documentation.</em></p>
+<p align="center"><em>Left: Hatch Feature · Right: Hatch using a Edge Rail.</em></p>
 
 **Shortcut: H**
 
