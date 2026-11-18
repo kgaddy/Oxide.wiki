@@ -75,6 +75,18 @@ Kevin: "I really dislike scrolling up and down for items in the panel." When pai
 - Saved per tool in `settings.toml` as `[quick_items]`, keyed by tool name. Tools not listed use the defaults.
 - Code: `crates/oxide-app/src/quick_panel.rs` (items, groups, which fit which tool, defaults, tests), `app/quick.rs` (the section and its editor).
 
+## Help ✅ (2026-11-18)
+**Help → Oxide Help** opens the wiki's *Using Oxide* pages inside Oxide, in a window with a contents list on the left and the page on the right.
+- **Contents:** built from the *Using Oxide* section of [[Home|Home]]. Its bold lines become headings and its links become entries; hovering an entry shows the rest of its line. To change what the help lists, edit that section of Home.
+- **Links:** links between wiki pages stay inside the window. **Back** returns to the previous page. Links to pages that aren't bundled open the online wiki.
+- **Search:** the box at the top lists every page containing the words, with title matches first.
+- **Online:** opens the current page in the online wiki, in the browser.
+- **"?" buttons:** each panel section's title has a small **?** next to its grip. Tools and Properties open the current tool's page, Brush presets opens Tools & Brush Properties, Paper opens Paper & Canvas Surfaces, and the rest open this page.
+- **Help menu:** Oxide Help (opens where you left off), *Tool* Help (e.g. "Ink Help"), Keyboard Shortcuts…, and Oxide Wiki Online.
+- **Tables:** the Markdown viewer's tables don't wrap their cells, so wide ones ran off the side of the window. Tables are shown as lists instead (`- **Setting**: what it does`; with more than two columns, the other cells get their headings). The wiki files themselves still hold real tables.
+- **Where the pages come from:** a read-only copy of the wiki inside Oxide.app (see [[Oxide Setup]]). The wiki itself is never changed. Wiki links are turned into in-app links in memory as each page loads. Without a copy, the window offers the online wiki.
+- Code: `crates/oxide-app/src/app/help.rs` (loading, link rewriting, contents, search, the window, tests). Markdown is drawn with `egui_commonmark` 0.25 (the version for egui 0.36).
+
 ## Dialogs
 - ✅ **New Artwork** (2026-10-13): size (px/cm/inch, DPI, orientation), Print/Screen/Favorites presets, paper picker with preview, recent files.
 

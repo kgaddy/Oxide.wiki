@@ -89,6 +89,7 @@ scripts/bundle-macos.sh --install   # builds release, makes Oxide.app, copies it
 - **Icon:** `assets/Oxide.png` (1024×1024, a placeholder rust stroke on charcoal); replace the file and rerun to change it. The script makes the `.icns` with `sips` + `iconutil`.
 - Bundle id `com.kevingaddy.oxide`; version from `crates/oxide-app/Cargo.toml`; ad-hoc code signature (fine for this Mac, not for sharing)
 - Settings stay in `~/Library/Application Support/Oxide/` either way
+- **Help pages** (2026-11-18): the script copies the wiki's `.md` pages (and any pictures the *Using Oxide* pages show) into `Oxide.app/Contents/Resources/help/` for **Help → Oxide Help**. It only reads the wiki. It looks for a wiki clone next to the repo folder (`../Oxide.wiki/Oxide.wiki`); set `OXIDE_WIKI=/path/to/wiki` to use another one. Without a clone, the app's Help offers the online wiki. Rerun the script after editing the wiki to update the app's help. `cargo run` reads the clone directly, and `OXIDE_HELP_DIR` overrides both.
 - **`.oxide` files belong to Oxide** (2026-10-13): double-click one in Finder to open it (also starts Oxide), Open With → Oxide, or drop files on the Dock icon. The script declares the file type in Info.plist and registers the app with Finder (`lsregister`).
 
 ## Performance benchmark (2026-10-14)
