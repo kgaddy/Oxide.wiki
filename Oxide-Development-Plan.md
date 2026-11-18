@@ -23,5 +23,3 @@ Full details (every library and what it's for): [[Oxide Tech Stack]].
 - `oxide-engine`: library crate with the canvas, brushes, mixing, and impasto. No UI dependencies.
 - `oxide-app`: the egui/wgpu desktop app that uses the engine.
 
-## Before picking a final name
-Check crates.io, GitHub, and the app stores for "Oxide" conflicts.
