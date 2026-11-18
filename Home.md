@@ -26,6 +26,7 @@ Start with **[[Tools & Brush Properties|Oxide Tools & Brush Properties]]**: how 
 - [[UI Layout|Oxide UI Layout]]: the panels, the Quick section, and rearranging them
 - [[Paper & Canvas Surfaces|Oxide Paper & Canvas Surfaces]]: textures, depth and light
 - [[Export Formats|Oxide Export Formats]]: PNG, JPEG, TIFF, WebP, layered PSD
+- [[Importing .reb Paintings|Oxide Importing REB Paintings]]: opening layered `.reb` paintings, with their wet paint and thickness
 - [[Themes|Oxide Themes]]: changing the app's look, or making your own
 
 ## AI agents and scripting

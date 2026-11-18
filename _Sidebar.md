@@ -16,6 +16,7 @@
 - [[Select|Oxide Select Tool]]
 - [[Paper & Canvas|Oxide Paper & Canvas Surfaces]]
 - [[Export Formats|Oxide Export Formats]]
+- [[Importing .reb|Oxide Importing REB Paintings]]
 - [[UI Layout|Oxide UI Layout]]
 - [[Themes|Oxide Themes]]
 

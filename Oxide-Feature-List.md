@@ -90,6 +90,7 @@ The features a natural-media painting app needs (2026-10-12), sorted by priority
 | Time-lapse recording | Later | Stroke replay makes this natural |
 | Record Actions (save what you paint as an oxide-run `.jsonl` script) | v1 ✅ | Status bar ⏺ Record / File menu, 2026-10-18. See [[Oxide Abstract Commands]] |
 | Import Script as Layer (paint a `.jsonl` onto a new layer) | v1 ✅ | File menu or drop the file, 2026-10-18. See [[Oxide Abstract Commands]] |
+| Import `.reb` paintings (layers, wet paint, thickness) | v1 ✅ | File → Open, drop, or the `open` command, 2026-11-18. Wetness and thickness are best guesses. See [[Oxide Importing REB Paintings]] |
 | Share/import brush presets | Later | |
 | Image thumbnails | Later | |
 | WebSocket / scripting control | Later | PhotoCraft has a JSON control channel to study |
