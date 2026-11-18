@@ -54,4 +54,3 @@ Background and planning, kept for the record.
 
 - [[Vision & Features|Oxide Vision & Features]]: what Oxide is meant to be
 - [[Feature List|Oxide Feature List]]: features by priority, and what's built
-- [[PhotoCraft Evaluation|Oxide PhotoCraft Evaluation]]: why Oxide didn't start from PhotoCraft
