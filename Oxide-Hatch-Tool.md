@@ -1,5 +1,7 @@
 Back to [[Oxide|Home]] · All tools: [[Oxide Tools & Brush Properties]]
 
+<img width="346" height="392" alt="Screenshot 2026-11-18 at 10 19 21 AM" src="https://github.com/user-attachments/assets/fc199b3b-9749-4a63-8dae-37d5e92022d9" />
+
 *User documentation.* **Shortcut: H**
 
 Shading made of many evenly spaced lines, the way wood and steel engravings are shaded. Instead of drawing each line, you draw two guide curves called **rails**, and Oxide fills the space between them with crisp ink lines that bend to follow both rails. Each line uses the Hatch brush (by default a 2 px line that tapers at both ends), so the brush's Size and Taper shape every line.
