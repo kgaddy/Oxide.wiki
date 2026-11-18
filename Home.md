@@ -1,4 +1,4 @@
-**Oxide** is a natural-media painting app for macOS, written in Rust. It paints oils and acrylics with real pigment mixing, plus ink, pencil, marker, airbrush and engraving-style hatching. AI agents can paint with it too, through its MCP server.
+**Oxide** is a natural-media painting app for macOS, Windows and Linux, written in Rust. It paints oils and acrylics with real pigment mixing, plus ink, pencil, marker, airbrush and engraving-style hatching. AI agents can paint with it too, through its MCP server.
 
 Code and downloads: [github.com/kgaddy/Oxide](https://github.com/kgaddy/Oxide)
 
