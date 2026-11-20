@@ -138,12 +138,12 @@ Built on **egui**, an *immediate-mode* UI library: every frame (up to 60 times a
 | `main.rs` | Starts the program: opens the window and creates `OxideApp` |
 | `app.rs` | `OxideApp`, the struct holding *all* app state (document, tool, color, view, dialogs...), and `ui()`, the function egui calls every frame, which lays out menu bar, side panels, canvas and windows |
 | `tiles.rs` | Shows the painting as a grid of 1024 px GPU textures, re-uploading only tiles that changed |
-| `pen.rs` | Reads pen pressure, tilt and rotation straight from macOS (winit doesn't pass them on) |
+| `pen.rs` | Reads pen pressure, tilt and rotation (winit doesn't pass them on): AppKit events on macOS, `WM_POINTER` messages on Windows, the Wayland tablet protocol (via `octotablet`) on Linux |
 | `smoothing.rs` | Stroke smoothing (a "pulled string" stabilizer) and pressure smoothing |
 | `presets.rs` | The Brushes panel's side of presets: thumbnails and the list the UI shows. The presets themselves are in `oxide-commands/src/presets.rs` |
 | `settings.rs` | App settings saved between runs (`~/Library/Application Support/Oxide/`) |
 | `theme.rs` | The look: colors, rounding, sliders, fonts; theme files |
-| `color_wheel.rs` | The hue ring and saturation/value square |
+| `color_wheel.rs` | The hue ring and saturation/value square, and the classic square-plus-sliders picker |
 | `palette_library.rs` | Saved, named mixing palettes |
 | `open_files.rs` | Files Finder sends (double-click a `.oxide`, Open With, drop on the Dock icon) |
 

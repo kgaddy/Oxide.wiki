@@ -1860,3 +1860,61 @@ Kevin asked for a better Help, built from the wiki's *Using Oxide* pages, withou
 - **Next:** the short tool pages (Ink, Pencil, Marker, Airbrush, Eraser, Picker, Select) need more detail to make good help.
 - **Wide tables fixed (2026-11-18):** Kevin saw table rows run off the right edge of the help window (the Hatch page's settings table). The viewer's table cells never wrap, so `tables_to_lists` in `help.rs` turns each table into a wrapping list as the page loads. One new test.
 - **HTML picture tables (2026-11-18):** the Hatch page's two screenshots (an HTML table with GitHub-hosted images) showed as raw tags. `html_pictures` in `help.rs` now turns each into a caption with an online link. Showing them in the page would need the viewer's `fetch` feature (internet access), or the images saved in `Attachments/`. One new test.
+
+## Easier-to-find Dry / Rewet buttons (2026-11-19)
+Kevin had to hunt for the **Dry layer**, **Dry all** and **Rewet** buttons. They are now larger (30 px tall, bold 14 pt text) and filled: Dry layer is a yellow orange and Dry all a darker yellow orange, and Rewet the complementary blue, all with white text and extra side padding (14 px). Dry layer and Dry all show a Phosphor hair-dryer icon, Rewet a shower icon. The colors are fixed, not taken from the theme. They change in both places they appear: the Wet media section and the Quick panel's Dry item. Code: `dry_buttons` in `crates/oxide-app/src/app/panels.rs`.
+- **Not checked by eye yet:** the look in the running app, especially on the Porcelain (light) theme.
+
+### Dry all button removed from the panel (2026-11-19)
+Kevin expects people to work one layer at a time, so the panel and Quick panel now show only **Dry layer** (hair-dryer icon, yellow orange) and **Rewet** (shower icon, blue). **Dry all** is no longer a button there. It still exists as **Layer → Dry All Layers** (⇧⌘D) and as the `dry` command's all-layers behavior in scripts and the MCP tool; only the panel button was removed. Code: `dry_buttons` in `crates/oxide-app/src/app/panels.rs`.
+- **Spacing (2026-11-19):** Kevin found the buttons tight against the sliders above and below them in the Quick panel, so `dry_buttons` adds 6 px of space before and after the row.
+
+## 2026-11-19: Classic color picker ✅
+
+- **Settings → Color picker** switches between **Wheel** (hue ring with a square inside) and **Classic** (a wide saturation/brightness square with gradient **Hue**, **Saturation** and **Brightness** sliders underneath). The choice is remembered and applies to the Color panel and the Quick panel's color wheel item. The Classic hue slider follows the RYB/HSV switch.
+- **Code:** `classic_picker` and a small `gradient_slider` in `color_wheel.rs`; setting `color_style` (`ColorStyle::Wheel | Classic`) in `settings.rs`; `OxideApp::wheel` picks the layout.
+
+## 2026-11-19: Pen backends for Windows and Linux ✅ (compile only)
+
+- Kevin asked why the pen was only a mouse off the Mac: no code, not a platform limit. `pen.rs` had the macOS listener only.
+- **Windows:** the window is subclassed (`SetWindowSubclass`) to see `WM_POINTERUPDATE/DOWN/UP/LEAVE` first. For pen pointers it reads `GetPointerPenInfo`: pressure (0-1024 → 0..1), tilt (±90° → ±1), rotation (degrees). Every message is passed on unchanged, so the pen still moves the cursor as before.
+- **Linux (Wayland):** `octotablet` reads the compositor's tablet protocol. It is polled once a frame (`PenInput::pump`); pressure only counts between its Down and Up events; tilt radians → ±1, roll → degrees. **X11 is not covered** (octotablet has no X11 backend), so a pen there is still a mouse.
+- Both feed the same `PenState` as macOS, so the pen meter, Soft curve and tilt options in Pen settings work unchanged. `PenInput::new` now takes eframe's creation context (it needs the window handle).
+- All three targets compile with no warnings. **Not run on a Windows or Linux machine**: the tilt direction may need **Invert tilt** in Pen settings, and an XP-Pen-style driver must expose Windows Ink for pressure to arrive.
+
+## 2026-11-20: Procreate brush import (.brush, .brushset) ✅
+
+- Kevin wanted to bring in Photoshop and Procreate brushes. Photoshop **.abr** already worked; **Procreate** was new.
+- **What comes across:** the brush's **tip shape** (its `Shape.png`) and its **name**. A **.brushset** gives one tip per brush, in the pack's own order. Each becomes a preset in a group named after the file ("Imported: <file>"), same as .abr. Procreate's dynamics (pressure curves, spacing, jitter, taper) and its **grain texture** are **not** imported: the tip is a stamp, so you tune size, spacing and jitter in the Brush Creator.
+- **Where:** Brush Creator → Shape & Grain → **Import tips…**, drag a file onto the window, or the `import_tip` command / MCP tool.
+- **How it reads:** both are zip files. Each folder with a `Shape.png` is a brush; the name comes from the brush's settings archive (a binary plist); the pack order from `brushset.plist`. If a name can't be read it falls back to the file name plus a number. Unpacked files are capped at 128 MB.
+- **Real Photoshop file, finally:** a real **.abr** pack (15 sampled tips, file version 10) loaded and read correctly, so the ABR reader is no longer only tested with files built by the tests. The reader now follows each sample's own id length instead of assuming a 36-character id.
+- **Code:** `tip_import::parse_procreate` and `procreate_name`; new `plist` dependency in `oxide-commands`. Two new tests (a lone brush, and a set in its own order). **Tests: 48 in commands.**
+
+## 2026-11-20: Brush names, spacing and jitter from Photoshop and Procreate files ✅
+
+Follow-up to the Procreate import above: imported brushes now carry the settings their file gave them, not just the tip.
+
+- **Photoshop (.abr):** a pack's `desc` section lists each brush (name, spacing, roundness, angle, and its dynamics) and links to the tip by id. Tips now get their **real names**; bare names like "1", "2" (common in packs) still fall back to "<file> 1", "<file> 2". **Spacing, roundness and angle** are applied. **Angle jitter, size jitter and scatter** are applied when the brush has Tip Dynamics / Scatter switched on (scatter is a share of the diameter in Photoshop, of the radius here, so it is doubled). A brush with no dynamics gets **no** jitter, instead of the texture-tip default (full random rotation), so a plain Photoshop brush behaves like it did there. Checked against the real Free Wet Ink pack: 25% spacing, round, no dynamics, read correctly.
+- **Procreate:** spacing, position jitter (as scatter) and rotation randomness are read from the brush's settings archive. **The key names are best guesses** (`plotSpacing`, `plotJitter`, `shapeRandomise`): no Procreate file was on this Mac and no public source lists them. A missing or wrong key is skipped, so the worst case is the old defaults (spacing 0.25, random rotation). The first real `.brush` will show whether they match. Not read at all: size/opacity jitter, pressure curves and the grain texture.
+- **Where the settings land:** each imported brush's preset, and the current brush (the first imported tip), including via the `import_tip` command. Settings a file doesn't give stay as they were.
+- **Photoshop key names** for tip dynamics (`szVr`, `angleDynamics`, `scatterDynamics`, each with `jitter`) are also from memory; the real pack had dynamics switched off, so only the spacing/roundness/angle path is proven on a real file. A synthetic test covers the dynamics path.
+- **Code:** `TipSettings` (with `apply`) and a small Photoshop descriptor reader (`ps_descriptor`, `abr_presets`) in `tip_import.rs`; `import_tips` now returns each tip with its settings. **Tests: 49 in commands.**
+
+## 2026-11-20: File → Import Brushes menu item ✅
+
+- Kevin searched the macOS Help menu for "import" and found nothing about brushes: that search only lists **menu items** (plus Apple's own help), and importing tips lived only inside the Brush Creator. Added **File → Import Brushes (Photoshop, Procreate)…**, which opens the same file picker as Brush Creator → Import tips…, so it now turns up in that search for "import", "brush", "Photoshop" and "Procreate".
+- The written help is separate: **Help → Oxide Help** has its own search box and the page [[Oxide Importing Brushes]].
+- The bundle script now also lists `.brush` and `.brushset` as file types Oxide can open (Finder → Open With).
+
+## 2026-11-20: Import dialog shows brush files only ✅
+
+- Kevin found the import window confusing: it listed everything in Downloads that Oxide could read, including every PNG/JPEG, which buried the one brush file. Now **Import brushes…** (and File → Import Brushes) shows only `.abr`, `.brush`, `.brushset`, `.gbr` and `.gih`, with a title saying so. Using a picture as a tip has its own button, **Picture as tip…**, with a pictures-only window. Both still start in Downloads, then remember the last folder.
+- Dropping files on the window is unchanged.
+
+- **Menu label** is now plain **File → Import Brushes…** (under Import Script as Layer). After an import the message says the brushes were added as presets and can be edited in the Brush Creator. Brushes import as they are; nothing is asked first.
+
+## 2026-11-20: New group from the Move to group menu ✅
+
+- Right-click one of your brushes (imported ones count) → **Move to group** now ends with a **New group…** button. It opens a small dialog: type a name, press Enter or **Create**, and the brush moves into a new group of that name. (A first version had the name box inside the menu, but clicking in it closed the menu, so it became a dialog.) Before, the menu only listed existing groups and said to name a new one when saving in the Brush Creator.
+- Only your own brushes have the menu; the built-in ones can't be moved.

@@ -22,7 +22,7 @@ The features a natural-media painting app needs (2026-10-12), sorted by priority
 | Dirty brush (carries leftover color) | Core ✅ | Falls out of the pickup model |
 | Multicolor brush for oils | v1 | Load several colors on the brush |
 | Blend & smudge tools | v1 (smudge ✅) | Smudge is close to the smear engine |
-| Wet / dry the painting | v1 ✅ | Dry layer ⌘D, Dry all ⇧⌘D, Rewet, Show wet; two buffers per layer |
+| Wet / dry the painting | v1 ✅ | Dry layer ⌘D, Rewet and Show wet in the panel; Dry all ⇧⌘D in the Layer menu; two buffers per layer |
 | Express Oils (faster, simpler oils) | v1 | A lighter preset of the oil engine |
 | Dry tools: pencil, marker, airbrush | v1 ✅ (basic) | Simple dab brushes |
 | Pastels | Later | Needs paper-grain interaction |
@@ -47,6 +47,7 @@ The features a natural-media painting app needs (2026-10-12), sorted by priority
 | Filter layers | Later | |
 | Color picker / wheel | v1 | Pick from the painting: Picker tool (I), **Pick** button next to ⇄ Swap (one pick, then back to your tool), or hold **⌥** and click the canvas with any tool except Select (2026-10-14) |
 | RYB color wheel | v1 | Painter-friendly; pairs with pigment mixing |
+| Classic color picker | v1 | Settings → Color picker: **Wheel** (hue ring) or **Classic** (saturation/brightness square with hue, saturation and brightness sliders); remembered (2026-11-19) |
 | Color mixing palette (mix on a virtual palette) | v1 ✅ | Paint/Blend/Erase/Pick on a small second document; saved with the painting; library later |
 | Color harmonies, gradient slider | Later | |
 | Selection tools, magic wand, paint selection | Later | |
@@ -91,6 +92,7 @@ The features a natural-media painting app needs (2026-10-12), sorted by priority
 | Record Actions (save what you paint as an oxide-run `.jsonl` script) | v1 ✅ | Status bar ⏺ Record / File menu, 2026-10-18. See [[Oxide Abstract Commands]] |
 | Import Script as Layer (paint a `.jsonl` onto a new layer) | v1 ✅ | File menu or drop the file, 2026-10-18. See [[Oxide Abstract Commands]] |
 | Import `.reb` paintings (layers, wet paint, thickness) | v1 ✅ | File → Open, drop, or the `open` command, 2026-11-18. Wetness and thickness are best guesses. See [[Oxide Importing REB Paintings]] |
+| Import Photoshop (.abr) and Procreate (.brush, .brushset) brush tips | v1 ✅ | Tip shapes plus names, spacing and basic jitter (no pressure dynamics or grain; Procreate settings keys unverified); also GIMP .gbr/.gih and images. Procreate 2026-11-20. See [[Oxide Importing Brushes]] and [[Oxide Progress]] |
 | Share/import brush presets | Later | |
 | Image thumbnails | Later | |
 | WebSocket / scripting control | Later | PhotoCraft has a JSON control channel to study |

@@ -4,7 +4,7 @@ Back to [[Oxide|Home]] · All tools: [[Oxide Tools & Brush Properties]]
 
 Real wet paint. The brush carries a load of color that mixes with the wet paint already on the canvas, the way pigments mix (blue and yellow make green, not grey). It never runs out: a stroke is as solid at its end as at its start, and it starts and ends with a short taper that breaks up into dry bristle marks (Taper 0.2 on both ends, Rough ends 0.6). It piles up with real thickness that catches the light. One tool covers both oils and acrylics: the **Oiliness** slider moves it from acrylic-like (covers cleanly) to oil-like (blends into what's wet).
 
-Paint stays wet until you dry it: **Dry layer** (⌘D) or **Dry all** (⇧⌘D). Dried paint is never picked up again, so you can glaze over it. The default brush is a natural, slightly worn round.
+Paint stays wet until you dry it: **Dry layer** (⌘D, or the button in the panel). **Layer → Dry All Layers** (⇧⌘D) dries every layer at once. Dried paint is never picked up again, so you can glaze over it. The default brush is a natural, slightly worn round.
 
 ## Settings
 Size, Opacity, Taper (with Both ends) and mouse Pressure: see [[Oxide Shared Brush Settings]].

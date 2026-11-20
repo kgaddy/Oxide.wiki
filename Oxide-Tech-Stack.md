@@ -15,6 +15,17 @@ Oxide's interface is built with **egui 0.36**, running inside **eframe**, egui's
 
 **Icons:** the Tools panel buttons use **egui-phosphor 0.14** (the [Phosphor](https://phosphoricons.com/) icon font, MIT), added to egui's fonts as a fallback behind the UI font in `theme.rs` `set_fonts` (since 2026-10-25).
 
+### Icons: where to look and how to use them
+The app already ships Phosphor, so any icon in the set can go into a label or button without a new dependency.
+- **Browse and preview** (all icons, six weights: regular, bold, fill, light, thin, duotone): [phosphoricons.com](https://phosphoricons.com/)
+- **Icon source files:** [phosphor-icons/core](https://github.com/phosphor-icons/core)
+- **Rust binding:** [egui-phosphor](https://github.com/amPerl/egui-phosphor). The exact constant names for the installed version are in the [0.14.0 docs](https://docs.rs/egui-phosphor/0.14.0/egui_phosphor/regular/index.html).
+- **Name mapping:** the Rust constant is the site name in SCREAMING_SNAKE_CASE, so `drop-half` is `DROP_HALF`. Weights are modules: `egui_phosphor::regular`, `bold`, `fill`, `light`, `thin`, `duotone`.
+- **Use:** put the glyph in the text, for example `egui::Button::new(format!("{}  Dry layer", egui_phosphor::regular::DROP_SIMPLE))`.
+- **Candidates for the Dry / Rewet buttons:** `sun`, `wind` (drying), `drop`, `drop-half`, `drop-simple` (wet), `stack` (all layers). Hair-dryer (`hair-dryer`) is now on Dry layer, and shower (`shower`) on Rewet.
+- **Other options:** egui's built-in symbols (a small set, varies by platform); SVG or PNG art through `egui::Image` and `include_image!` (`egui_extras` is already a dependency); other icon-font crates such as `egui-material-icons`.
+
+
 **Docking panels** (drag, tab and float panels) will use `egui_dock` or `egui_tiles` when built (see [[Oxide UI Layout]]).
 
 ## Mac integration (what egui doesn't do by itself)
@@ -38,6 +49,7 @@ Everything else in the engine is written from scratch: wet/dry paint, pigment mi
 ## Commands and files (`oxide-commands`)
 | Library | Used for |
 |---|---|
+| **plist** | Reading Procreate brush names (binary plists inside .brush / .brushset files) |
 | **image**, **png**, **tiff** | Reading images (import, tips, reference photos) and writing PNG / JPEG / BMP / TIFF / WebP exports (16-bit PNG/TIFF too) |
 | **serde_json** + **schemars** | Agent commands as JSON, with schemas that describe each tool to AI agents |
 | **base64** | Sending snapshots (PNG) to agents |

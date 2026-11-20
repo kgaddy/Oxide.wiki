@@ -41,7 +41,7 @@ Dark theme. A large paper canvas sits in the middle with a menu bar on top, and 
 | **Tilt panel** | Tilts the canvas so wet paint flows | Out | Watercolor feature |
 | **Color palette** | HSV wheel with a square, RGB sliders, swatch grid | Core/v1 | egui has a basic picker; build a wheel later (RYB option) |
 | **Visual settings** | Per-medium behavior. Watercolor section (absorbency, re-wet, drips, granulation) is Out. **Oils & Acrylics** section: **impasto depth, gloss, soft shadows, shadow altitude, environment** (lighting) | Core (oils part) | These are the impasto lighting controls |
-| **Wet media** | Wet/dry state of the painting, dry button, pause | v1 | ✅ Dry layer, Dry all, Rewet, Show wet paint |
+| **Wet media** | Wet/dry state of the painting, dry button, pause | v1 | ✅ Dry layer, Rewet, Show wet paint (Dry all is in the Layer menu only) |
 | **Layers** | Layer list with visibility, lock, opacity, blend mode; pigment options | v1 | |
 | **Layer settings** | Per-layer impasto depth and impasto blend | v1 | |
 | **Paper selector** (bottom) | Pick the paper/canvas surface | Core | Surface texture matters for impasto and ink |

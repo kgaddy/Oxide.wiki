@@ -53,7 +53,7 @@ Edits the *shape* of the current tool's brush. A live preview stroke shows every
 | Setting | What it does |
 |---|---|
 | **Tip** | **Round** is a smooth ellipse. The others stamp a texture: sponge, chalk, splatter, dry brush, rag, speckle, or tips you imported. Turn on Jitter angle so the texture doesn't repeat visibly. |
-| **Import tips…** | Brings in tips from other apps: Photoshop brushes (.abr), GIMP brushes (.gbr, .gih), or images (PNG, JPEG, TIFF, WebP) drawn black on white, white on black or on transparency. Imported tips can be deleted again. |
+| **Import brushes…** and **Picture as tip…** (full guide: [[Oxide Importing Brushes]]) | Brings in tips from other apps: Photoshop brushes (.abr), Procreate brushes (.brush, .brushset; tip shape only), GIMP brushes (.gbr, .gih), or images (PNG, JPEG, TIFF, WebP) drawn black on white, white on black or on transparency. Imported tips can be deleted again. |
 | **Hardness** (Round tip) | 0 = a soft, fuzzy edge; 1 = a crisp edge. Texture tips have their own edges. |
 | **Roundness** | 1 = round; lower = flat, like a chisel brush or calligraphy nib. |
 | **Angle** | The tip's rotation in degrees (matters for flat tips with Rotation set to None). |
@@ -65,4 +65,4 @@ Edits the *shape* of the current tool's brush. A live preview stroke shows every
 | **Thickness** (bristles) | How thick each hair is: 0 = thin hairs with gaps between them (scratchy), 0.5 = solid with fine streaks, 1 = fat hairs. |
 | **Spread** | How much the hairs splay apart when you press harder. |
 | **Stiffness** | Stiff hairs follow the brush exactly; soft hairs lag and fan out on curves. |
-| **Brush name / group** | Saves the brush under a name, in a group of the Brushes panel. Type a new group name to start a new group. |
+| **Brush name / group** | Saves the brush under a name, in a group of the Brushes panel. Type a new group name to start a new group. To regroup a brush you already have (for example one you imported), right-click it in the Brushes panel → **Move to group**, then pick a group or choose **New group…** and type a name in the dialog. |
