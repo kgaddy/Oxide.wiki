@@ -106,3 +106,5 @@ A window opens, paints circles at fit, 1×, 2×, 4×, 8× and 16× zoom (a stead
 Columns: **cpu ms** = Oxide's work per frame; **frame ms** = real time between frames (CPU + GPU + display; 8.3 = a 120 Hz display at full speed); **paint ms** = the strokes' share; **dabs/frame**.
 
 **First results (3000 × 2400 canvas, Oils, impasto on, MacBook Pro):** every brush tried (default Oils 14, Bristle Flat 14 and 40, Round 60) held 8.3 ms per frame at every zoom, and painting got cheaper as zoom went up. Fit-to-window was the heaviest (most canvas per hand movement). Kevin saw lag zoomed in with a mouse: it was his custom "test" brush, whose long lift-off and wide spacing made the paint *trail* the cursor (no slowdown at all). Fixed with a live stroke preview, see [[Oxide Brush Engine]] → Lift-off without lag. Code: `oxide-app/src/app/bench.rs` (the benchmark uses the same preview steps as real painting).
+
+Making a release (maintainer only): see [[Oxide Releasing]].

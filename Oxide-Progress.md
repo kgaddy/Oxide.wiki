@@ -1938,3 +1938,11 @@ Kevin wants to promote Oxide and get help with pull requests, so the repo now ha
 - `cargo fmt` now reports nothing. Clippy and all tests still pass; only layout changed.
 - **CI** now runs `cargo fmt --all --check` (with clippy, in one "Format and clippy" job), so unformatted code fails the pull request. **CONTRIBUTING.md**, the README's Contributing section and the pull request template now say to run `cargo fmt` first. This replaces the earlier "rustfmt isn't enforced" note.
 - **For `git blame`:** `.git-blame-ignore-revs` is set up. After the formatting commit, add its full hash to that file so blame skips the commit (GitHub reads the file automatically; locally run `git config blame.ignoreRevsFile .git-blame-ignore-revs`).
+
+## 2026-11-21: Downloads and release workflow ✅
+
+- **README → Download** section: links to the Releases page, a table of the macOS, Windows and Linux files (Windows and Linux marked *untested*), and the macOS first-launch steps (right-click → Open, or `xattr -dr com.apple.quarantine`) because the app isn't signed with a Developer ID.
+- **`.github/workflows/release.yml`:** pushing a tag like `v0.1.0` creates a GitHub Release (pre-release while the version starts with 0.) and builds the three downloads in parallel, each with a `.sha256`. A step first checks that the tag matches the version in `crates/oxide-app/Cargo.toml`. The macOS build runs `bundle-macos.sh` and bundles the wiki as the in-app help (falls back to the online wiki if the wiki can't be fetched). `fail-fast` doesn't apply: one platform failing doesn't stop the others uploading.
+- **`.github/release-notes.md`** is the template for the top of every release (platform status, the Gatekeeper steps, a call for Windows/Linux reports).
+- **Not tested:** the workflow itself has only been checked as valid YAML; it first runs when a tag is pushed, so the first release may need a fix or two. Steps for making a release are in [[Oxide Releasing]] (moved out of Setup, which is for people building the app).
+- **Limits:** the macOS build is Apple Silicon only; no Developer ID signing or notarization; no `.dmg`, Windows installer or Linux package.
