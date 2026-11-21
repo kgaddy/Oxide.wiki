@@ -22,7 +22,7 @@ Oxide imports the **tip**: the shape that is stamped along your stroke. It does 
 
 ## How to import
 
-Any of these three ways works, and you can pick several files at once:
+Any of these ways works, and you can pick several files at once:
 
 1. **File → Import Brushes…** (just under Import Script as Layer), or **Brush Creator → Shape & Grain → Import brushes…**. A file-open window shows only brush files (`.abr`, `.brush`, `.brushset`, `.gbr`, `.gih`) and starts in your Downloads folder, then remembers the last folder you used. Pick one or several.
 2. **A picture as a tip:** **Brush Creator → Shape & Grain → Picture as tip…** opens the same kind of window, showing pictures (PNG, JPEG, TIFF, WebP) instead.
@@ -34,7 +34,7 @@ Any of these three ways works, and you can pick several files at once:
 Brushes come in **as they are**: Oxide uses what the file says and doesn't ask you to set anything up. Change them afterwards in the Brush Creator.
 
 - The first imported tip becomes your **current tip**, and it takes the spacing, roundness, angle and jitter from its file.
-- Every imported tip is also saved as a **brush preset**, in a group named after the file, for example **Imported: Foliage**. Pick it from the brush presets like any other.
+- Every imported tip is also saved as a **brush preset**, in a group named after the file, for example **Imported: Foliage**. Pick it from the brush presets like any other. To tidy them up, right-click a brush → **Move to group**, then choose a group or **New group…** and type a name. **Delete brush** removes it.
 - All tips also appear in the Brush Creator's **Tip** menu, after the built-in tips.
 - Tips are kept between sessions, so you import a file once.
 - **Remove tip** in the Brush Creator deletes an imported tip.

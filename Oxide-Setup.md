@@ -27,7 +27,9 @@ cargo --version
 
 Use rustup, **not** `brew install rust`. The Homebrew version is harder to keep updated and manage.
 
-Update later with `rustup update`.
+Update later with `rustup update`. Oxide needs **Rust 1.88 or newer** (the code uses `if let` chains).
+
+Before a pull request, run `cargo fmt`, `cargo test --workspace` and `cargo clippy --workspace --all-targets -- -D warnings`; CI checks the same on macOS, Windows and Linux. The contribution guide is `CONTRIBUTING.md` in the repository.
 
 - [x] Installed rustup — rustc 1.99.0, cargo 1.99.0, rustup 1.29.1 (2026-10-12)
 

@@ -207,7 +207,8 @@ Every change is an `Edit` (in `history.rs`): "these pixels went from *before* to
 | `cargo run -p oxide-app` | Build and start the app (bare binary; the menu bar shows "oxide-app") |
 | `scripts/bundle-macos.sh` | Build `target/release/Oxide.app`; add `--install` to put it in /Applications |
 | `cargo test` | Run all tests (`-p oxide-engine` for one crate, add a name to filter: `cargo test hatch`) |
-| `cargo clippy --workspace --all-targets` | Rust's linter: catches likely bugs and suggests more idiomatic code |
+| `cargo fmt` | Format the code (settings in `rustfmt.toml`). Run before committing; CI fails on unformatted code |
+| `cargo clippy --workspace --all-targets -- -D warnings` | Rust's linter: catches likely bugs and suggests more idiomatic code. CI treats warnings as errors |
 | `cargo doc --open` | Browse the code's doc comments as a website |
 
 ## Where to start reading

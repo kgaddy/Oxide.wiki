@@ -41,7 +41,8 @@ Start with **[[Tools & Brush Properties|Oxide Tools & Brush Properties]]**: how 
 
 ## Developing Oxide
 
-- [[Setup|Oxide Setup]]: installing Rust, building, making Oxide.app
+- [[Setup|Oxide Setup]]: installing Rust, building, making Oxide.app, and the checks to run before a pull request
+- Contributing: see [CONTRIBUTING.md](https://github.com/kgaddy/Oxide/blob/main/CONTRIBUTING.md) in the repository (build, checks, issue forms, where to start)
 - [[Architecture|Oxide Architecture]]: how the code is organized, with a map of the crates and files
 - [[Tech Stack|Oxide Tech Stack]]: the libraries and why they were chosen
 - [[Brush Engine|Oxide Brush Engine]]: how brushes, wet paint and pigment mixing work inside

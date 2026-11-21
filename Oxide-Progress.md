@@ -1923,11 +1923,18 @@ Follow-up to the Procreate import above: imported brushes now carry the settings
 
 Kevin wants to promote Oxide and get help with pull requests, so the repo now has the usual front door:
 
-- **README → Contributing** (was a TODO) and a new **CONTRIBUTING.md**: build and run, the two checks to pass (`cargo test --workspace`, `cargo clippy --workspace --all-targets -- -D warnings`), where things live, open an issue before a big change, and the licensing note (no code or assets copied from other apps).
+- **README → Contributing** (was a TODO) and a new **CONTRIBUTING.md**: build and run, the checks to pass (`cargo fmt`, `cargo test --workspace`, `cargo clippy --workspace --all-targets -- -D warnings`), where things live, open an issue before a big change, and the licensing note (no code or assets copied from other apps).
 - **Continuous integration** (`.github/workflows/ci.yml`): build and test on **macOS, Windows and Linux** for every push to main and every pull request, plus a clippy job. `fail-fast` is off so one platform's failure doesn't hide the others. Windows and Linux have never run on a real machine, so the **first run may be red there**: that is real news, not a CI mistake.
 - **Issue forms:** bug report, feature request, and **Tested on Windows or Linux** (a checklist of what worked). Plus a pull request template.
-- **rustfmt is not enforced.** The code isn't formatted to rustfmt's defaults (about 1,300 differences across the project, and no setting matches the existing style), so CI doesn't check it and CONTRIBUTING says to match the surrounding style and not run `cargo fmt` over untouched files. A one-time reformat could come later as its own commit.
+- **rustfmt:** first left unenforced (the code didn't match its defaults); a few hours later Kevin chose to format everything once, so CI now checks it. See the next entry.
 - **Clippy** was clean except one warning in the Procreate import code, fixed so the clippy job passes.
 - **Minimum Rust is 1.88**, not 1.85 as the README said: the code uses `if let ... && ...` chains.
 - **Known, not fixed:** 3 Python tests in `scripts/abstract/test_items.py` (the Abstract4 mark tests) already failed before this work, so the Python tests are left out of CI for now.
 - **Not done:** GitHub-side settings (labels such as `good first issue`, `help wanted` and `platform-testing`, a description and topics, a first release) are set on github.com, not in the repo.
+
+## 2026-11-21: rustfmt on everything ✅
+
+- Kevin chose to format the whole project once. New **`rustfmt.toml`** (`max_width = 160`, `use_small_heuristics = "Max"`): of the settings tried, the one that changed the fewest lines (about 1,500 of them; it touched 54 files), because the code was already written with long lines and short calls kept on one line.
+- `cargo fmt` now reports nothing. Clippy and all tests still pass; only layout changed.
+- **CI** now runs `cargo fmt --all --check` (with clippy, in one "Format and clippy" job), so unformatted code fails the pull request. **CONTRIBUTING.md**, the README's Contributing section and the pull request template now say to run `cargo fmt` first. This replaces the earlier "rustfmt isn't enforced" note.
+- **For `git blame`:** `.git-blame-ignore-revs` is set up. After the formatting commit, add its full hash to that file so blame skips the commit (GitHub reads the file automatically; locally run `git config blame.ignoreRevsFile .git-blame-ignore-revs`).
