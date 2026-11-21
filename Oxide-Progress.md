@@ -1918,3 +1918,16 @@ Follow-up to the Procreate import above: imported brushes now carry the settings
 
 - Right-click one of your brushes (imported ones count) → **Move to group** now ends with a **New group…** button. It opens a small dialog: type a name, press Enter or **Create**, and the brush moves into a new group of that name. (A first version had the name box inside the menu, but clicking in it closed the menu, so it became a dialog.) Before, the menu only listed existing groups and said to name a new one when saving in the Brush Creator.
 - Only your own brushes have the menu; the built-in ones can't be moved.
+
+## 2026-11-21: Ready for contributors ✅
+
+Kevin wants to promote Oxide and get help with pull requests, so the repo now has the usual front door:
+
+- **README → Contributing** (was a TODO) and a new **CONTRIBUTING.md**: build and run, the two checks to pass (`cargo test --workspace`, `cargo clippy --workspace --all-targets -- -D warnings`), where things live, open an issue before a big change, and the licensing note (no code or assets copied from other apps).
+- **Continuous integration** (`.github/workflows/ci.yml`): build and test on **macOS, Windows and Linux** for every push to main and every pull request, plus a clippy job. `fail-fast` is off so one platform's failure doesn't hide the others. Windows and Linux have never run on a real machine, so the **first run may be red there**: that is real news, not a CI mistake.
+- **Issue forms:** bug report, feature request, and **Tested on Windows or Linux** (a checklist of what worked). Plus a pull request template.
+- **rustfmt is not enforced.** The code isn't formatted to rustfmt's defaults (about 1,300 differences across the project, and no setting matches the existing style), so CI doesn't check it and CONTRIBUTING says to match the surrounding style and not run `cargo fmt` over untouched files. A one-time reformat could come later as its own commit.
+- **Clippy** was clean except one warning in the Procreate import code, fixed so the clippy job passes.
+- **Minimum Rust is 1.88**, not 1.85 as the README said: the code uses `if let ... && ...` chains.
+- **Known, not fixed:** 3 Python tests in `scripts/abstract/test_items.py` (the Abstract4 mark tests) already failed before this work, so the Python tests are left out of CI for now.
+- **Not done:** GitHub-side settings (labels such as `good first issue`, `help wanted` and `platform-testing`, a description and topics, a first release) are set on github.com, not in the repo.
