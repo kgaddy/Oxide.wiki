@@ -136,7 +136,7 @@ Built on **egui**, an *immediate-mode* UI library: every frame (up to 60 times a
 | File | What it does |
 |---|---|
 | `main.rs` | Starts the program: opens the window and creates `OxideApp` |
-| `app.rs` | `OxideApp`, the struct holding *all* app state (document, tool, color, view, dialogs...), and `ui()`, the function egui calls every frame, which lays out menu bar, side panels, canvas and windows |
+| `app.rs` | `OxideApp`, the struct holding *all* app state (document, tool, color, view, dialogs...), and `ui()`, the function egui calls every frame, which lays out menu bar, icon rails, canvas and windows |
 | `tiles.rs` | Shows the painting as a grid of 1024 px GPU textures, re-uploading only tiles that changed |
 | `pen.rs` | Reads pen pressure, tilt and rotation (winit doesn't pass them on): AppKit events on macOS, `WM_POINTER` messages on Windows, the Wayland tablet protocol (via `octotablet`) on Linux |
 | `smoothing.rs` | Stroke smoothing (a "pulled string" stabilizer) and pressure smoothing |
@@ -151,7 +151,7 @@ Built on **egui**, an *immediate-mode* UI library: every frame (up to 60 times a
 | File | What it does |
 |---|---|
 | `canvas_view.rs` | The canvas in the middle: zoom, pan, rotate, and **turning pointer input into strokes**. Also `ViewXform`, converting between screen and canvas coordinates |
-| `panels.rs` | Left panel (tools, properties, brush presets) and right panel (color, layers, paper) |
+| `panels.rs` | The left and right icon rails and the popovers each section opens in |
 | `layers.rs` | The Layers panel and the Paper panel |
 | `menus.rs` | The menus, described once and shown either in the Mac menu bar or in-window; keyboard shortcuts |
 | `files.rs` | New, Open, Save, Save As, Import, Export, unsaved-changes prompts |

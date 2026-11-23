@@ -56,14 +56,8 @@ Dark theme. A large paper canvas sits in the middle with a menu bar on top, and 
 - **Theme:** dark grays with a blue accent, compact. Use our own icons.
 - Save the panel layout between runs (egui persistence)
 
-## Movable sections ✅ (2026-10-29)
-Each side panel is a column of **sections**: Tools, Properties, Brush presets, Navigator, Color, Wet Media, Layers, Paper. Drag a section by its title (the ⋮⋮ grip on the right shows it can move) to put it above or below another, or over to the other side. A blue line shows where it will land; the section being moved is tinted. Clicking the title still folds it.
-- Built by hand on egui's drag-and-drop payload, not `egui_dock`/`egui_tiles`: sections stay stacked in the two side columns (no tabs or floating yet).
-- The order is saved in `settings.toml` as `[panels] left = [...]`, `right = [...]`. Old settings files get the default layout; any section missing from a saved layout comes back at the end of its usual side.
-- **Window → Reset Panel Layout** puts everything back. The Window menu's panel toggles are now **Left Panel** / **Right Panel**, since what's in them can change.
-- The "Brush · size" line now sits at the top of the **Properties** section (it used to sit between Tools and Properties).
-- Code: `crates/oxide-app/src/panel_layout.rs` (the layout and its tests), `app/panels.rs` (`side_panel`, `section`, `section_drop`).
-- Folding is remembered between runs (`panels.folded` in `settings.toml`). New layouts start with Properties and Brush presets folded, since the Quick section holds what's used most.
+## Movable sections (replaced 2026-11-23)
+The first layout stacked the sections in two side panels, with drag-to-reorder and fold arrows. It was replaced by the icon rails and popovers below; the panels, drag-to-reorder and folding are gone. Older settings files still load (the unused `folded` entry is ignored).
 
 ## Quick section ✅ (2026-10-29)
 Kevin: "I really dislike scrolling up and down for items in the panel." When painting he wants the few tool properties he uses, **plus the color palette and the Dry button**, in one place.
@@ -88,6 +82,19 @@ Kevin: "I really dislike scrolling up and down for items in the panel." When pai
 - **Where the pages come from:** a read-only copy of the wiki inside Oxide.app (see [[Oxide Setup]]). The wiki itself is never changed. Wiki links are turned into in-app links in memory as each page loads. Without a copy, the window offers the online wiki.
 - Code: `crates/oxide-app/src/app/help.rs` (loading, link rewriting, contents, search, the window, tests). Markdown is drawn with `egui_commonmark` 0.25 (the version for egui 0.36).
 
+## Icon rails and popovers ✅ (2026-11-23)
+Oxide's only layout: two narrow icon rails and a canvas that fills the rest of the window.
+- **Left rail:** one button per tool (same icons and tooltips as before), then a button for each other section on that side (Quick, Properties, Brush presets).
+- **Right rail:** a button per section on that side (Navigator, Color, Wet Media, Layers, Paper).
+- **Popovers:** clicking a section's button opens it in a floating panel beside the rail (the Quick section keeps its **Edit** button, every section its **?** help). It stays open while you paint; click its rail button again or its ✕ to close it. Any number can be open at once; several on one side sit side by side, the first opened nearest the rail.
+- **Move:** drag a popover by its title bar (anywhere along it except the buttons) to put it anywhere in the window.
+- **Resize:** each popover has a small grip at its bottom right; drag it up or down to change the height (vertical only; the width is fixed per section: 340 px for Properties and Brush presets, 300 px for Color, Layers and Quick, 260 px for the rest). A resized popover keeps that height and scrolls inside it; one you never resized fits its content, up to the window height.
+- **Remembered:** which popovers are open, where you put them and their heights are saved between runs (`open_popovers` in `settings.toml`; one that was never dragged sits beside its rail again).
+- **Menu:** Window → Left Panel / Right Panel hide a rail. **Reset Panel Layout** puts each section back on its usual rail and closes every popover.
+- Which section sits on which rail is the `[panels] left = [...]`, `right = [...]` list in `settings.toml` (no drag-to-rearrange any more).
+- Not done yet: a floating Quick strip, a hide-everything key, and pen gestures.
+- Code: `crates/oxide-app/src/panel_layout.rs` (which section is on which rail), `app/panels.rs` (`rail`, `popover_windows`).
+
 ## Dialogs
 - ✅ **New Artwork** (2026-10-13): size (px/cm/inch, DPI, orientation), Print/Screen/Favorites presets, paper picker with preview, recent files.
 
@@ -100,4 +107,4 @@ Kevin: "I really dislike scrolling up and down for items in the panel." When pai
 6. ✅ Layers (list, visibility, opacity, order, paper color)
 7. Visual settings (oils) once impasto exists
 8. Mixing palette once pigment mixing exists
-9. 🟡 Dockable panels: sections can be reordered and moved between sides ✅ 2026-10-29; tabs and floating panels still to do
+9. ✅ Floating panels: the side panels became icon rails with movable, resizable popovers (2026-11-23); tabs still to do

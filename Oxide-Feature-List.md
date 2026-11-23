@@ -64,7 +64,7 @@ The features a natural-media painting app needs (2026-10-12), sorted by priority
 | Feature | Tier | Notes |
 |---|---|---|
 | Light & dark UI | v1 | egui handles this |
-| Customizable interface (panels) | Later 🟡 | Panel sections can be dragged to reorder them or move them between the left and right panels ✅ 2026-10-29; per-tool **Quick** section with the controls you choose (tool properties, colors, Dry) ✅ 2026-10-29 (see [[Oxide UI Layout]]) |
+| Customizable interface (panels) | Later 🟡 | Two icon rails; each section opens as a popover you can drag, resize, and leave open together ✅ 2026-11-23 (replaced the draggable side panels); per-tool **Quick** section with the controls you choose (tool properties, colors, Dry) ✅ 2026-10-29 (see [[Oxide UI Layout]]) |
 | Undo / redo | v1 ✅ | Essential |
 | Zoom, pan, rotate the canvas | v1 | Not listed, but essential |
 | Preview panel (navigator) | v1 | |

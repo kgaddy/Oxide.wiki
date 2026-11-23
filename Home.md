@@ -23,7 +23,7 @@ Start with **[[Tools & Brush Properties|Oxide Tools & Brush Properties]]**: how 
 - [[Select|Oxide Select Tool]] (L): selections, copy and paste
 
 **The workspace**
-- [[UI Layout|Oxide UI Layout]]: the panels, the Quick section, and rearranging them
+- [[UI Layout|Oxide UI Layout]]: the icon rails, popover panels you move and resize, and the Quick section
 - [[Paper & Canvas Surfaces|Oxide Paper & Canvas Surfaces]]: textures, depth and light
 - [[Importing Brushes|Oxide Importing Brushes]]: bringing in Photoshop (.abr), Procreate (.brush, .brushset) and GIMP brushes, or images as tips
 - [[Export Formats|Oxide Export Formats]]: PNG, JPEG, TIFF, WebP, layered PSD
