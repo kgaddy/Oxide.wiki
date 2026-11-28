@@ -107,6 +107,26 @@ How thick paint works in Oxide; details and test images in [[Oxide Progress]].
 
 **Fix:** every frame, `Stroke::preview` paints the held-back dabs plus one at the cursor at full strength, using a *copy* of the stroke (so paint load, picked-up color and bristles aren't changed), after saving the pixels underneath. Next frame (and on pen-up), `Preview::restore` puts those pixels back before the real stroke continues. On pen-up the real tapered ending replaces the preview. The finished stroke and undo are exactly as before. Cost: ~1 ms per frame with the 90-bristle brush; still 120 Hz at every zoom.
 
+### Big brushes without lag (2026-11-24)
+Big brushes lagged: at radius 200 the engine needed ~38 ms per frame (about 26 frames a second) on a 2480 × 3508 painting, before drawing the screen. A headless timing of one drag frame (put the preview back, paint the new dabs, paint a new preview, flatten the changed area for the screen) showed two causes. Each dab's pixels were painted on **one CPU core**, and the tip's angle (`sin`/`cos`) was worked out again **for every pixel**. The preview also saved and put back a box twice as wide as the brush can reach.
+
+**Fix:**
+- A dab of 64 × 64 pixels or more paints its rows on **all cores** (rayon). No pixel of a dab depends on another, so the result is the same as painting the rows one by one. Smaller dabs (and each bristle hair) stay on one core, where handing out rows would cost more than it saves.
+- The tip angle's `sin`/`cos` is worked out once per dab (`Brush::coverage_turned`, `textured_coverage_turned`).
+- The preview's box is the brush's true reach: radius × (1 + scatter) + 2 px. Pressure, taper, jitter and lift-off only shrink a tip. Bristle brushes keep the wider box (2 × radius + 6), because their hairs splay and trail behind.
+- Putting the preview back no longer copies the wet paint just to count it.
+
+**Result** (milliseconds per frame, a brisk drag with the default Oils & Acrylics brush, release build):
+
+| Radius | Before | After |
+|---|---|---|
+| 14 | 3.0 | 2.5 |
+| 50 | 8.2 | 3.1 |
+| 100 | 17.2 | 3.8 |
+| 200 | 38.5 | 7.4 |
+
+The finished painting is **bit-for-bit the same** as before at every size (same checksum of every buffer and of the flattened image). A bristle brush at radius 200 takes ~13 ms. What's left at big sizes is mostly the preview, which paints the held-back taper dabs again every frame.
+
 **Other tools:** Erase removes thickness (wet and dried). Ink, pencil, marker and airbrush add none; over wet paint they dry the color and the thickness under them. Dry Layer turns wet thickness into dried; Rewet makes it all wet again.
 
 **Lighting** (on screen and in exports): the stacked thickness of all visible layers gives a slope (averaged over 1 and 2 px), lit from the paper's Light angle at 40° height: brightness 0.35–1.8× by how much a slope faces the light, plus a gloss highlight (`cos³²`, minus what flat paint would get, so only slopes shine). Thick paint hides up to 85% of the canvas weave. Settings: Impasto depth and Gloss (Paper panel), Thickness (Properties).

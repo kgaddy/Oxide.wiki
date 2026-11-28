@@ -33,6 +33,7 @@
 - [[Tech Stack|Oxide Tech Stack]]
 - [[Brush Engine|Oxide Brush Engine]]
 - [[Progress|Oxide Progress]]
+- [[Releasing|Oxide Releasing]]
 
 **Project notes**
 - [[Vision & Features|Oxide Vision & Features]]

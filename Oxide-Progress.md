@@ -1946,3 +1946,8 @@ Kevin wants to promote Oxide and get help with pull requests, so the repo now ha
 - **`.github/release-notes.md`** is the template for the top of every release (platform status, the Gatekeeper steps, a call for Windows/Linux reports).
 - **Not tested:** the workflow itself has only been checked as valid YAML; it first runs when a tag is pushed, so the first release may need a fix or two. Steps for making a release are in [[Oxide Releasing]] (moved out of Setup, which is for people building the app).
 - **Limits:** the macOS build is Apple Silicon only; no Developer ID signing or notarization; no `.dmg`, Windows installer or Linux package.
+
+## 2026-11-24: Big brushes no longer lag ✅
+
+- Painting with a big brush was slow: ~38 ms of engine work per frame at radius 200. Now ~7 ms; radius 100 went from 17 ms to 4 ms. The paintings come out exactly the same, pixel for pixel.
+- Big dabs paint on all CPU cores, the tip angle is worked out once per dab instead of once per pixel, and the stroke preview saves and puts back a smaller area. Details and timings in [[Oxide Brush Engine]] ("Big brushes without lag").
