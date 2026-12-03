@@ -1,12 +1,12 @@
 Back to [[Oxide|Home]] · See also [[Oxide Vision & Features]] · [[Oxide Development Plan]] · [[Oxide Progress]]
 
-The features a natural-media painting app needs (2026-10-12), sorted by priority for Oxide's focus: **oils, acrylics, and pen & ink**. Statuses last checked against [[Oxide Progress]] on 2026-11-30.
+The features a natural-media painting app needs (2026-10-12), sorted by priority for Oxide's focus: **oils, acrylics, and pen & ink**. Statuses last checked against [[Oxide Progress]] on 2026-12-01.
 
 **Tiers**
 - **Core**: what makes Oxide Oxide; development plan milestones 1–6
 - **v1**: needed to feel like a real app
 - **Later**: nice to have
-- **Out**: not planned (mostly watercolor, or outside Oxide's scope)
+- **Out**: not planned (mostly watercolor flow effects, or outside Oxide's scope)
 
 **Status:** ✅ done · 🟡 partly done · no mark = not started
 
@@ -24,19 +24,23 @@ The features a natural-media painting app needs (2026-10-12), sorted by priority
 | Dirty brush (carries leftover color) | Core ✅ | Falls out of the pickup model |
 | Multicolor brush for oils | v1 ✅ | MultiColored brush (⌥M), 2–6 colors, 2026-10-13. Saving color sets later. The old greyed-out "Multicolor brush" checkbox in the Color panel is a leftover placeholder |
 | Blend & smudge tools | v1 🟡 | Smudge ✅ and Palette knife ✅ (2026-10-13); a separate Blend tool is a greyed-out placeholder in the tool rail |
-| Fill tool | v1 | Greyed-out placeholder in the tool rail; Select → Fill with Current Color (⌥⌫) works |
+| Fill tool | v1 ✅ | Paint bucket (F), 2026-11-30: area bounded by all visible layers, paint on the current layer; Tolerance, Grow, Opacity, Wet paint. See [[Oxide Fill Tool]] |
 | Wet / dry the painting | v1 ✅ | Dry layer ⌘D, Rewet and Show wet in the panel; Dry all ⇧⌘D in the Layer menu; two buffers per layer |
 | Express Oils (faster, simpler oils) | v1 | A lighter preset of the oil engine |
 | Dry tools: pencil, marker, airbrush | v1 ✅ (basic) | Simple dab brushes |
 | Texture tips + jitter | v1 ✅ | Sponge, Chalk, Splatter, Dry Brush, Rag, Speckle presets, 2026-10-13. Later: per-dab opacity jitter, dual tip |
+| Color noise (hue / saturation / lightness shift per stroke, per bristle or per stamp) | v1 ✅ | 2026-12-01: Brush Creator → Color tab, or the Quick section; `set_brush color_noise…` for agents. Off with a MultiColored brush. See [Oxide Brush Engine](Oxide-Brush-Engine#color-noise-built-2026-12-01) |
+| Scatter count, random flip X / Y | Later | Several dabs per stroke step; mirrored dabs. In the same section of [[Oxide Brush Engine]] |
 | Pastels | Later | Needs paper-grain interaction; greyed-out placeholder in the tool rail |
 | Favorite & recent brushes | v1 | Brush preset groups exist (2026-10-13), but no favorites or recently used list |
+| Multi-select and drag to reorder brushes, colors, papers | Later | Long-press or ⌘/⇧-drag so items don't move by accident; the picked-up thumbnail grows a little |
 | Brush creator (edit/save presets) | v1 ✅ | Brush Creator window, saved presets, preset groups (2026-10-13) |
 | Volume presets (impasto thickness) | v1 | |
 | Liquify tool | Later | |
 | Metallic materials | Later | A specular channel on top of impasto |
 | Gouache | Later | Opaque, matte; possibly a variant of acrylic |
-| Watercolor simulation, drips, granulation | Out | Out of scope: needs a fluid simulation |
+| Watercolor | v1 🟡 | Watercolor tool (W), first version 2026-11-30: each stroke settles (spreading, crisp darker edges, granulation, wet-in-wet bleeding into wet paint), shown live while painting; glazing over dried paint mixes like transparent paint; clear water, lifting, drying over time and backruns (2026-11-30). Not a live fluid simulation: paint doesn't keep flowing after the stroke settles. See [[Oxide Watercolor Tool]] |
+| Watercolor drips, live flow over time | Out | Needs a live fluid simulation |
 | Tilting the canvas for flow, blowing wet paint | Out | Watercolor features |
 | Masking fluid layer | Out | Watercolor feature |
 
@@ -55,8 +59,10 @@ The features a natural-media painting app needs (2026-10-12), sorted by priority
 | Color mixing palette (mix on a virtual palette) | v1 ✅ | Paint/Blend/Erase/Pick on a small second document; saved with the painting; palette library later |
 | Color harmonies, gradient slider | Later | |
 | Selection tools, magic wand, paint selection | Later 🟡 | Select tool (L): rectangle, ellipse, lasso, add/subtract/intersect, feather, invert, fill, clear; cut/copy/paste and transform the selection (2026-10-13). Not yet: magic wand / select by color, paint a selection, expand/contract, save/load selections |
-| Clone & fill tools | Later | |
+| Selection: fill with the picked color, expand / contract, live feather, rough edges | Later | Picking a color while a selection is active fills it, and opacity can still change while it stays active. Expand/contract by a set amount (rings, frames, concentric shapes). Feather and the fill update live. **Roughness** breaks a feathered edge along the layer's impasto and the paper's grain, so a stencil-sharp shape looks painted into thick paint. Outline drawn around every selected pixel, not only half-selected ones |
+| Clone tool | Later | (Fill tool ✅ 2026-11-30, see above) |
 | Patterns & gradients | Later | |
+| Gradient dithering | Later | Add a little noise to gradients so they don't band |
 | Transform & warp | v1 🟡 | Move / scale / rotate / flip ✅ 2026-10-13 (⌘T), also on just the selection; deform, perspective, warp later |
 | Canvas & image resize | v1 | |
 | Color management, soft proofing, gamut warning | Later | sRGB only (greyed-out profile choice in New Artwork) |
@@ -79,6 +85,7 @@ The features a natural-media painting app needs (2026-10-12), sorted by priority
 | Full-screen mode | v1 | |
 | In-app help | v1 ✅ | The wiki, bundled into the app (2026-11-18) |
 | Instant paper preview | Later | |
+| Hide on-screen status notifications | Later | A setting to turn off the pop-up status icons (file, layer, selection, undo, autosave) |
 | View at print size | Later | |
 | Multi-touch gestures | Later | |
 | Retina display support | v1 ✅ | Retina on in the app bundle |
@@ -89,10 +96,11 @@ The features a natural-media painting app needs (2026-10-12), sorted by priority
 |---|---|---|
 | Native file format (keeps height and wet data) | v1 ✅ | `.oxide` zip with dry and wet paint, thickness (relief and wet relief), groups and the reference photo |
 | PNG, JPG, TIF, BMP, WEBP import/export with alpha | v1 ✅ (export) | All five with transparency, 16-bit, DPI. See [[Oxide Export Formats]]. Not yet: lossy WebP, ICC profiles |
+| JPEG background color | Later | JPEG has no transparency: choose the color empty areas get on export, per export or as a default in Settings |
 | Drag & drop images | v1 ✅ | Drop images, `.oxide`, brush files and scripts onto the window or the Dock icon; double-click `.oxide` in Finder; File → Open Recent (2026-10-13) |
 | Iterative save (v1, v2, …) | v1 ✅ | ⌥⌘S |
 | PSD import/export | v1 ✅ export / Later import | Layered PSD written by Oxide itself, verified with psd-tools |
-| Height map export (16-bit EXR) | Later | Easy now that impasto exists |
+| Height map export (16-bit EXR) | Later | Easy now that impasto exists. Color plus paint depth in one 16-bit EXR, for relief printing services or 3D lighting of the painting |
 | Time-lapse recording | Later | Record Actions and stroke replay are the groundwork |
 | Record Actions (save what you paint as an oxide-run `.jsonl` script) | v1 ✅ | Status bar ⏺ Record / File menu, 2026-10-18. See [[Oxide Abstract Commands]] |
 | Import Script as Layer (paint a `.jsonl` onto a new layer) | v1 ✅ | File menu or drop the file, 2026-10-18. See [[Oxide Abstract Commands]] |

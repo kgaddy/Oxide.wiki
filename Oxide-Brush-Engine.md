@@ -195,6 +195,34 @@ Shortcut ⌥M. `Brush.colors` (2–6) are loaded **side by side across the tip**
 - **Blending:** the loaded colors drift toward their (pigment) average by `1 − (1 − 0.045 × (0.5 + oiliness))^travel` per step, so oily paint mixes on the brush faster; first version (0.08) went muddy by mid-stroke.
 - A MultiColored brush starts each stroke clean (no dirty-brush carry-over).
 
+## Color noise (built 2026-12-01)
+A brush shifts its own color a little as it paints, so strokes don't look like flat digital color: lively, streaky paint, grass and leaves with their light and shade already in, without changing the color by hand. Jitter (angle, size, scatter) changes a dab's shape; color noise changes its color. How to use it: [[Oxide Tools & Brush Properties]] (Color tab).
+
+![color-noise](Attachments/color-noise.png)
+*Test render (not art), off on the left, on on the right. Top: per stroke (oils, round, hue 0.15, lightness 0.6), each grass blade its own shade. Middle: per bristle (Bristle Flat, hue 0.08, lightness 0.35), streaks of different shades. Bottom: per stamp (marker, Sponge, hue 0.27, lightness 0.57), every dab different.*
+
+**Settings** (`oxide_engine::ColorNoise`, in `Brush.color_noise` and `BrushShape.color_noise`, so it's saved with brush presets and each tool's settings):
+- **On/off** (`enabled`), kept separate from the strengths so turning it off and on keeps them.
+- **Mode** (`NoiseMode`): **Per stroke**: each stroke gets one new color; works with every brush. **Per bristle**: each hair of a bristle brush gets its own shade, in a new order each stroke; bristle brushes only. **Per stamp**: each dab gets its own shade; stamped tips only. A mode that doesn't fit the brush does nothing (`NoiseMode::fits`), and the UI greys it out.
+- **Hue, Saturation, Lightness**, each 0–1. The shift goes both ways around the picked color: hue up to ±180° at 1, chroma × (1 ± strength), and OKLab lightness ± 0.35 × strength. Each amount is uniform random in that range. A chroma beyond what sRGB can show is brought back by bisection at the same lightness and hue, so colors near the edge of the gamut barely get richer and the saturation noise mostly shows on the duller side. Each part has a direction (`NoiseDir`: both, up or down; in files `hue_dir` / `saturation_dir` / `lightness_dir`, written only when not both): both draws −1..1, up 0..1 and down −1..0 before the strength is applied.
+
+**How it works** (`oxide-engine/src/color_noise.rs`)
+- The shift happens in **OKLCH** (perceptual, so a lightness step looks the same size for every hue). Each of the three values gets its own uniform random number in −1..1, taken from a seed. A color the screen can't show keeps its hue and lightness and loses chroma until it fits (a bisection). The result goes through pigment mixing like any picked color.
+- **Per stroke:** `Stroke::begin_at` shifts the brush color once, from the stroke seed. That becomes the stroke's `color`, so it is the wet brush's loaded paint, or a dry brush's color for every dab.
+- **Per stamp:** `stamp_color` shifts each dab's paint from its dab seed. On a wet brush only the paint laid down is shifted: the brush's own paint and its pickup aren't, so the noise doesn't wander off over a long stroke.
+- **Per bristle:** after the hairs are laid out, each hair's loaded paint and its current paint are shifted, from the stroke seed and the hair's index. The hairs are the same every stroke but the seed isn't, so the shades land on different hairs each time.
+- **Same colors every time:** the seeds are the same ones the jitter uses (from where the stroke starts). Replays, oxide-run scripts and Record Actions therefore give exactly the same colors.
+- **Off with a MultiColored brush** (`Brush::noise_in`), because its colors are already chosen.
+- **Works with a dirty brush.** The plan said to switch it off, but the dirty brush is on by default, so that would have hidden the feature most of the time. A dirty tip starts with the last stroke's paint and cleans up toward this stroke's (shifted) color, as it already does for a plain color.
+
+**Agents and scripts:** `set_brush` takes `color_noise` (true/false), `color_noise_mode` ("stroke", "bristle", "stamp") and `color_noise_hue` / `_saturation` / `_lightness` (0–1). `color_noise_hue_dir` (both / forward / back), `color_noise_saturation_dir` (both / richer / duller) and `color_noise_lightness_dir` (both / lighter / darker) pick a direction; up / down also work. `info` and `list_brushes` show `color_noise` (null when off). Record Actions writes the changes. A converted recording's starting brush (`START_BRUSHES` in `recordings.py`) sets `color_noise: false`. Recordings converted before that are still recognized.
+
+**Not done (from the plan):** a separate floating Color Noise panel. The controls are in the Brush Creator's **Color** tab, and you can add them to any painting tool's **Quick** section, which can stay open while you paint. Metallic paint (high lightness noise on glossy paint gives a metallic look) waits for metallic materials.
+
+**Related brush ideas from the same review** (also not built):
+- **Scatter count**: how many dabs each step of the stroke puts down (1 = today). With some scatter and size jitter you get clusters of dabs instead of a single row. That thickens and widens the stroke, and it multiplies nicely with per-stamp color noise. Without scatter it mostly costs speed.
+- **Random flip X / Y**: mirror a dab at random along its own x or y axis, so an uneven tip (fan, foliage) repeats less. The axes are the tip's own, so they swap visually when the tip is turned. A second (dual) tip would flip along with it.
+
 ## Order to build (proposal)
 1. **Pigment mixing** (milestone 5): improves every brush type, including bristles, since each bristle mixes paint
 2. **Texture-stamp tips** + paper grain: smaller step that extends what we have

@@ -663,7 +663,7 @@ Painting was fine after the first fix, but taps on buttons/sliders felt sluggish
   - **Live meters** for raw pen pressure and pressure after the curve, plus tilt and rotation readouts
   - A hint to also lower the driver's click/activation pressure
   - The status bar shows "Pen N%" while the pen is near
-- **Pressure response per brush:** **Size ← pressure** and **Opacity ← pressure** (Brush Creator → Stroke tab), with per-medium defaults:
+- **Pressure response per brush:** **Size from pressure** and **Opacity from pressure** (Brush Creator → Stroke tab), with per-medium defaults:
   - Ink 0.85 / 0
   - Oils 0.6 / 0.3
   - Pencil 0.3 / 0.8
@@ -1068,7 +1068,7 @@ Kevin asked how to resize an image imported as a layer: there was no way. Now **
 - Arrow keys nudge 1 px (Shift = 10) · **Enter** applies · **Esc** cancels · ⌘Z cancels too
 - Zoom, pan, and view rotate/flip/greyscale keep working while transforming; any other command (Save, ⌘E, picking a menu item…) applies the transform first. The Layers panel is disabled until you Apply or Cancel.
 
-**Transform panel** (top of the canvas): Move x/y in px, Size W/H % with a 🔗 keep-proportions toggle, Angle, ⟲/⟳ 90°, Flip ↔/↕, **Fit canvas**, **Fill canvas**, Reset, Apply, Cancel.
+**Transform panel** (top of the canvas): Move x/y in px, Size W/H % with a 🔗 keep-proportions toggle, Angle, ⟲/⟳ 90°, Flip horizontal / Flip vertical, **Fit canvas**, **Fill canvas**, Reset, Apply, Cancel.
 
 **Import Image as Layer** now goes straight into Transform, so you can size and place the image right away.
 
@@ -1523,7 +1523,11 @@ Kevin's design: many **conductor** files like `abstract.py`; each decides what g
 
 ## ▶ Next session
 
-Kevin: try the Hatch tool (H) end to end: Across and Along, Edge rail, Move, Vary thickness, Break up; layer rename by double-click; ⌥-click to pick a color. Next candidates: a second (far-end) edge rail, hatch rotate/scale, one-step crosshatch, Repeat Last Stroke, a Threshold command, a scratchboard engraver, a "Broken line" option for ordinary brushes, LICENSE/README before going public.
+Kevin: try watercolor **backruns** (a wash, wait about 15 s, Water mode, drop water in), **Lift** and **Dries by itself** (see the last 2026-11-30 entry). Remaining watercolor ideas: watercolor brush presets, staining vs. lifting pigments.
+
+Earlier: Kevin: try the **Watercolor tool** (W): a wash on Rough or Cold press paper (no jump when you lift the pen), a second color dropped in while wet, then ⌘D and glaze blue over yellow (should go green). See the 2026-11-30 entries at the bottom. Next watercolor candidates: a clear-water brush and lifting (with its own water map), backruns, watercolor brush presets, drying over time. Then the **Fill tool** (F): ink lines on one layer, fill on a layer below; Tolerance, Grow, and a Wet paint fill blended with oils (see the 2026-11-30 entry at the bottom). Next candidates: the Blend tool (decide what it does differently from Smudge and oils Blend mode), gap closing for Fill, Pastel.
+
+Earlier: Kevin: try the Hatch tool (H) end to end: Across and Along, Edge rail, Move, Vary thickness, Break up; layer rename by double-click; ⌥-click to pick a color. Next candidates: a second (far-end) edge rail, hatch rotate/scale, one-step crosshatch, Repeat Last Stroke, a Threshold command, a scratchboard engraver, a "Broken line" option for ordinary brushes, LICENSE/README before going public.
 
 Earlier: Kevin: try ⌘C → Preview (New from Clipboard), a screenshot → ⌘V in Oxide, and ⌘T with a selection. Next candidates: magic wand / select by color, paint-a-selection (Q), drag-to-reorder layers, pastel tool, region fill helpers for agents.
 
@@ -1951,3 +1955,128 @@ Kevin wants to promote Oxide and get help with pull requests, so the repo now ha
 
 - Painting with a big brush was slow: ~38 ms of engine work per frame at radius 200. Now ~7 ms; radius 100 went from 17 ms to 4 ms. The paintings come out exactly the same, pixel for pixel.
 - Big dabs paint on all CPU cores, the tip angle is worked out once per dab instead of once per pixel, and the stroke preview saves and puts back a smaller area. Details and timings in [[Oxide Brush Engine]] ("Big brushes without lag").
+
+## 2026-11-30: Fill tool (paint bucket) ✅
+
+The greyed-out Fill button in the tool rail is now a real tool (**F**). Click an area to fill it with the current color. User guide: [[Oxide Fill Tool]].
+
+![fill-test](Attachments/fill-test.png)
+*Test render (not art), made with oxide-run: ink lines on the top layer, fills on a layer below; the blue half is a wet fill.*
+
+- **Kevin's choices:** the area is bounded by **all visible layers** (lines on one layer, fills on another), and the paint is **dry by default, with a Wet paint checkbox**.
+- **Settings** (Properties, a **Fill settings** Quick item, and Settings → Tool starting values): Tolerance 0–100% (default 20%), Grow 0–10 px (default 1, tucks the fill under anti-aliased line edges), Opacity, Wet paint.
+- Works inside the selection only; respects Lock transparency; blocked on hidden, locked and tracing layers; one undo step ("Fill"); recorded by Record Actions.
+- **AI agents and scripts:** a new `fill` command / MCP tool (x, y, tolerance 0–1, grow, wet, opacity), and a line in `describe`.
+- **Engine:** `document/fill.rs`: `Document::fill_area` (which pixels match the clicked color, worked out for the whole painting in parallel from the layers over the flat paper color, so no texture or lighting; then a 4-connected scanline flood; then an octagon-shaped grow) and `Document::fill_at`. `Canvas::apply_amount_wet` lays wet paint for the Wet option. App: `Tool::Fill`, `ToolState.tolerance / grow / wet_fill` (saved in tool starting values), `app/fill_tool.rs`.
+- **Speed:** a fill of a whole empty A4 page at 300 dpi takes about 130 ms (release build). Finding the area took 290 ms at first; checking every pixel once in parallel brought it to about 60 ms.
+- **Tests:** 5 new (4 engine: stays inside lines on another layer, grow tucks under the line, hidden layers ignored, selection limits it, tolerance, wet paint, locked layer; 1 commands: the `fill` command). 128 engine, 50 commands and 43 app tests pass; clippy clean.
+- **Not checked by hand in Oxide.app yet.** Kevin to try: ink lines on a layer, a new layer below, F, click inside the shapes; then Wet paint + blend into the fill with oils.
+- **Later ideas:** close small gaps in outlines automatically, fill from the current layer only, a soft (feathered) fill edge.
+
+## 2026-11-30: Watercolor tool (first version) ✅
+
+Kevin wanted to try watercolor, which the Feature List had as Out (needs a fluid simulation). He picked the middle option of three (look only / **settle when the stroke ends** / live simulation). User guide: [[Oxide Watercolor Tool]].
+
+![watercolor-test](Attachments/watercolor-test.png)
+*Test render (not art) made with oxide-run: flat wash, wet-in-wet, glaze over a dried wash; more water and granulation; everything off.*
+
+- **What it does:** **W** paints wet, transparent paint into the layer's wet buffer. When the pen lifts, `Document::settle_watercolor` runs once on the stroke's area (grown by how far water can reach): the stroke's water gets a crisp edge, pigment diffuses through damp paper (the new water plus wet paint already there, so it **bleeds wet-in-wet**), then gathers at the wash's edges and sinks into the paper's valleys (with a little deterministic clumping). It stays wet until Dry layer.
+- **No new buffers:** it compares the layer's wet paint from before the stroke (the stroke's undo snapshot) with after, and writes the settled result back into the wet buffer. So undo (one step with the stroke), saving, transforms and merges needed no changes.
+- **Settings:** Size, Pigment (opacity, default 0.5), Water (0.5), Edge darkening (0.5), Granulation (0.3); in Properties, a Quick item and tool starting values. Soft round brush, hardness 0.75.
+- **Simulation** (`crates/oxide-engine/src/watercolor.rs`): crisp water edge = smoothstep of how much the stroke changed each pixel (0.28–0.4 of the most), with the brush's soft rim evened out toward the middle; diffusion = Jacobi steps between two buffers, mixing short and long jumps (1–12 px, more with Water) so pigment travels far in 10–40 iterations; a long jump checks the pixel between, so it can't leap a dry gap; edge darkening = wash minus a radius-7 box blur; granulation = 1 + g × (1.4 × valley + 0.35 × clump).
+- **Tuning by eye** (test sheets with oxide-run): the first version was soft and airbrushed with hardly any bleeding; crisp water edges, longer diffusion jumps and a wider, gentler edge band fixed it.
+- **Speed:** a stroke across most of an A4 page at 300 dpi takes about 60–75 ms to settle (release build), after reusing buffers between iterations (was about 105–160 ms).
+- **AI agents and scripts:** `set_tool watercolor`; `set_brush water / edge_darkening / granulation`; a `describe` paragraph; recordings replay it exactly.
+- **Tests:** 5 new (4 engine: crisp darker edge and one undo step, granulation into valleys, bleeding into wet but not dried paint, stays inside the selection and is deterministic; 1 commands). 132 engine, 51 commands and 43 app tests pass; clippy clean.
+- **Known limits:** glazing over dried paint on the same layer is laid on like a tint (blue over yellow goes greyish, not green; use a Multiply layer per glaze); watercolor also bleeds into wet oil paint; no live flow, drying over time, backruns, lifting or clear-water re-wetting.
+- **Not checked by hand in Oxide.app yet.** Kevin to try: W on Rough or Cold press paper, a flat wash, then drop another color into it while wet, then ⌘D and glaze.
+- **Later ideas:** subtractive (pigment-mixing) glazing over dried paint, clear water and lifting, backruns, drying over time.
+
+## 2026-11-30: Watercolor: glazing and a live settled look ✅
+
+Kevin's next two watercolor improvements (from a list of six: glazing, the jump at pen-up, clear water and lifting, backruns, presets, drying over time).
+
+![watercolor-test](Attachments/watercolor-test.png)
+*The same test sheet as before; top right, blue glazed over dried yellow now turns green.*
+
+**1. Glazing over dried paint.** Before, a wash over dried watercolor was laid on top like a tint (blue over yellow went grey-violet). Now it filters the color underneath like a transparent film.
+- `spectral::glaze_srgb(under, glaze, strength)`: the reflectance spectra multiply, with the glaze's raised to the power `strength` (Beer–Lambert: a thinner film filters less). First tries: a linear mix of the film went olive at half strength; plain RGB multiply went olive too.
+- In `settle`, where the new wash lies over dried paint (not over wet paint, which mixes wet-in-wet instead), the wet paint's color and opacity are chosen so that wet-over-dry shows exactly that glaze. "Under" is the dried paint over the paper color (`ground`), so thin dried washes glaze correctly; the opacity is raised just enough for darker glazes to be representable. Dry layer keeps the look exactly.
+- Same layer only: a glaze layer above composites normally (Multiply blend mode for that).
+- `settle` now takes a `Window` (the window's buffers) instead of nine arguments.
+
+**2. No jump at pen-up.** The stroke used to look soft and unsettled while painting, then snap to its crisp, darkened, granulated look when the pen lifted.
+- `Document::preview_watercolor(settle, focus)` shows the stroke so far settled; `restore_watercolor_preview` puts the raw stroke back before the next dabs (pickup and mixing must see the raw paint). The preview writes only mark the screen dirty (`Canvas::write_wet_region_preview`), not the undo area, which would otherwise grow by the reach every frame.
+- App (`app/watercolor_preview.rs`): each frame, preview off → paint → stroke-end preview → settled preview on. It aims for about 8 ms per frame: if settling the whole stroke would take longer, only the part around the pen is previewed (an adaptive pixel budget, measured each frame).
+- **Timing** (release, A4 at 300 dpi): a typical stroke settles in about 6 ms; a stroke across most of the page in about 57 ms, 65 ms when glazing.
+
+**Tests:** 2 new engine tests: blue over dried yellow leans green and keeps its look after Dry; previews restore exactly, don't grow the undo area, and don't change the final result. 134 engine, 51 commands and 43 app tests pass; clippy clean.
+
+**Not checked by hand in Oxide.app yet.** Kevin to try: paint a watercolor stroke slowly and lift the pen (it shouldn't change), then ⌘D and glaze blue over yellow.
+
+## 2026-11-30: Watercolor: water map, clear water, lifting, drying over time, backruns ✅
+
+Kevin chose the full version (drying over time, so half-dry washes exist and backruns can happen; lifting works on wet and dried paint). User guide: [[Oxide Watercolor Tool]].
+
+![watercolor-water](Attachments/watercolor-water.png)
+*Test render (not art) made with oxide-run: backruns in a half-dry wash; clear water diluting a wet wash; a highlight lifted from a dried wash; drops on a wet, a half-dry and a dry wash.*
+
+- **Water map:** each layer has `water` (0 dry … 1 soaked) next to its dry and wet paint, in `Buffers`, so undo, transforms, copy/paste, merges and `.oxide` files (`layers/N.water.f32`, only when any) carry it. Dry layer / Dry all clear it; Rewet leaves it dry. A brush with `water > 0` soaks the paper under its whole tip (its shape, not its bristle texture, so a clear-water brush with no paint still wets).
+- **Settle now uses the water:** the stroke's crisp footprint comes from the water it added; the paper it lands on is wet (bleeds), half-dry (blooms) or dry (glazes) according to the old water. Wet oil paint has no water, so watercolor no longer bleeds into it.
+- **Modes** (Paint / Water / Lift; agents: `set_paint_mode`):
+  - **Water:** no pigment. Over dried paint it re-wets part of it without changing the look (wet `k·D` over dry `D(1−k)/(1−k·Da)`). Over a wet wash it dilutes it. Over a half-dry wash it makes a backrun. No edge darkening or granulation for clear water.
+  - **Lift:** an erase variant (`Brush.lift`): wet paint lifts fully per dab strength, dried paint at 30%, thickness untouched; gentle per dab (10% of Pigment), so going over again lifts more.
+- **Drying over time:** `Canvas::evaporate` / `Document::evaporate(amount)` lower the water; where it reaches 0 the wet paint dries into the dry buffer. Only redrawn, not an undo step. App: **Dries by itself** (default 30 s, 5–120 s, or off), ticking every 100 ms, paused while painting, transforming or a button is down. Agents/scripts: new `let_dry` command and MCP tool. The recorder adds up drying and writes `let_dry` before the next command, so recordings replay the same.
+- **Backruns:** a two-pass ragged distance field (value-noise crossing costs) from the new water through half-dry paper, out to 14–48 px (more with Water). Inside it the half-settled pigment thins (paler), and a darker band builds toward the edge. A first try pushing pigment with the water (advection) bloomed only a few pixels and went unstable when strengthened.
+- **Bugs found along the way:** clear water on dried paint first got darker (the glaze step glazed the re-wetted paint; now only pigment the stroke brought glazes), and a clear-water brush left no water (its bone-dry bristle texture covered nothing; water now follows the tip's shape).
+- **Speed** (release, A4 at 300 dpi): typical stroke settles in about 8 ms; a backrun stroke 18 ms; a drying tick over the whole page 0.5 ms.
+- **Tests:** 7 new (6 engine: backrun has a pale middle and darker rim and leaves the far wash alone; clear water re-wets dried paint without changing it; lifting takes more off wet than dried; drying lowers water, dries the paint without changing its look and isn't an undo step; no bleeding into wet oil paint; water is undone, redone, saved and loaded. 1 commands: modes, `let_dry` half-dry → backrun → all dry, lifting) and 1 recorder test. 140 engine, 53 commands and 43 app tests pass; clippy clean.
+- **Not checked by hand in Oxide.app yet.** Kevin to try: lay a wash, wait about 15 seconds, switch to **Water** and drop a few dabs in; lift a highlight with **Lift**; turn **Dries by itself** off and on.
+
+### Fix (2026-11-30): strokes over wet paper vanished
+From Kevin's screenshot session: a watercolor stroke painted across a wash that was still wet added no *new* water there (the paper was already soaked), so the settle step treated its paint as the soft fringe and took it off; only a smear was left. The stroke's own area now counts where it laid down paint as well as where it added water, so a stroke across a wet wash shows as a soft wet-in-wet streak. All tests pass.
+
+### Fix (2026-11-30): watercolor effects now scale with the brush
+Kevin's test with the trackpad looked like plain soft strokes. A diagnostic (`OXIDE_DEBUG_WATER=1`, printing one `[water]` line per stroke to the terminal) showed every watercolor stroke did settle, but with a size-90 brush on a large canvas the effects, sized for the 18 px default brush (a 7 px dark edge band, about 36 px of spreading, 14–48 px blooms), were too small to see. (The first strokes of that session were also Oils & Acrylics, which keeps its own size.) `WaterSettle.scale` = brush radius / 18 now scales the spreading jumps, the reach, the edge band, the bloom size and the ragged-edge noise, so a big brush looks like a small one, only bigger. Known: faint seams can remain where big wet strokes overlap (the earlier stroke's darkened edge).
+
+### Fix (2026-11-30): wet strokes merge into one wash; mottling
+From Kevin's second screenshot: each stroke laid into a wet wash kept its own dark rim, so the painting read as separate tubes. Cause: edge darkening was placed where the *new* stroke's water faded out, which inside a wet wash is a line through the middle of it. Now the wash is all the wet paper with paint on it, so dark edges only form where a wash meets dry paper, and strokes laid into a wet wash merge with it.
+
+Also new: **mottling**. Paper doesn't take water evenly, so a wash dries slightly blotchy (two sizes of smooth noise, ±10–22% pigment, more with more Water, sized with the brush). The paper's irregularities (mottling, granulation clumps, ragged bloom edges) are now fixed to the painting's coordinates instead of each stroke's area, so the live preview and the final result match.
+
+![watercolor-merge](Attachments/watercolor-merge.png)
+*Test render (not art): size-50 strokes painted into each other while wet merge into one wash with a darker outer edge; yellow bleeds orange into the red, black into the red.*
+
+## 2026-11-30: Watercolor brush presets ✅
+Kevin's third screenshot: washes merged and mottled as they should, but every stroke was a constant-width tube with round ends (a trackpad has no pressure).
+- New built-in group **Watercolor** (`presets.rs`): Wash Round (22, taper 0.3, roughness 0.15), Pointed Round (9, taper 0.6), Rigger (3, taper 0.75), Flat Wash (30, roundness 0.3, follows the stroke), Mop (45, roughness 0.3, taper 0.25), Dry Wash (22, roundness 0.6, roughness 0.55, streaks 0.85, rough ends 0.6, follows the stroke).
+- The Watercolor tool now starts with the Wash Round shape (was a plain round).
+- A loaded watercolor brush now wets the paper where its textured tip leaves paint (ragged edge, streaks), so the settled wash keeps the brush's character; a clear-water brush (no paint) still wets its whole tip.
+
+![watercolor-presets](Attachments/watercolor-presets.png)
+
+Next candidates from the list: speed instead of pressure for mouse and trackpad (a faster stroke thinner and lighter), stronger default granulation on textured paper.
+
+## 2026-12-01: Color noise ✅
+Idea from a review of another painting app's update (described neutrally in [[Oxide Brush Engine]]). A brush shifts its own color a little per stroke, per bristle or per stamp, by a hue, saturation and lightness strength (0–1, both ways around the picked color).
+- **Engine:** new `color_noise.rs` (`ColorNoise`, `NoiseMode`; the shift is done in OKLCH, with a chroma bisection for colors the screen can't show). `Brush.color_noise`. Per stroke shifts the stroke's loaded color in `Stroke::begin_at`. Per stamp shifts each dab's laid-down paint (`stamp_color`) but not the brush's own paint. Per bristle shifts each hair's paint after the hairs are laid out. All of it is seeded like the jitter, so replays match. Off with a MultiColored brush.
+- **App:** Brush Creator has a new **Color** tab, and **Color noise** is a new Quick section item (`color_noise_controls` in `panels.rs`). Modes that don't fit the brush are greyed out with a tooltip.
+- **Commands:** `set_brush color_noise / color_noise_mode / color_noise_hue / _saturation / _lightness`. `info` and `list_brushes` show it. The recorder writes it, and it's saved in presets (left out of preset files while off) and in DESCRIBE. `Command::SetBrush` now holds a `Box<SetBrushArgs>` (clippy: the enum got too big). `recordings.py`'s starting brush turns color noise off, and older converted files still match (`is_start_brush`).
+- **Decision:** it works **with** a dirty brush, against the plan (the dirty brush is on by default). The dirty tip cleans up toward the shifted color.
+- **Tests:** 10 engine (OKLCH round trip; no strength = no change; same seed = same color; lightness both ways and a grey stays grey; hue only keeps lightness; modes fit their brushes; per stroke is one flat color per stroke and strokes differ; per stamp varies wet and dry; per bristle varies across the stroke; off for modes that don't fit and with MultiColored). 1 commands test, plus preset TOML round-trip and recorder checks. Engine, commands and app tests pass; clippy clean. Python: 3 Abstract4 tests fail, and they failed the same way before this change (not looked into).
+- **Checked:** a test sheet painted with oxide-run (see the render in [[Oxide Brush Engine]]). **Not checked by hand in Oxide.app yet.** Kevin to try: Brush Creator → Color with a bristle brush on Per bristle, a low hue and lightness 0.3; a Sponge tip on Per stamp; add Color noise to the Quick section.
+
+
+### Fix (2026-12-01): arrow labels showed as empty boxes
+Kevin's screenshot showed "Size ☐ pressure": the UI font has no arrow characters. Labels now use plain words ("Size from pressure", "Opacity from pressure", "Window > Pen settings", "Flip horizontal" / "Flip vertical", "⌘⌥ left arrow", the ⌘-drag shortcut text), and the group drop-down and the layer group's open/closed triangles use the bundled icon font. The in-app Help changes the wiki's arrows to plain text when it loads a page (`plain_arrows` in `help.rs`, with a test).
+
+### 2026-12-01: editing your own brushes
+Kevin couldn't find a way to edit a brush he'd saved: the only route was typing the same name into "Save as preset". Now, when the current brush is one of yours, the Brush Creator shows **Your brush "name"** (and "(changed)" once you edit it), with **Save changes to "name"** (overwrites its file, keeping the name and group, and redraws its thumbnail: `PresetLibrary::update`) and **Revert**. The name box's button reads **Save as new**. Right-click one of your brushes in the Brushes panel → **Edit…** picks it and opens the Brush Creator. Built-in brushes still can't be changed. Not checked by hand in Oxide.app yet.
+
+### 2026-12-01: Turn on bristles button
+Per bristle color noise was hard to find: it's greyed out on stamped brushes, and the Bristle brush switch is on another tab. The Color tab (and the Quick panel's Color noise item) now shows "Per bristle needs a bristle brush: **Turn on bristles**" on stamped brushes. The button turns the brush into a bristle brush with default hairs and picks Per bristle.
+
+### 2026-12-02: color noise directions
+Hue, Saturation and Lightness each have a direction picker next to their slider: Both ways, or one way only (Forward / Back, Richer / Duller, Lighter / Darker). A one-way shift goes from your color up to the slider's full amount. It's saved with the brush (written to the file only when not both ways), recorded by Record Actions, and available to agents and scripts as `color_noise_hue_dir` / `_saturation_dir` / `_lightness_dir`. The Saturation and Lightness tooltips now explain that the slider sets a range of randomness, not a boost.
+
+![Color noise directions](Attachments/color-noise-directions.png)

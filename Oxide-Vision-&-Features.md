@@ -3,7 +3,7 @@ Back to [[Oxide|Home]]
 ## Inspiration
 Natural-media painting apps whose paint behaves like real paint. Oxide aims for that feel in **oils, acrylics, and ink**, rather than the watercolor focus many of them have.
 
-Watercolor is the hardest medium because it needs a real fluid simulation (water flowing through paper, bleeding, granulation). Oils, acrylics, and ink depend mostly on how the brush interacts with the canvas, which is much more achievable.
+Watercolor is the hardest medium because it needs a real fluid simulation (water flowing through paper, bleeding, granulation). Oils, acrylics, and ink depend mostly on how the brush interacts with the canvas, which is much more achievable. Oxide has a first, simpler take on watercolor (2026-11-30): each stroke settles once when it ends, instead of flowing live. See [[Oxide Watercolor Tool]].
 
 ## Oils & acrylics
 1. **Paint pickup and smearing.** The brush carries paint, picks up what's already on the canvas, and drags it into the stroke. (Photoshop and PhotoCraft call this the Mixer Brush.)

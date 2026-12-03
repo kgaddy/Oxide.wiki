@@ -11,6 +11,7 @@ Start with **[[Tools & Brush Properties|Oxide Tools & Brush Properties]]**: how 
 
 **Tools** (shortcut in brackets)
 - [[Oils & Acrylics|Oxide Oils & Acrylics Tool]] (B): wet paint, loading, oiliness, thickness, paint modes, flat paint
+- [[Watercolor|Oxide Watercolor Tool]] (W): transparent washes that settle, darken at the edges, granulate and bleed wet-in-wet
 - [[Knife|Oxide Knife Tool]] (K): spreading and scraping paint
 - [[Ink|Oxide Ink Tool]] (N): pen and ink
 - [[Hatch|Oxide Hatch Tool]] (H): engraving-style hatching between two rails
@@ -19,6 +20,7 @@ Start with **[[Tools & Brush Properties|Oxide Tools & Brush Properties]]**: how 
 - [[Airbrush|Oxide Airbrush Tool]] (U)
 - [[Smudge|Oxide Smudge Tool]] (S): pushing and blending paint
 - [[Eraser|Oxide Eraser Tool]] (E)
+- [[Fill|Oxide Fill Tool]] (F): paint bucket; fills an area bounded by lines on any layer
 - [[Picker|Oxide Picker Tool]] (I): picking colors from the painting
 - [[Select|Oxide Select Tool]] (L): selections, copy and paste
 

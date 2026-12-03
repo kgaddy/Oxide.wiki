@@ -15,7 +15,7 @@ Every action an agent may take becomes a **serializable command** (a serde enum)
 - **Document:** new (size, DPI, paper), open, save, export (format options)
 - **Color:** set color (hex / RGB), pick from canvas, Natural Colors on/off
 - **Tools & brushes:** select tool / paint mode, set volumes (size, opacity, loading, oiliness, pressure), apply preset, dirty brush / clean
-- **Painting:** **stroke** (list of points with x, y, pressure, tilt), plus helpers: line, polyline, ellipse, fill a region with strokes
+- **Painting:** **stroke** (list of points with x, y, pressure, tilt), plus helpers: line, polyline, ellipse, fill a region with strokes; **fill** (paint bucket, 2026-11-30): fills the area around a point, bounded by all visible layers; **let_dry** (2026-11-30): lets watercolor washes dry for a number of seconds
 - **Layers:** add, select, rename, opacity, visibility, reorder, delete
 - **Wet media:** dry layer, dry all, rewet
 - **Paper:** set surface (kind, depth, scale, light), paper color
