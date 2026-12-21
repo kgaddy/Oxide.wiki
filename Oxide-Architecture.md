@@ -105,6 +105,7 @@ Knows about pixels and paint, nothing else. Its heaviest work runs on every CPU 
 | `document/select.rs` | Select, invert, feather, fill, clear |
 | `document/clipboard.rs` | Copy, cut, paste (with wetness and thickness) |
 | `document/transforming.rs` | Transform (⌘T) on a layer or the selection |
+| `document/crop.rs` | Crop the painting to a box (every layer, mask and the selection) |
 | `document/undo.rs` | Undo and redo: applying an `Edit` backwards |
 | `document/composite.rs` | Flattening the layers over the paper for display and export, with impasto lighting |
 | `document/tests.rs` | Tests for all of the above |
@@ -160,6 +161,7 @@ Built on **egui**, an *immediate-mode* UI library: every frame (up to 60 times a
 | `hatch.rs` | The Hatch tool's rails and settings |
 | `select_tool.rs` | The Select tool: rectangle, ellipse, lasso |
 | `transform.rs` | Transform handles on the canvas |
+| `crop.rs` | Crop (⌥⌘C): the box, handles and Crop panel |
 | `new_artwork.rs` | The New Artwork dialog |
 | `select_canvas.rs` | The Select Canvas dialog (paper textures) |
 | `export_dialog.rs` | The Export dialog |

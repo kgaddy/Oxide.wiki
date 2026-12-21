@@ -40,6 +40,7 @@ enum Tip {
 > - **Dry media** with bristles draw the brush color per hair (dry-brush ink, etc.). **Erase** works hair by hair.
 > - **Steps** are as long as a hair is thick (`max(spacing, hair radius × 0.7)`), so big brushes stay fast: ~0.2 ms (r 20, 60 hairs) to ~1.7 ms (r 100, 300 hairs) per 10 px of travel.
 > - A follow-stroke tip waits until the brush moves before laying out its hairs (otherwise they swing round and draw hooks at the start).
+> - **Turning (2026-12-03):** a follow-stroke tip turns as the brush **travels**, not per pen sample: it comes about 63% of the way round to a new direction over `0.75 × radius` px of travel (min 3 px), whatever the pen's sample rate. For the first stretch of that length it faces along the line from the stroke's start, so early pen wobble doesn't set it askew. A bristle tip treats directions half a turn apart as the same, so scrubbing back drags straight back instead of swivelling. Before this, a hand slowing into a corner or reversal sent many tiny samples that spun the hairs round on the spot and printed a disc.
 
 **How it would work**
 - A brush = **N bristles** (say 30–200), each a particle with:
@@ -75,21 +76,41 @@ How thick paint works in Oxide; details and test images in [[Oxide Progress]].
 **Data, per layer:** `relief` = total paint thickness (0 flat … 2 max; 1 ≈ a thick loaded stroke) and `wet_relief` = the part of it that's still wet. Both travel with the paint through undo, Transform, Merge and `.oxide` files.
 
 **Each dab of a wet stroke** (`ReliefDab`), in order:
-1. **Plow** (only wet thickness): scrape wet paint from under the brush's middle and push it up into ridges along the edges (`4c(1 − c)`, strongest where the tip's coverage is half). Force by mode × pressure: Paint 0.5, Paint & Mix 0.45, Paint & Blend 0.35, Blend 0.2.
+1. **Plow** (only wet thickness): scrape wet paint from under the brush's middle and push it up into ridges along the edges (`4c(1 − c)`, strongest where the tip's coverage is half). Force by mode × pressure: Paint 0.5, Paint & Mix 0.45, Paint & Blend 0.35, Blend 0.2. The push can raise a pixel to at most `PILE_UP` (15) × the thickness this brush lays down there (`build × √coverage`), and never lowers it (2026-12-15, see below).
 2. **Smear**: level the wet thickness toward what the brush is carrying (it picks up the wet thickness under it as it goes), by oiliness.
 3. **Build**: fresh paint rises to `brush thickness × paint left × √coverage`, so bristle streaks leave soft grooves and a running-dry brush goes thinner.
-4. Dried thickness is a base: new paint sits on top of it (total capped at 2).
+4. Dried thickness is a base: new paint sits on top of it. Above 1.2 each new bit of paint adds less and less, easing toward 2 without reaching it (`soft_ceiling` in `canvas.rs`), so there's no flat cut-off.
 
 ### Does paint build up if I keep painting one spot? (2026-10-14)
 **No: it lays one coat, it isn't a pump.**
 - **Wet paint fills to one coat, then stops.** Each dab only *raises* the paint toward its target (`brush thickness × paint left × √coverage`; `if target > h` in `canvas.rs`). The first pass lays a full coat; going over it again while it's wet doesn't pile it higher.
 - **Scrubbing wet paint moves it around instead of adding.** Over wet thick paint the brush **plows** (scrapes from under its middle, pushes ridges up along its sides) and **smears** (levels toward what it carries). Going back and forth leaves little peaks where the brush turns around (the spiky ends you see at the top and bottom of a scrubbed stroke), like dragging a real loaded brush to and fro.
 - **The brush never runs out (2026-11-14):** a loaded brush paints the same from the start of a stroke to its end. (It used to empty as it travelled, set by a **Length** setting; that was removed. See below.)
-- **Thickness builds up in layers, as with real paint:** once paint is dry (Dry button), new wet paint sits *on top of* the dried thickness, so every layer adds height, up to the cap (total `MAX_RELIEF = 2.0`, about two full coats).
+- **Thickness builds up in layers, as with real paint:** once paint is dry (Dry button), new wet paint sits *on top of* the dried thickness, so every layer adds height, easing toward the ceiling (total `MAX_RELIEF = 2.0`, about two full coats).
 
 **Length removed; tapered ends instead (2026-11-14).** Paint running out mid-stroke was true to life but got in the way, so `Brush::length` and the per-dab drain are gone: `WetPaint.amount` is the brush's Loading for the whole stroke (0 only for an empty brush: smudge, Blend mode, a scraping knife), and bristle hairs no longer dry out one by one. Strokes now get their shape from the **taper** instead: Oils & Acrylics starts with Taper 0.2 on both ends and no lift-off (lift-off fades and breaks up the end, which looked like running out). A stroke shorter than the taper gets a taper that fits it (`Brush::taper_fit`): all its dabs are still held back at pen-up, so a tap paints a full dab and a short stroke swells to a body. A start-only taper holds dabs back too, for the same reason.
 
 **Rough ends (2026-11-14).** `Brush::rough_ends` (0..=1) breaks the ends of a stroke up like a drying brush, with or without a taper. The end zone is `Brush::ends_length()` (the taper's length, or `min(6 × radius, 120)` px without a taper; Taper ends picks the ends), and `Brush::end_closeness` goes from 1 at the end point to 0 at the zone's edge (`(1 − t)^0.6`, the same shape as `(1 − taper size)^0.3`). `rough_end_dryness = rough_ends × closeness` feeds the same dryness as lift-off (weak bristle streaks drop out, the paint only catches the paper's peaks), and for bristle brushes fewer hairs touch. The streak pattern is now laid out for the stroke's full-size radius (`DabTexture::pattern_radius`), so streaks stay put while the taper or lift-off shrinks the dabs; before, each dab's pattern scaled with its radius and the overlapping dabs filled the gaps in.
+
+### No flat tops on scrubbed thick paint (2026-12-11)
+**Problem:** painting over one area again and again with a fully loaded bristle brush (Bristle Filbert, high Loading) ended up with a smooth, flat top: the bristle texture went away and the patch looked like a plateau.
+
+**Why:** the plow's push (paint shoved up along each hair's sides) raises the paint with every pass. With 64 hairs almost every pixel is at the edge of some hair, so scrubbing pumped the paint up until it hit the hard cap of 2, which cut it off flat. Measured over a 30 × 30 px patch after 10 crossing strokes, 85% of the pixels sat at exactly 2.0.
+
+**Fix:** the hard cap became a soft ceiling (`soft_ceiling` in `canvas.rs`): above 1.2, new paint adds less and less, easing toward 2, while the plow can still carve furrows anywhere. In the test patch, ~160 of 900 px end up near the top instead of ~790, and the bristle ridges stay lit. Test: `scrubbing_thick_paint_keeps_its_texture_instead_of_a_flat_top`.
+
+**Tried and dropped:** scaling the push by each dab's strength as well. It stopped the pumping but made the push tiny, and smaller still with a light pen touch in Paint & Blend (less paint per dab). The oiliness smear then levelled the surface, and strokes came out with almost no impasto.
+
+### Thin paint grew bumps when worked over (2026-12-15)
+**Problem:** oil paint with almost no Thickness (0.001), scrubbed back and forth with many overlapping strokes, grew big raised blobs with lit rims and shadows.
+
+**Why:** the plow's push adds `2.5 × the average wet thickness under the brush` along the brush's edges each dab, but only scrapes `thickness × plow` from under its middle. It adds more than it moves, so the height under the brush grows by a factor every dab. Any thickness at all, however small, grew until the ceiling stopped it. Measured in a painting from a script: a layer painted at Thickness 0.001 (fresh paint about 0.0001 high) reached 2.0 on 12% of the canvas. The same pumping made moderate Thickness paint much thicker than its setting: a Bristle Filbert layer at Thickness 0.3 averaged 1.16 over the whole canvas, and small strokes at Thickness 0.05–0.3 left beads at 2.0.
+
+**Fix:** the push is limited (`PILE_UP` in `canvas.rs`): it can raise a pixel only up to 15 × the thickness this brush lays down there (`build × √coverage`, the same shape as fresh paint, so bristle grooves keep a lower limit than ridges and the top isn't flat), and it never lowers a pixel. At 15, Thickness 1 can still pile up to about the ceiling.
+- A single stroke is unchanged (within 1.5% in height and ridges, stamped and bristle, Paint and Paint & Mix, Thickness 0.5 and 1). Only paint worked over many times is limited.
+- After the fix, the Thickness 0.001 layer peaks at 0.001; the Thickness 0.3 layer averages 0.40 with its bristle streaks; the beads are gone. Palette knife layers come out the same.
+- **Tried and dropped:** limiting the push to the thickest wet paint under the brush plus this dab's thickness. Bristle brushes still grew (each hair is a dab, so 64 hairs add 64 × a little). A hard limit at one height also left flat plateaus.
+- Test: `plowing_thin_paint_over_and_over_doesnt_grow_bumps` (stamped and bristle; fails without the limit at 2.0).
 
 ### Smooth pen pressure and ink tapers (2026-10-14)
 **Problem:** with ink, the width followed pen pressure only in steps ("blocky"), and lines stopped at full width instead of thinning out as the pen lifted.

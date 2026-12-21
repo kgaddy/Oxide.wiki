@@ -27,6 +27,7 @@ Start with **[[Tools & Brush Properties|Oxide Tools & Brush Properties]]**: how 
 **The workspace**
 - [[UI Layout|Oxide UI Layout]]: the icon rails, popover panels you move and resize, and the Quick section
 - [[Paper & Canvas Surfaces|Oxide Paper & Canvas Surfaces]]: textures, depth and light
+- [[Cropping|Oxide Cropping]]: cutting the painting down to a box or to the selection
 - [[Importing Brushes|Oxide Importing Brushes]]: bringing in Photoshop (.abr), Procreate (.brush, .brushset) and GIMP brushes, or images as tips
 - [[Export Formats|Oxide Export Formats]]: PNG, JPEG, TIFF, WebP, layered PSD
 - [[Importing .reb Paintings|Oxide Importing REB Paintings]]: opening layered `.reb` paintings, with their wet paint and thickness

@@ -45,6 +45,7 @@ Dark theme. A large paper canvas sits in the middle with a menu bar on top, and 
 | **Layers** | Layer list with visibility, lock, opacity, blend mode; pigment options | v1 | |
 | **Layer settings** | Per-layer impasto depth and impasto blend | v1 | |
 | **Paper selector** (bottom) | Pick the paper/canvas surface | Core | Surface texture matters for impasto and ink |
+| **Status bar** (bottom) | Record button, canvas size in px, **DPI** (hover for the print size in inches and cm), zoom %, current layer, pen pressure, view changes, frame time | Core | Have it; DPI added 2026-12-07 |
 
 ## Plan for Oxide's interface (egui)
 - **Docking:** use the **`egui_dock`** or **`egui_tiles`** crate, so panels can be dragged, docked, tabbed, and floated. Pick one when we build it.
@@ -62,7 +63,7 @@ The first layout stacked the sections in two side panels, with drag-to-reorder a
 ## Quick section ✅ (2026-10-29)
 Kevin: "I really dislike scrolling up and down for items in the panel." When painting he wants the few tool properties he uses, **plus the color palette and the Dry button**, in one place.
 - A **Quick** section (left panel, below Tools) shows a short list of controls for the **current tool**; its title says whose: "Quick · Oils & Acrylics". Switching tools switches the list.
-- Items can come from three places: **Tool properties** (Brush drop-down, Size, Opacity/Strength, Taper, Color noise (painting tools; added 2026-12-01), Paint mode or Spread/Scrape, Loading, Oiliness, Thickness, Dirty brush, Mouse pressure, Hatch kind, Hatch settings, Selection options, Picker sample size), **Color** (Current colors, Color wheel, RGB sliders, Pigment swatches, Recent colors, MultiColored brush, Mixing Palette button) and **Wet paint** (Dry & Rewet buttons, Show wet paint). Only items that fit the tool are offered.
+- Items can come from three places: **Tool properties** (Brush drop-down, Size, Opacity/Strength, Taper, Color noise (painting tools; added 2026-12-01), Paint mode or Spread/Scrape, Loading, Oiliness, Thickness, Dirty brush, Mouse pressure, Hatch kind, Hatch settings, Selection options, Picker sample size), **Color** (Current colors, Color wheel, RGB sliders, Pigment swatches, Recent colors, Color groups (added 2026-12-05), MultiColored brush, Mixing Palette button) and **Wet paint** (Dry & Rewet buttons, Show wet paint). Only items that fit the tool are offered.
 - **✎ Edit** (a button in the Quick section's title bar; it reads **Done** while editing) opens the editor: drag rows to reorder, **Remove** to take one out, "+ Name" buttons to add, **Reset** for the usual items, **Done** to go back.
 - Defaults: Oils = Brush, Size, Paint mode, Loading, Oiliness, Current colors, Pigments, Recent, Dry. Knife = Size, Spread/Scrape, Loading, Oiliness, Current colors, Pigments, Dry. Ink/Pencil/Marker/Airbrush = Brush, Size, Opacity, Current colors, Pigments, Recent. Hatch = Hatch kind, Size, Taper, Hatch settings, Current colors. Eraser = Brush, Size, Opacity. Smudge = Brush, Size, Strength, Dry. Select = Selection options. Picker = Sample size, Current colors, Recent.
 - The controls are the same code as in Properties, Color and Wet Media (those sections were split into pieces: `size_slider`, `paint_mode_buttons`, `current_colors`, `pigment_swatches`, `dry_buttons`, …), so they always behave the same.

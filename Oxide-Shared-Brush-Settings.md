@@ -12,6 +12,13 @@ Back to [[Oxide|Home]] · All tools: [[Oxide Tools & Brush Properties]]
 | **⇄ Reverse** (Hatch tool only, when Both ends is off) | Picks which end gets the point. Off: the stroke starts full size and tapers where it ends. On: it starts at a point and ends full size. With Hatch, Break up moves to that end too. |
 | **Pressure** | The pressure used when you paint with a **mouse** (a pen uses its real pressure). Lower it for thinner, lighter mouse strokes on tools that respond to pressure. |
 
+## Straight lines
+Every painting tool (and the Eraser, Smudge and Knife) can paint a straight line:
+- **Shift + drag**: press where the line starts and let go where it ends. While you drag, a guide shows the line at the brush's width; the paint goes on when you let go, as one stroke (one undo step), with the brush's taper and lift-off like any other stroke.
+- **Shift + click**: paints a line from where your last stroke ended to the click. Click again with Shift to keep going, joining point to point.
+- Hold **⌥** as well while dragging to snap the angle to 15° steps (horizontal, vertical, 45°, …).
+- With a pen, the whole line is painted at the firmest pressure you used during the drag (so easing off as you lift doesn't thin the end). Use Taper or Lift-off for pointed or fading ends.
+
 The brush's shape (tip, edges, texture, pressure response) is set in the Brush Creator: see [[Oxide Tools & Brush Properties]].
 
 ## Starting values (Settings)

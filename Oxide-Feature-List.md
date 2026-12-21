@@ -22,7 +22,7 @@ The features a natural-media painting app needs (2026-10-12), sorted by priority
 | Brush line stabilization | Core ✅ | Pulled-string stroke smoothing + pressure smoothing in Window → Pen settings, 2026-10-13 |
 | Bristle brushes | Core ✅ | Hair engine built 2026-10-13 (5 presets, Brush Creator controls, agents); see [[Oxide Brush Engine]] |
 | Dirty brush (carries leftover color) | Core ✅ | Falls out of the pickup model |
-| Multicolor brush for oils | v1 ✅ | MultiColored brush (⌥M), 2–6 colors, 2026-10-13. Saving color sets later. The old greyed-out "Multicolor brush" checkbox in the Color panel is a leftover placeholder |
+| Multicolor brush for oils | v1 ✅ | MultiColored brush (⌥M), 2–6 colors, 2026-10-13. Saving color sets later. Its controls live in the Quick section (MultiColored brush item), not the Color panel (2026-12-04) |
 | Blend & smudge tools | v1 🟡 | Smudge ✅ and Palette knife ✅ (2026-10-13); a separate Blend tool is a greyed-out placeholder in the tool rail |
 | Fill tool | v1 ✅ | Paint bucket (F), 2026-11-30: area bounded by all visible layers, paint on the current layer; Tolerance, Grow, Opacity, Wet paint. See [[Oxide Fill Tool]] |
 | Wet / dry the painting | v1 ✅ | Dry layer ⌘D, Rewet and Show wet in the panel; Dry all ⇧⌘D in the Layer menu; two buffers per layer |
@@ -48,15 +48,16 @@ The features a natural-media painting app needs (2026-10-12), sorted by priority
 | Feature | Tier | Notes |
 |---|---|---|
 | Realistic papers & canvases (surface textures) | Core ✅ v1 | 6 procedural surfaces, lit; paint catches the tooth via grain/reach. See [[Oxide Paper & Canvas Surfaces]]. Import your own paper scan and deckled edges are greyed-out placeholders |
-| Layers | v1 ✅ | Rename: double-click a layer in the list (or right-click → Rename…), or the Name field below it; Enter keeps it, Esc cancels (2026-10-14). A hidden layer's eye button shows a dimmed 👁 with a slash. Drag to reorder in the panel later (⏶/⏷ for now) |
+| Layers | v1 ✅ | Rename: double-click a layer in the list (or right-click → Rename…), or the Name field below it; Enter keeps it, Esc cancels (2026-10-14). A hidden layer's eye button shows a dimmed 👁 with a slash. Drag a layer up or down in the list to reorder it, or into or out of a group (2026-12-19); ⏶/⏷ still move one step |
 | Layer settings (opacity, blend mode) | v1 ✅ | Opacity; 16 blend modes (2026-10-13), kept in PSD export |
-| Layer groups | Later ✅ | ⌥⌘G, one level deep, group opacity (2026-10-13). Later: groups inside groups, moving a whole group, group blend modes |
+| Layer groups | Later ✅ | ⌥⌘G, one level deep, group opacity (2026-10-13). Drag layers into and out of groups, and drag a group's header to move the whole group (2026-12-19). Name a group on its header: a new group's name is ready to type, or double-click the header (or right-click → Rename group…) (2026-12-19). Later: groups inside groups, group blend modes |
 | Layer masks, clipping masks | Later | Masks were built 2026-10-13 and taken out of the app 2026-11-15 (the engine still has them, and old files still open masked). No clipping masks |
 | Filter layers | Later | |
 | Color picker / wheel | v1 ✅ | Pick from the painting: Picker tool (I), **Pick** button next to ⇄ Swap (one pick, then back to your tool), or hold **⌥** and click the canvas with any tool except Select (2026-10-14). Primary/secondary color + swap, Mix Color (X) (2026-10-13) |
 | RYB color wheel | v1 ✅ | HSV / RYB switch above the wheel, 2026-10-13 |
 | Classic color picker | v1 ✅ | Settings → Color picker: **Wheel** (hue ring) or **Classic** (saturation/brightness square with hue, saturation and brightness sliders); remembered (2026-11-19) |
 | Color mixing palette (mix on a virtual palette) | v1 ✅ | Paint/Blend/Erase/Pick on a small second document; saved with the painting; palette library later |
+| Named color groups | v1 ✅ | 2026-12-05: **New color group…** in the Color panel makes a named set of swatches ("Skin tones", "Sky"). **+** adds the current color; right-click a swatch to remove it; right-click a group's name to rename, reorder or delete it; click the name to fold it. Saved in the app settings, so they're in every painting. Also a Quick section item. See [[Oxide Progress]] |
 | Color harmonies, gradient slider | Later | |
 | Selection tools, magic wand, paint selection | Later 🟡 | Select tool (L): rectangle, ellipse, lasso, add/subtract/intersect, feather, invert, fill, clear; cut/copy/paste and transform the selection (2026-10-13). Not yet: magic wand / select by color, paint a selection, expand/contract, save/load selections |
 | Selection: fill with the picked color, expand / contract, live feather, rough edges | Later | Picking a color while a selection is active fills it, and opacity can still change while it stays active. Expand/contract by a set amount (rings, frames, concentric shapes). Feather and the fill update live. **Roughness** breaks a feathered edge along the layer's impasto and the paper's grain, so a stencil-sharp shape looks painted into thick paint. Outline drawn around every selected pixel, not only half-selected ones |
@@ -64,7 +65,7 @@ The features a natural-media painting app needs (2026-10-12), sorted by priority
 | Patterns & gradients | Later | |
 | Gradient dithering | Later | Add a little noise to gradients so they don't band |
 | Transform & warp | v1 🟡 | Move / scale / rotate / flip ✅ 2026-10-13 (⌘T), also on just the selection; deform, perspective, warp later |
-| Canvas & image resize | v1 | |
+| Canvas & image resize | v1 🟡 | Crop ✅ 2026-12-08: Image → Crop… (⌥⌘C, a box with handles; common art ratios such as 4 : 5, 3 : 4, 2 : 3, 5 : 7, 11 : 14, A paper and golden, portrait or landscape) and Crop to Selection; one undo step (see [[Oxide Cropping]]). Resize the image / canvas size later |
 | Color management, soft proofing, gamut warning | Later | sRGB only (greyed-out profile choice in New Artwork) |
 | Gamma correction, color filters, color range | Later | |
 | Image color tracing | Later | |
@@ -78,7 +79,7 @@ The features a natural-media painting app needs (2026-10-12), sorted by priority
 | Undo / redo | v1 ✅ | Essential |
 | Zoom, pan, rotate the canvas | v1 ✅ | Zoom, pan, rotate (hold R + drag), flip and greyscale views, Fit to Window (2026-10-13/14) |
 | Preview panel (navigator) | v1 ✅ | Navigator with the view box, rotate and flip controls |
-| Straight line, ruler & perspective tools | v1 | Important for ink work |
+| Straight line, ruler & perspective tools | v1 | Important for ink work. **Straight lines done 2026-12-04**: Shift-drag, Shift-click to join, ⌥ snaps to 15° (see [[Oxide Shared Brush Settings]]). Ruler and perspective still to do |
 | Multiple reference images & reference guides | v1 🟡 | One Reference Image window ✅ 2026-10-13 (Window → Reference image); the photo is saved in each `.oxide` ✅ 2026-10-20; multiple images later. Ties in with Paint Project Studio ideas |
 | **Tracing layer** (each stroke picks its color from a reference image at the stroke start; layer marked "T", locked) | v1 ✅ | |
 | Custom keyboard shortcuts | v1 | |
@@ -105,6 +106,7 @@ The features a natural-media painting app needs (2026-10-12), sorted by priority
 | Record Actions (save what you paint as an oxide-run `.jsonl` script) | v1 ✅ | Status bar ⏺ Record / File menu, 2026-10-18. See [[Oxide Abstract Commands]] |
 | Import Script as Layer (paint a `.jsonl` onto a new layer) | v1 ✅ | File menu or drop the file, 2026-10-18. See [[Oxide Abstract Commands]] |
 | Import `.reb` paintings (layers, wet paint, thickness) | v1 ✅ | File → Open, drop, or the `open` command, 2026-11-18. Wetness and thickness are best guesses. See [[Oxide Importing REB Paintings]] |
+| Import layers from another painting | v1 ✅ | File → Import Layers from Painting…, 2026-12-10: pick a `.oxide` (or `.reb`), tick its layers; they go above the current layer as one undo step, with wet paint, thickness, masks, blend modes and groups. A painting of another size is centered (cropped if larger). Agents: `import_layers` |
 | Import Photoshop (.abr) and Procreate (.brush, .brushset) brush tips | v1 ✅ | Tip shapes plus names, spacing and basic jitter (no pressure dynamics or grain; Procreate settings keys unverified); also GIMP .gbr/.gih and images. Procreate 2026-11-20. See [[Oxide Importing Brushes]] and [[Oxide Progress]] |
 | Share/import brush presets | Later | |
 | Image thumbnails | Later | |

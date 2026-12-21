@@ -2080,3 +2080,108 @@ Per bristle color noise was hard to find: it's greyed out on stamped brushes, an
 Hue, Saturation and Lightness each have a direction picker next to their slider: Both ways, or one way only (Forward / Back, Richer / Duller, Lighter / Darker). A one-way shift goes from your color up to the slider's full amount. It's saved with the brush (written to the file only when not both ways), recorded by Record Actions, and available to agents and scripts as `color_noise_hue_dir` / `_saturation_dir` / `_lightness_dir`. The Saturation and Lightness tooltips now explain that the slider sets a range of randomness, not a boost.
 
 ![Color noise directions](Attachments/color-noise-directions.png)
+
+### 2026-12-03: bristle brushes no longer swivel at a change of direction
+Kevin: when you change direction, a bristle brush swings round too fast and leaves a circle. The cause was in `Stroke::turn_toward` (`stroke.rs`): the tip turned 30% of the way to the new direction **per pen sample**. A hand slows into a corner or a reversal, so the pen sends many tiny samples there, and the tip spun round on the spot while the hairs printed a fan or disc. Now:
+- The tip turns by **distance travelled**, dab by dab: about 63% of the way over `0.75 × radius` px (`turn_length`). It drags through a corner and swings round along the new path, like a real brush. This is the same for any sample rate, and stamped follow-stroke brushes get it too.
+- For the first stretch of that length, the tip faces along the line from where the stroke began, so a wobble in the first samples doesn't set it askew.
+- **Bristle brushes** treat directions half a turn apart as the same: scrubbing back and forth drags back without swivelling (the same hairs stay on the same side).
+- **Test:** `flat_bristle_brush_scrubbing_back_does_not_swivel`. A flat bristle brush goes right, slows into a 2 px hook (0.1 px samples) and heads back. Before the fix, paint reached about a brush radius past the turn; now it stops at the tip's thin edge. The test fails on the old code. All engine, commands and app tests pass; clippy clean.
+- **Not checked by hand in Oxide.app yet.** Kevin to try: a flat bristle brush on Follow stroke, scrubbing back and forth and making sharp corners with the pen.
+
+### 2026-12-04: MultiColored brush controls out of the Color panel
+Kevin didn't want the MultiColored brush section in the Color panel. It's gone from there, along with ⌥-click on pigment and recent swatches (a plain click still picks the color). The brush itself is unchanged: turn it on with **⌥M** or **Edit → MultiColored Brush**, and load colors with the **MultiColored brush** item in the Quick section (Edit → Color → MultiColored brush, then **Add current color**). Brush Creator color noise is untouched.
+
+### 2026-12-04: straight lines (Shift-drag)
+Kevin asked for a way to draw straight lines, maybe as a new tool. It's a modifier instead, so it works with **every** brush and tool that paints (Oils, Ink, Pencil, Marker, Airbrush, Watercolor, Eraser, Smudge, Knife) with its own settings, rather than a separate tool with its own brush.
+- **Shift + drag** places a line; a guide (brush width, in the paint color) shows it, and it's painted on release as one stroke and one undo step. **Shift + click** paints from where the last stroke ended. **⌥** while dragging snaps to 15°.
+- **Code:** new `straight_line.rs` in the app (`LineDrag`, `snap_angle`, `paint_line`, `draw_line_guide`). The end of a stroke (held-back dabs, watercolor settling, dirty tip, undo step, recorder) moved into `finish_stroke` in `canvas_view.rs`, shared by freehand strokes and lines. Engine: `Stroke::end()`. The recorder writes a line as a two-point stroke. Listed in Help → Keyboard shortcuts.
+- **Tests:** `snap_angle` (keeps the length, lands on a step, zero length). **Not checked by hand in Oxide.app yet.** Kevin to try: Shift-drag with Ink and with a bristle brush, Shift-click to join, ⌥ to snap, and undo.
+
+## 2026-12-05: Named color groups ✅
+Kevin wanted to make his own named groups of color swatches.
+- **Color panel:** between Pigments and Recent, each group shows under its name. Click the name to fold it; click a swatch to paint with it (Mix Color (X) works too).
+- **New color group…** asks for a name (no duplicates) and starts the group with the current color (a checkbox turns that off).
+- **+** at the end of a group adds the current color (skipped if it's already there; up to 48 per group). Right-click a swatch → **Remove from group**.
+- Right-click a group's name: **Add current color**, **Rename…**, **Move up / Move down**, **Delete group** (a submenu, so it takes a second click).
+- **Saved** in `settings.toml` (`color_groups`: name plus RGB colors), so the groups are there in every painting and survive restarts.
+- **Quick section:** a new **Color groups** item (Color group of items) shows the same groups; not in any tool's defaults.
+- Code: `app/color_groups.rs` (panel and dialog), `settings::ColorGroup`, `QuickItem::ColorGroups`.
+
+## 2026-12-06: Saved palettes for AI agents ✅
+Kevin wanted AI agents to be able to use the palettes he saves in Oxide.
+- **`list_palettes`** (MCP tool and `oxide-run` command) lists both kinds: saved mixing palettes from the Mixing Palette Library (name and notes) and color groups from the Color panel (name and hex colors).
+- **`load_palette name`** puts a copy of a saved mixing palette in the session, so `snapshot target "palette"` and `palette_pick` use it. An unknown name gets an error listing the saved names.
+- Read-only: agents can see and use the palettes but not change the saved ones.
+- `describe` mentions them, and tells agents to prefer the user's own palettes when asked for "my colors".
+- **Code:** new `oxide-commands/src/user_palettes.rs` holds the library folder and settings paths, palette loading, and a reader that pulls only `color_groups` out of `settings.toml`. The app's `palette_library.rs` and `settings.rs` now use the same paths, so both sides always agree.
+- **Tests:** `color_groups_come_out_of_the_settings_file`, `library_lists_oxide_files_by_name`. Also checked with `oxide-run` against real saved data (one mixing palette, one color group). All tests pass; clippy clean.
+
+### 2026-12-07: DPI in the status bar
+Kevin asked how to tell a painting's DPI; before this it only showed in the Export dialog. The status bar now reads `3000 × 2000 px · 200 DPI · 50% · Layer 1`. Hovering the DPI shows the print size at that DPI in inches and cm. Code: `status_bar` in `app.rs`.
+
+## 2026-12-08: Crop ✅
+Kevin asked for a crop feature.
+- **Image → Crop…** (⌥⌘C, a new **Image** menu): a box on the canvas with the outside dimmed and thirds lines. Drag the handles to resize (Shift keeps proportions), drag inside to move, drag outside for a new box; arrows nudge. Enter, ⌥⌘C again, double-click inside or the **Crop** button crops; Esc cancels. The box starts around the selection if there is one. The **Crop** panel has exact x / y / W / H, a **Ratio** menu (Free, Original, 1 : 1, 4 : 5, 3 : 4, 2 : 3, 5 : 7, 9 : 16) with a portrait / landscape swap, and **Whole canvas** / **Selection** buttons.
+- **Image → Crop to Selection** crops straight to the box around the selection.
+- Every layer keeps its wet paint, thickness, water and mask; the selection is cut to match. **One undo step** (undo puts the full canvas back). Undo or redo while the crop box is up cancels the box. The view refits after the size changes.
+- **AI agents / scripts:** new `crop` command and MCP tool (`x0, y0, x1, y1` or `selection: true`); the recorder writes crops too. `describe` mentions it.
+- **Code:** engine `document/crop.rs` (`Document::crop`, `crop_to_selection`), `Canvas::cropped`, and a new undo edit `Edit::Resize` that swaps the size, layers and selection. App `app/crop.rs` (`CropTool`); `upload_changes` drops strokes in progress when the size changes. User page: [[Oxide Cropping]].
+- **Limit:** the paper texture is tied to canvas pixels, so after a crop the grain is offset under paint that was already there. Fixing that would need a paper offset saved in the file.
+- **Tests:** engine `crop_keeps_the_part_inside_and_undoes`, `crop_refuses_empty_or_whole_and_clamps`, `crop_to_selection_crops_masks_and_selection`; commands `crop_command`; app `corner_drag_keeps_the_ratio_and_stays_inside`, `set_ratio_fits_inside`. All tests pass; clippy clean. **Not checked by hand in Oxide.app yet.**
+
+### 2026-12-08: Crop panel out of the way
+Kevin found the Crop panel sat right on top of the painting he was cropping. It now opens at the top left of the canvas area instead of centered at the top, and it can be dragged anywhere by its title bar (egui remembers where). Code: `crop_window` uses `default_pos` instead of a fixed anchor.
+
+### 2026-12-10: Crop to common art ratios
+Kevin wanted the crop box sized to the common art proportions, not only freeform. The **Ratio** menu now lists Free, Original, 1 : 1, 4 : 5, 3 : 4, 2 : 3, 5 : 7, 11 : 14, 1 : √2 (A paper), 1 : 1.618 (golden) and 1 : 2, plus 9 : 16 for screens. Each entry shows the canvas, print or paper sizes with that shape (8×10, 16×20 and so on). A picked ratio takes the box's current orientation, and Original takes the painting's. **Portrait** / **Landscape** buttons replace the old ⟲ swap. The size label under the box now shows the ratio too.
+- **Code:** `app/crop.rs`: a `PRESETS` table (label, short ÷ long side, sizes), `Choice` (Free / Original / Preset) and a `landscape` flag on `CropTool` in place of the label string; `choose`, `orient`, `wanted_ratio`, `can_turn`.
+- **Tests:** new `presets_follow_the_box_orientation_and_turn`; crop tests pass, clippy clean. **Not checked by hand in Oxide.app yet.**
+- **Fix:** the Crop and Transform panels were drawn below the Properties / Layers popovers (which sit on the top layer), so a popover could hide them while the mode was still on, and painting stopped with no sign why. Both panels are now on the top layer too (`egui::Order::Foreground`).
+
+### 2026-12-10: Painting stopped mid-session (invisible selection)
+Kevin's brushes stopped painting partway through a session: every paint tool did nothing, the brush circle still showed, and no selection outline was visible. **Select → Deselect** fixed it, so a selection was clipping every stroke.
+- **Cause:** the outline is drawn only where a pixel is at least 50% selected, but a selection counted as "something selected" if any pixel was above 0%. A ⌥-subtract with a shape slightly different from the one selected leaves a faint ring along the subtracted shape's soft edge (`a × (1 − b)`). Nothing in that ring reaches 50%, so it showed no outline, yet painting was limited to it. A heavy feather on a small selection could do the same.
+- **Fix:** a selection with no pixel at least half selected now counts as no selection (`Document::replace_selection`, using the new `selection::OUTLINE_LEVEL` = 0.5 that the outline also uses). What you see and what limits the brush can no longer disagree. Undo still brings back the selection that was there before.
+- **Test:** `a_faint_leftover_selection_is_no_selection` (fails without the fix). All tests pass; clippy clean.
+
+## 2026-12-10: Import layers from another painting ✅
+Kevin wanted to bring layers over from other Oxide projects.
+- **File → Import Layers from Painting…**: pick a `.oxide` (or an importable `.reb`). A dialog lists its layers top first, with their group and whether they're hidden or a tracing layer. Tick the ones you want (**All** / **None**), then **Import**. A painting with only one layer is imported straight away.
+- The layers go **above the current layer**, in their original order, as **one undo step**. Each keeps its dry and wet paint, thickness, watercolor water, mask, blend mode, opacity, visibility, impasto depth and locks.
+- **Groups:** layers that shared a group come in sharing a new group with the same name. Groups are one level deep, so if the current layer is in a group the imported groups go above that whole group. Ungrouped layers imported into a group join it, the same as a new layer does.
+- **Tracing:** a painting has at most one tracing layer, so an imported one stays a tracing layer only if this painting has none (it stays locked either way).
+- **Different sizes:** the layers are centered on this canvas and cropped where the other painting is larger, the same as Import Image as Layer. The dialog says so before you import.
+- **AI agents / scripts:** new `import_layers` command and MCP tool (`path`, plus `indices` and/or `names`; neither = all layers). The recorder writes it, and `describe` mentions it.
+- **Code:** engine `document/import_layers.rs` (`Document::import_layers`, a batch of `AddLayer` edits plus a `Groups` edit for new groups). Commands `import::load_painting` and `import::pick_layers` are shared by the app and the session. App `app/import_layers.rs` (`ImportLayersDialog`); a new `modal_open()` replaces three copies of the "is a dialog up?" check.
+- **Tests:** engine `import_layers_copies_paint_and_settings_as_one_undo_step`, `imported_groups_stay_together`, `import_layers_from_a_different_size_centers_them`, `only_one_tracing_layer_after_import`; commands `import_layers_from_another_painting`. All tests pass; clippy clean. **Not checked by hand in Oxide.app yet.**
+
+## 2026-12-11: No flat tops on scrubbed thick paint ✅
+Kevin noticed that working one area over and over with a loaded Bristle Filbert ended in a smooth, flat-topped patch that didn't look like paint.
+- **Cause:** the bristle plow's push raises the paint with each pass, so heavy scrubbing pumped it up to the thickness cap (2.0), which cut it off flat. 85% of a scrubbed patch sat at exactly the cap.
+- **Fix:** the hard cap is now a soft ceiling that eases toward 2 (`soft_ceiling` in `canvas.rs`). Scrubbed paint keeps its bristle ridges. Details in [[Oxide Brush Engine]].
+- **First attempt, undone the same day:** also scaling the push by each dab's strength. That flattened ordinary strokes, especially in Paint & Blend with a light pen touch (Kevin: "hardly any texture or impasto").
+- **Test:** `scrubbing_thick_paint_keeps_its_texture_instead_of_a_flat_top` (fails without the fix). All tests pass. **Not checked by hand in Oxide.app yet.**
+
+## 2026-12-12: Twist in scripted strokes ✅
+Factory wants marks made the way a hand makes them: pressing, sweeping, and turning the brush as it moves. A pen's barrel rotation already turned the tip, but the `stroke` command had no way to ask for it.
+- **`stroke` points can now be `[x, y, pressure, twist]`.** Twist is degrees added to the tip's angle at that point, on top of the brush angle and its rotation mode (none, follow stroke, pen). It blends between points like pressure does, so a flat brush can roll from its broad side to its thin edge in the middle of a stroke. Bristle brushes turn too, because they lay their hairs out from the turned tip.
+- **Code:** engine `StrokePoint::twist` (0 for the mouse and pen), carried on each `PendingDab` and added to the dab's angle in `Stroke::paint`. Commands: `StrokeArgs` docs, `smooth_path` blends twist, and the `describe` text and MCP `stroke` description mention it.
+- **Test:** `twist_turns_the_tip` (a flat ink tip dragged sideways paints a thin line; twisted 90° it paints a tall one). All tests pass.
+
+## 2026-12-15: Thin oil paint no longer grows bumps ✅
+Kevin saw raised blobs in a painting made with almost no Thickness (0.001), painted by script with many overlapping, scrubbing strokes.
+- **Cause:** the plow's push added more paint along the brush's edges than it scraped from the middle, so worked-over wet paint grew every dab, up to the ceiling, from any thickness at all. It also made Thickness 0.3 paint far thicker than the setting (average 1.16) and left beads in small strokes.
+- **Fix:** the push can raise paint only up to 15 × the thickness the brush lays down there (`PILE_UP` in `canvas.rs`, shaped by coverage like fresh paint so the bristle grooves stay). Details in [[Oxide Brush Engine]].
+- A single stroke paints the same as before (within 1.5%); only paint worked over many times is limited. Paintings with moderate Thickness that relied on the pumping now look less heavy.
+- **Test:** `plowing_thin_paint_over_and_over_doesnt_grow_bumps` (fails without the fix). All tests pass; clippy clean. **Not checked by hand in Oxide.app yet.**
+
+## 2026-12-19: Drag layers in the Layers panel ✅
+Layers can now be dragged up and down the list, and into or out of groups, instead of stepping one place at a time with ⏶/⏷.
+- **How it works:** press on a layer's row and drag. A line shows where it will land; it's indented when the layer will go into a group. Let go to drop it; Esc, or letting go away from the list, cancels. A click still selects and a double-click still renames.
+- **Where it lands:** the top half of a layer's row drops above that layer, the bottom half below it, both in that layer's group. On a group's header, the top half drops above the group and the bottom half puts it in the group, at the top (this also works for a closed group). Dropping on the Paper row puts the layer at the bottom, outside any group. So every spot can be reached, and a group's layers always stay together.
+- **Undo:** one step ("Move layer", or "Move layer into/out of group" when it only changes group).
+- **Engine:** `Document::move_layer_to(from, to, group)` moves a layer any distance and sets its group as one batch. The `MoveLayer` undo edit now takes the layer out and puts it back (it used to swap neighbors), so it works for any distance. UI: `drop_target` in `app/layers.rs`.
+- **Test:** `drag_layer_far_and_into_a_group_is_one_undo_step`. All engine tests pass; clippy clean. **Not checked by hand in Oxide.app yet.**
+- **Moving a whole group:** drag a group's header. Its layers move together and keep their order. A group can't go inside another group (groups are one level deep): over another group, the top half of it (header plus shown layers) drops above that group, the bottom half below it. Over plain layers and the Paper row it drops like a layer. Dropping on itself does nothing. One undo step ("Move group"); the current layer stays current. Engine: `Document::move_group_to(id, slot)` and `group_span(id)`; UI: `group_drop_target` in `app/layers.rs`. Test: `drag_a_whole_group_keeps_its_order_and_is_one_undo_step`.
+- **Naming a group on its header:** making a group (Group button, ⌥⌘G or the menu) opens its name for typing right on the header, all selected, so typing replaces "Group 1". Double-click a header, or right-click → **Rename group…**, to rename it later. Enter or clicking away keeps the name; Esc keeps the old one. One undo step ("Rename group"). The Group name field under the layer settings still works too.
